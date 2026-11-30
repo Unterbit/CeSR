@@ -11,6 +11,7 @@ build/
 dist/
 node_modules/
 .wrangler/
+.local-validation/
 coverage/
 
 # Credentials and operator-controlled configuration
@@ -24,6 +25,8 @@ coverage/
 *.pfx
 *.token
 credentials.json
+credentials/
+secrets/
 nexus/wrangler.production.jsonc
 
 # Local experience, research outputs, and ephemeral service state
@@ -36,6 +39,10 @@ nexus/wrangler.production.jsonc
 *.pkl
 *.pickle
 *.joblib
+*.onnx
+*.pt
+*.pth
+*.keras
 *.log
 *.checkpoints/
 workspaces/
@@ -44,6 +51,13 @@ outbox/
 exports/
 local_data/
 fresh-*-demo/
+# Existing committed CSV fixtures remain tracked; new datasets require review
+# and an explicit force-add, rather than being picked up by a blanket git add.
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.xls
 
 # Individual predictions and copied benchmark data are not needed in Git.
 reports/**/data/**/*.csv

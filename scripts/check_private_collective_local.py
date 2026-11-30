@@ -24,12 +24,13 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=pathlib.Path,required=True);a=p.parse_args()
     if a.out.exists():raise ValueError('Output already exists')
-    a.out.mkdir(parents=True);work=a.out.resolve();persist=work/'d1';nexus=ROOT/'nexus';wrangler=nexus/'node_modules/.bin/wrangler'
+    a.out.mkdir(parents=True);work=a.out.resolve();persist=work/'d1';nexus=ROOT/'nexus';wrangler=nexus/'node_modules/wrangler/bin/wrangler.js'
     if not wrangler.is_file():raise RuntimeError('Run npm ci in nexus first')
     env=os.environ.copy();env['NO_PROXY']='127.0.0.1,localhost';env['no_proxy']=env['NO_PROXY'];env['WRANGLER_SEND_METRICS']='false'
-    env['NODE_OPTIONS']=(env.get('NODE_OPTIONS','')+' --require='+str(ROOT/'scripts/local_node_network_fix.cjs')).strip()
+    if os.name == 'posix':
+        env['NODE_OPTIONS']=(env.get('NODE_OPTIONS','')+' --require="'+str(ROOT/'scripts/local_node_network_fix.cjs')+'"').strip()
     def cmd(*parts):
-        r=subprocess.run([str(wrangler),*map(str,parts)],cwd=nexus,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=120)
+        r=subprocess.run(['node',str(wrangler),*map(str,parts)],cwd=nexus,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=120)
         if r.returncode:raise RuntimeError('Local D1 setup failed')
     cmd('d1','migrations','apply','cesr-nexus-local','--local','--persist-to',persist)
     names=('P1','P2','operator','reader');tokens={n:secrets.token_urlsafe(32) for n in names};ids={n:str(uuid.uuid4()) for n in names};now=datetime.now(timezone.utc).isoformat()
@@ -39,7 +40,7 @@ def main():
         lines.append("INSERT INTO installations(installation_id,token_hash,role,tier,active,expires_at,created_at) VALUES('%s','%s','%s','%s',1,NULL,'%s');"%(ids[n],hashlib.sha256(tokens[n].encode()).hexdigest(),role,tier,now))
     sql=work/'seed.sql';sql.write_text('\n'.join(lines));os.chmod(sql,0o600);cmd('d1','execute','cesr-nexus-local','--local','--persist-to',persist,'--file',sql);sql.unlink()
     sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close();url=f'http://127.0.0.1:{port}'
-    log=(work/'worker.log').open('w');proc=subprocess.Popen([str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
+    log=(work/'worker.log').open('w');proc=subprocess.Popen(['node',str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         for _ in range(100):
             try:

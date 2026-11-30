@@ -455,6 +455,9 @@ class RunManager:
             if (folder / "process.json").exists():
                 state.update(read_json(folder / "process.json"))
             process = self._process(ident, state)
+            owners = []
+            if state.get("pid") is not None and state.get("process_created") is not None:
+                owners.append((state["pid"], state["process_created"]))
             if process is not None:
                 try:
                     parent = psutil.Process(process.pid)
@@ -465,6 +468,13 @@ class RunManager:
                     except psutil.Error:
                         pass
                     descendants = parent.children(recursive=True)
+                    # On Windows a virtual-environment launcher may spawn the
+                    # actual Python controller, which owns the experience lease.
+                    for child in descendants:
+                        try:
+                            owners.append((child.pid, child.create_time()))
+                        except psutil.Error:
+                            pass
                     parent.kill()
                     for child in reversed(descendants):
                         try:
@@ -485,11 +495,11 @@ class RunManager:
                 if process_file.is_file() and db_path.is_file():
                     try:
                         from paretosignal.automl.experience import ExperienceStore
-                        owner = read_json(process_file)
                         store = ExperienceStore(db_path)
                         try:
-                            store.recover_owner(owner['pid'],owner['process_created'],outcome=status,
-                                elapsed_s=max(0,time.time()-state.get('started_epoch',time.time())))
+                            for pid, created in owners:
+                                store.recover_owner(pid,created,outcome=status,
+                                    elapsed_s=max(0,time.time()-state.get('started_epoch',time.time())))
                         finally:
                             store.close()
                     except Exception as exc:

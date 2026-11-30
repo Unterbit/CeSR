@@ -27,13 +27,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=pathlib.Path,required=True);args=p.parse_args()
     if args.out.exists(): raise ValueError('Output already exists')
     args.out.mkdir(parents=True)
-    work=args.out.resolve();persist=work/'d1';nexus=ROOT/'nexus';wrangler=nexus/'node_modules/.bin/wrangler'
+    work=args.out.resolve();persist=work/'d1';nexus=ROOT/'nexus';wrangler=nexus/'node_modules/wrangler/bin/wrangler.js'
     if not wrangler.is_file():raise RuntimeError('Run npm ci in nexus first')
     env=os.environ.copy(); env['NO_PROXY']='127.0.0.1,localhost'; env['no_proxy']=env['NO_PROXY']
-    env['NODE_OPTIONS'] = (env.get('NODE_OPTIONS','') + ' --require=' + str(ROOT/'scripts/local_node_network_fix.cjs')).strip()
+    if os.name == 'posix':
+        env['NODE_OPTIONS'] = (env.get('NODE_OPTIONS','') + ' --require="' + str(ROOT/'scripts/local_node_network_fix.cjs') + '"').strip()
     env['WRANGLER_SEND_METRICS']='false'
     def cmd(*parts):
-        res=subprocess.run([str(wrangler),*map(str,parts)],cwd=nexus,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=120)
+        res=subprocess.run(['node',str(wrangler),*map(str,parts)],cwd=nexus,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=120)
         if res.returncode:raise RuntimeError('Local Wrangler command failed: '+res.stdout[-2000:])
     cmd('d1','migrations','apply','cesr-nexus-local','--local','--persist-to',persist)
     tokens={role:secrets.token_urlsafe(32) for role in ('A','B','operator','reader','Q0','Q1','Q2','Q3','W',*[f'L{i:02}' for i in range(12)])}
@@ -47,7 +48,7 @@ def main():
     cmd('d1','execute','cesr-nexus-local','--local','--persist-to',persist,'--file',sql);sql.unlink()
     sock=socket.socket();sock.bind(('127.0.0.1',0));port=sock.getsockname()[1];sock.close();url=f'http://127.0.0.1:{port}'
     release_server=None
-    log=(work/'worker.log').open('w');proc=subprocess.Popen([str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
+    log=(work/'worker.log').open('w');proc=subprocess.Popen(['node',str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
     try:
         for _ in range(100):
             try:
@@ -270,7 +271,7 @@ def main():
         if outage['status']!='retry_wait':raise RuntimeError('Outage did not leave a retryable contribution')
         # Restart the same service on its existing D1 state, then retry the
         # durable outbox batch and verify its original ID is acknowledged.
-        proc=subprocess.Popen([str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
+        proc=subprocess.Popen(['node',str(wrangler),'dev','--local','--ip','127.0.0.1','--port',str(port),'--persist-to',str(persist)],cwd=nexus,env=env,stdout=log,stderr=subprocess.STDOUT)
         for _ in range(100):
             try:
                 if request(url+'/v1/health')[0]==200:break

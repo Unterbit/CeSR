@@ -1,0 +1,76 @@
+{
+  "scope": "synthetic test of reviewed private aggregates; not real user data",
+  "runs": [
+    {
+      "installation": "P1",
+      "seed": 201,
+      "training_cv": 0.88,
+      "trials": 7,
+      "projected_trials": 7
+    },
+    {
+      "installation": "P1",
+      "seed": 202,
+      "training_cv": 0.7466666666666667,
+      "trials": 7,
+      "projected_trials": 7
+    },
+    {
+      "installation": "P1",
+      "seed": 203,
+      "training_cv": 0.77,
+      "trials": 7,
+      "projected_trials": 7
+    },
+    {
+      "installation": "P2",
+      "seed": 204,
+      "training_cv": 0.8866666666666667,
+      "trials": 7,
+      "projected_trials": 7
+    },
+    {
+      "installation": "P2",
+      "seed": 205,
+      "training_cv": 0.8366666666666667,
+      "trials": 7,
+      "projected_trials": 7
+    }
+  ],
+  "accepted_batches": 5,
+  "contributing_installations": 2,
+  "private_cells": [
+    {
+      "pipeline_id": "classification.tabular.raw.baseline",
+      "rank_bin": 0,
+      "task_support": 5,
+      "source_support": 2
+    },
+    {
+      "pipeline_id": "classification.tabular.raw.decision_tree",
+      "rank_bin": 70,
+      "task_support": 5,
+      "source_support": 2
+    },
+    {
+      "pipeline_id": "classification.tabular.raw.gaussian_nb",
+      "rank_bin": 45,
+      "task_support": 5,
+      "source_support": 2
+    },
+    {
+      "pipeline_id": "classification.tabular.raw.logistic",
+      "rank_bin": 40,
+      "task_support": 5,
+      "source_support": 2
+    }
+  ],
+  "individual_profiles_or_recipes_exported": false,
+  "policy_sha256": "9c29a626c9bc06ea5e2acc4d19edefdf9d7a7d4b1878b06a8de8a2043f180867",
+  "fresh_cold_cv": 0.69,
+  "fresh_global_cv": 0.69,
+  "global_policy_used": true,
+  "withdrawal": "complete",
+  "stale_snapshot_rejected": true,
+  "small_remainder_suppressed": true
+}

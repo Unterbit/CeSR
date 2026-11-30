@@ -6,8 +6,10 @@ from dataclasses import fields
 import hashlib
 import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import time
 import uuid
 import zipfile
 
@@ -50,7 +52,16 @@ def atomic_json(path, value):
     tmp = path.with_name(path.name + "." + uuid.uuid4().hex + ".tmp")
     try:
         tmp.write_text(json.dumps(json_safe(value), ensure_ascii=False, allow_nan=False, indent=2), encoding="utf-8")
-        tmp.replace(path)
+        # Windows readers can briefly prevent replacing an open destination.
+        # Preserve atomic replacement and only retry transient sharing failures.
+        for attempt in range(21):
+            try:
+                tmp.replace(path)
+                break
+            except PermissionError as exc:
+                if os.name != 'nt' or getattr(exc, 'winerror', None) not in (5, 32, 33) or attempt == 20:
+                    raise
+                time.sleep(0.05)
     finally:
         tmp.unlink(missing_ok=True)
 
