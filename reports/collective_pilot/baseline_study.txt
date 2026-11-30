@@ -1,0 +1,10 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+snapshot_sha256 09427459a53fe076610f2c90d6064784157ee13c48716d51ce53ccd850ee24fb live_sha256 33765e3b676750da007e3b993ea40266f2e1788abcdb18c50151f645f08c3dd5
+{"arm": "neighbor", "selected": "classification.tabular.raw.logistic", "cv": 0.8333333333333333, "test": 0.8333333333333334, "elapsed": 3.141983049001283, "trials": 8, "transfer_lineages": 1, "status": "complete"}
+{"arm": "cold", "selected": "classification.tabular.raw.logistic", "cv": 0.8333333333333333, "test": 0.8333333333333334, "elapsed": 3.338836449001974, "trials": 8, "transfer_lineages": 0, "status": "complete"}
+{"arm": "v16", "selected": "classification.tabular.raw.logistic", "cv": 0.8333333333333333, "test": 0.8333333333333334, "elapsed": 4.1315602920003585, "trials": 8}

@@ -1,0 +1,138 @@
+{
+  "metrics": {
+    "rmse": 19948.975625374875,
+    "mae": 16446.30373693196,
+    "r2": 0.9831858150419259
+  },
+  "metric": "rmse",
+  "metric_label": "Prediction error (RMSE)",
+  "score": 19948.975625374875,
+  "reference_score": null,
+  "reference_met": null,
+  "training_input_overlap": 0,
+  "overlap": {
+    "method": "Canonical-column pandas row hashes",
+    "training_rows": 180,
+    "evaluation_rows": 96,
+    "matching_predictor_rows": 0,
+    "matching_labelled_rows": 0,
+    "matching_evaluation_indices": [],
+    "train_duplicate_labelled_rows": 0,
+    "evaluation_duplicate_labelled_rows": 0,
+    "group_overlap": null,
+    "interpretation": "Exact overlap is a data-independence concern; zero matches cannot establish absence of related subjects, near duplicates, or temporal leakage."
+  },
+  "error_analysis": {
+    "evidence": "frozen_prediction_error_analysis",
+    "n_rows": 96,
+    "model_refitted": false,
+    "evaluation_unit": "unspecified",
+    "rmse": 19948.975625374875,
+    "mae": 16446.30373693196,
+    "r2": 0.9831858150419259,
+    "bias": 913.774731595166,
+    "median_absolute_error": 14919.30921160648,
+    "p90_absolute_error": 32186.154574991553,
+    "worst_decile_rows": 10,
+    "worst_decile_squared_error_share": 0.4356037687418076,
+    "largest_errors": [
+      {
+        "row": 55,
+        "actual": 565459.2959706278,
+        "predicted": 509810.17977935023,
+        "residual": -55649.11619127757,
+        "absolute_error": 55649.11619127757
+      },
+      {
+        "row": 60,
+        "actual": 670459.8736814565,
+        "predicted": 623100.656913765,
+        "residual": -47359.21676769154,
+        "absolute_error": 47359.21676769154
+      },
+      {
+        "row": 51,
+        "actual": 203083.3198572112,
+        "predicted": 244375.77950026214,
+        "residual": 41292.45964305094,
+        "absolute_error": 41292.45964305094
+      },
+      {
+        "row": 82,
+        "actual": 368045.3405390368,
+        "predicted": 327711.1613498351,
+        "residual": -40334.17918920168,
+        "absolute_error": 40334.17918920168
+      },
+      {
+        "row": 16,
+        "actual": 356015.5624575878,
+        "predicted": 315822.36729344056,
+        "residual": -40193.19516414724,
+        "absolute_error": 40193.19516414724
+      },
+      {
+        "row": 87,
+        "actual": 171245.38877716684,
+        "predicted": 209703.4939774016,
+        "residual": 38458.10520023477,
+        "absolute_error": 38458.10520023477
+      },
+      {
+        "row": 93,
+        "actual": 431026.6879108943,
+        "predicted": 469407.67045365094,
+        "residual": 38380.982542756654,
+        "absolute_error": 38380.982542756654
+      },
+      {
+        "row": 5,
+        "actual": 352179.05875007703,
+        "predicted": 387345.5936633027,
+        "residual": 35166.53491322568,
+        "absolute_error": 35166.53491322568
+      },
+      {
+        "row": 4,
+        "actual": 351329.2324093485,
+        "predicted": 384589.9542388365,
+        "residual": 33260.721829488,
+        "absolute_error": 33260.721829488
+      },
+      {
+        "row": 52,
+        "actual": 473813.90155516367,
+        "predicted": 506367.4265535005,
+        "residual": 32553.524998336856,
+        "absolute_error": 32553.524998336856
+      },
+      {
+        "row": 91,
+        "actual": 245369.47575173024,
+        "predicted": 213550.69160008398,
+        "residual": -31818.78415164625,
+        "absolute_error": 31818.78415164625
+      },
+      {
+        "row": 69,
+        "actual": 669850.2666219461,
+        "predicted": 700644.9505607194,
+        "residual": 30794.683938773233,
+        "absolute_error": 30794.683938773233
+      }
+    ],
+    "targets_outside_training_range": {
+      "count": 1,
+      "training_min": 135551.0,
+      "training_max": 716786.0,
+      "rmse": 19244.40106983397,
+      "interpretation": "Descriptive target-range check; not proof of an extrapolation mechanism."
+    }
+  },
+  "warnings": [
+    "This file was scored after model selection and did not change the fitted model. Confirm that it was excluded from training and earlier development."
+  ],
+  "download_url": "/api/runs/912c268a4d284ae0a50c241037568f1e/predictions/220a6dba06094d8cb3abcff239e07acb/evaluation",
+  "predictions_url": "/api/runs/912c268a4d284ae0a50c241037568f1e/predictions/220a6dba06094d8cb3abcff239e07acb/csv",
+  "model_refitted": false
+}

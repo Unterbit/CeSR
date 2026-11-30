@@ -1,0 +1,15 @@
+{
+  "development_only": true,
+  "generator_seed": 125,
+  "split_seed": 7,
+  "n_train": 180,
+  "n_test": 60,
+  "budget_s": 20,
+  "max_trials": 8,
+  "folds": 2,
+  "seed": 42,
+  "source_lineage": "dev-prior",
+  "evaluation_lineage": "dev-evaluation",
+  "train_sha256": "9d202459e3c45e564af4271f8c73d473eb0da77b4b09628f1ffedb57d6bf94f8",
+  "test_sha256": "5193c8addae875e7211082f5adfdd3b284e297d8911978ba74e343ee1af60f96"
+}

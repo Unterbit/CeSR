@@ -1,0 +1,235 @@
+{
+  "scope": "M2 development check; not the complete collective pilot",
+  "runs": [
+    {
+      "installation": "A",
+      "train_rows": 130,
+      "validation_score": 0.8615384615384616,
+      "selection": "classification.tabular.raw.logistic",
+      "trial_count": 7,
+      "projected_trials": 7,
+      "quality_trials": 7
+    },
+    {
+      "installation": "B",
+      "train_rows": 130,
+      "validation_score": 0.8923076923076924,
+      "selection": "classification.tabular.raw.gaussian_nb",
+      "trial_count": 7,
+      "projected_trials": 7,
+      "quality_trials": 7
+    }
+  ],
+  "accepted_batches_before_withdrawal": 2,
+  "distinct_contributors": 2,
+  "same_batch_idempotent": true,
+  "tenant_isolation_and_conflict_checked": true,
+  "withdrawal": "complete",
+  "withdrawal_retry_idempotent": true,
+  "delayed_withdrawn_scope_rejected": true,
+  "stale_export_rejected": true,
+  "receipt_count": 2,
+  "cortex_source_counts": {
+    "installations": 2,
+    "public_lineages": 2,
+    "events": 14
+  },
+  "policy_sha256": "e6977ab68e4b5fcbd184c36c3a24c5f5df4cdbc0384031fec898f5ee48599d7b",
+  "signature_verified": true,
+  "installation_C": {
+    "cold": {
+      "validation_score": 0.9,
+      "selection": "classification.tabular.raw.gaussian_nb",
+      "search_elapsed_s": 1.6681952059989271,
+      "trials": 7,
+      "export_inference_verified": true,
+      "route": [
+        "classification.tabular.raw.logistic",
+        "classification.tabular.raw.decision_tree",
+        "classification.tabular.raw.gaussian_nb"
+      ],
+      "evaluated": [
+        {
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "params": {
+            "scaler": "standard"
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "params": {
+            "scaler": "standard",
+            "C": 1.0,
+            "class_weight": null
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.decision_tree",
+          "params": {
+            "scaler": "standard",
+            "max_depth": 6,
+            "min_samples_leaf": 2,
+            "ccp_alpha": 0.0,
+            "class_weight": null
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "params": {
+            "scaler": "standard",
+            "var_smoothing": 1e-09
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "params": {
+            "scaler": "standard",
+            "var_smoothing": 1.5257841421919568e-10
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "params": {
+            "scaler": "standard",
+            "var_smoothing": 4.4272712530499275e-12
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.decision_tree",
+          "params": {
+            "scaler": "standard",
+            "max_depth": null,
+            "min_samples_leaf": 8,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced"
+          },
+          "status": "complete"
+        }
+      ],
+      "global_intelligence": {
+        "enabled": false,
+        "reason": "not_configured",
+        "support": 0,
+        "recipe_proposals_modified": []
+      }
+    },
+    "global": {
+      "validation_score": 0.9,
+      "selection": "classification.tabular.raw.gaussian_nb",
+      "search_elapsed_s": 1.4335881100014376,
+      "trials": 7,
+      "export_inference_verified": true,
+      "route": [
+        "classification.tabular.raw.logistic",
+        "classification.tabular.raw.decision_tree",
+        "classification.tabular.raw.gaussian_nb"
+      ],
+      "evaluated": [
+        {
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "params": {
+            "scaler": "standard"
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "params": {
+            "C": 1,
+            "class_weight": null,
+            "scaler": "standard"
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.decision_tree",
+          "params": {
+            "ccp_alpha": 0,
+            "class_weight": null,
+            "max_depth": 6,
+            "min_samples_leaf": 2,
+            "scaler": "standard"
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "params": {
+            "scaler": "standard",
+            "var_smoothing": 1.5257841421919568e-10
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "params": {
+            "scaler": "standard",
+            "var_smoothing": 4.4272712530499275e-12
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.decision_tree",
+          "params": {
+            "scaler": "standard",
+            "max_depth": null,
+            "min_samples_leaf": 8,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced"
+          },
+          "status": "complete"
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "params": {
+            "scaler": "robust",
+            "C": 0.02377493168695172,
+            "class_weight": null
+          },
+          "status": "complete"
+        }
+      ],
+      "global_intelligence": {
+        "enabled": true,
+        "reason": "compatible_prior",
+        "support": 2,
+        "package_sha256": "e6977ab68e4b5fcbd184c36c3a24c5f5df4cdbc0384031fec898f5ee48599d7b",
+        "sequence": 1,
+        "channel": "pilot",
+        "validation_status": "experimental",
+        "recipe_proposals_modified": [
+          "classification.tabular.raw.gaussian_nb"
+        ]
+      }
+    },
+    "traceable_decision_changed": true
+  },
+  "local_load": {
+    "clients": 12,
+    "requests": 24,
+    "http_errors": 0,
+    "distinct_receipts": 12,
+    "median_ms": 48.197822499787435,
+    "p95_ms": 90.69746599925566,
+    "worker_cpu_and_d1_row_usage": "not_available_in_local_check",
+    "quarantined_only": true
+  },
+  "replacement_source_counts": {
+    "installations": 1,
+    "public_lineages": 1,
+    "events": 7
+  },
+  "revoked_package_rejected": true,
+  "corrupt_package_preserved_previous": true,
+  "http_policy_update": "passed",
+  "outage_local_search_and_export": "passed",
+  "outage_sync": "retry_wait",
+  "worker": "Wrangler local D1",
+  "remote_deployment": "not_run"
+}

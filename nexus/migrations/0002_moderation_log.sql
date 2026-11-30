@@ -1,0 +1,2 @@
+CREATE TABLE moderation_events(event_id TEXT PRIMARY KEY, operator_id TEXT NOT NULL REFERENCES installations(installation_id), installation_id TEXT NOT NULL, batch_id TEXT NOT NULL, decision TEXT NOT NULL CHECK(decision IN ('accepted','rejected')), reason TEXT NOT NULL CHECK(reason IN ('reviewed','invalid','duplicate')), created_at TEXT NOT NULL);
+CREATE INDEX moderation_batch ON moderation_events(installation_id,batch_id,created_at);

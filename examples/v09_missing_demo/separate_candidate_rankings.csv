@@ -1,0 +1,31 @@
+criterion,position,candidate_id,candidate,backend,view,value,unit,feasible,selected
+validation_error,1,6,logistic,sklearn,raw,0.25,task error (lower is better),False,True
+validation_error,2,2,tuned:gaussian_nb,adaptive,raw,0.27083333333333337,task error (lower is better),False,False
+validation_error,3,1,tuned:logistic,adaptive,raw,0.29166666666666663,task error (lower is better),False,False
+validation_error,4,4,tuned:random_forest,adaptive,raw,0.3125,task error (lower is better),False,False
+validation_error,5,7,decision_tree,sklearn,raw,0.3125,task error (lower is better),False,False
+validation_error,6,3,tuned:extra_trees,adaptive,raw,0.33333333333333337,task error (lower is better),False,False
+validation_error,7,8,extra_trees,sklearn,raw,0.33333333333333337,task error (lower is better),False,False
+validation_error,8,9,random_forest,sklearn,raw,0.35416666666666663,task error (lower is better),False,False
+validation_error,9,5,tuned:decision_tree,adaptive,raw,0.4375,task error (lower is better),False,False
+validation_error,10,10,small_mlp,sklearn,raw,0.47916666666666663,task error (lower is better),False,False
+batch_ms_per_row,1,6,logistic,sklearn,raw,0.0012915416666666667,"milliseconds per row, batched",False,True
+batch_ms_per_row,2,7,decision_tree,sklearn,raw,0.0019082916666666666,"milliseconds per row, batched",False,False
+batch_ms_per_row,3,10,small_mlp,sklearn,raw,0.005775791666666666,"milliseconds per row, batched",False,False
+batch_ms_per_row,4,5,tuned:decision_tree,adaptive,raw,0.009475958333333333,"milliseconds per row, batched",False,False
+batch_ms_per_row,5,1,tuned:logistic,adaptive,raw,0.010099395833333333,"milliseconds per row, batched",False,False
+batch_ms_per_row,6,2,tuned:gaussian_nb,adaptive,raw,0.011739166666666667,"milliseconds per row, batched",False,False
+batch_ms_per_row,7,3,tuned:extra_trees,adaptive,raw,0.033813083333333334,"milliseconds per row, batched",False,False
+batch_ms_per_row,8,8,extra_trees,sklearn,raw,0.049072354166666665,"milliseconds per row, batched",False,False
+batch_ms_per_row,9,9,random_forest,sklearn,raw,0.052427,"milliseconds per row, batched",False,False
+batch_ms_per_row,10,4,tuned:random_forest,adaptive,raw,0.38893854166666664,"milliseconds per row, batched",False,False
+model_kib,1,6,logistic,sklearn,raw,1.2109375,"KiB, joblib pipeline",False,True
+model_kib,2,1,tuned:logistic,adaptive,raw,1.8173828125,"KiB, joblib pipeline",False,False
+model_kib,3,2,tuned:gaussian_nb,adaptive,raw,2.95703125,"KiB, joblib pipeline",False,False
+model_kib,4,7,decision_tree,sklearn,raw,4.978515625,"KiB, joblib pipeline",False,False
+model_kib,5,5,tuned:decision_tree,adaptive,raw,8.302734375,"KiB, joblib pipeline",False,False
+model_kib,6,10,small_mlp,sklearn,raw,15.3271484375,"KiB, joblib pipeline",False,False
+model_kib,7,3,tuned:extra_trees,adaptive,raw,113.056640625,"KiB, joblib pipeline",False,False
+model_kib,8,9,random_forest,sklearn,raw,280.955078125,"KiB, joblib pipeline",False,False
+model_kib,9,8,extra_trees,sklearn,raw,432.048828125,"KiB, joblib pipeline",False,False
+model_kib,10,4,tuned:random_forest,adaptive,raw,762.587890625,"KiB, joblib pipeline",False,False

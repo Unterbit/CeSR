@@ -1,0 +1,927 @@
+[
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 1.0,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.8,
+      "classification.tabular.pca.logistic:C": 97.69008350819996,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.0013356325699924957,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.9,
+      "classification.tabular.pca.logistic:C": 41.52957530239108,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.10387299766336988,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.99,
+      "classification.tabular.pca.logistic:C": 1.179696750266127,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.21878827386751454,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.647887323943662,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.8,
+      "classification.tabular.pca.logistic:C": 0.00205656233095397,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6549295774647887,
+      "1": -0.6514084507042254,
+      "2": -0.647887323943662
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.001,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.001
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 128,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 5.144600991382079e-06,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00666855296223117
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9683098591549296,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9788732394366196,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.005876177300547613,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0003037323348374349
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9753521126760564,
+      "2": -0.9788732394366196
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 4.695205857457334e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00364829183660522
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.6476536783928876,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00021165280223308657
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9647887323943662,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 16,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.16105849043117934,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00024142959518860718
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9507042253521127,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.003985624335622219,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.001192268644932975
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 16,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.005025602705137873,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0008152167203243343
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9683098591549296,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.0001331955324165187,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0023295674643208316
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9647887323943662,
+      "2": -0.9577464788732395
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 1.0,
+      "classification.tabular.raw.rbf_svm:gamma": 0.02137220246201756,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.971830985915493,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 1.5889055034836956,
+      "classification.tabular.raw.rbf_svm:gamma": 0.006123161161710601,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 712.2661590485785,
+      "classification.tabular.raw.rbf_svm:gamma": 0.05366848610356504,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9577464788732395,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.6338028169014085,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 0.04835110848139258,
+      "classification.tabular.raw.rbf_svm:gamma": 0.1410660783956812,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6338028169014085,
+      "1": -0.6302816901408451,
+      "2": -0.6338028169014085
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 0.0017240917895042466,
+      "classification.tabular.raw.rbf_svm:gamma": 2.0037299138857034e-05,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 35.635330460704715,
+      "classification.tabular.raw.rbf_svm:gamma": 3.049729897777143,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 0.7249917077090495,
+      "classification.tabular.raw.rbf_svm:gamma": 3.34091016396805e-05,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 0.005194179682400279,
+      "classification.tabular.raw.rbf_svm:gamma": 0.000985270327084263,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9741784037558685,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 0.0001,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.15,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.9,
+      "classification.tabular.pca.sgd:alpha": 0.00010019201952540016,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.373929443023341,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.99,
+      "classification.tabular.pca.sgd:alpha": 0.007191427058491415,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.32408201582218915,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9671361502347416,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.9,
+      "classification.tabular.pca.sgd:alpha": 0.0020247933979130163,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.4968349171667148,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9683098591549295,
+      "2": -0.9671361502347416
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 1.2619384923699398e-06,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.8147370568090633,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9342723004694835,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.8,
+      "classification.tabular.pca.sgd:alpha": 1.0844222607978775e-06,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.06675750682582238,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9366197183098591,
+      "1": -0.926056338028169,
+      "2": -0.9342723004694835
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9389671361502346,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 0.09124086475886745,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.8308475437801637,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9225352112676056,
+      "1": -0.9401408450704225,
+      "2": -0.9389671361502346
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 5.367810525361617e-05,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.07906672138561016,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9647887323943662,
+      "2": -0.9577464788732395
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 128,
+      "classification.tabular.raw.extra_trees:max_depth": null,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 1.0,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 256,
+      "classification.tabular.raw.extra_trees:max_depth": 16,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 1.0,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.9,
+      "classification.tabular.pca.linear_svm:C": 19.86365159241401,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.8,
+      "classification.tabular.pca.linear_svm:C": 0.013143234311342646,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9436619718309859,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.99,
+      "classification.tabular.pca.linear_svm:C": 440.14811747525624,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9436619718309859
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9788732394366196,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.0668727601627056,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9788732394366197,
+      "2": -0.9788732394366196
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.943661971830986,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.0014006988370297128,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9225352112676056,
+      "1": -0.9295774647887324,
+      "2": -0.943661971830986
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.2602709705547356,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9765258215962441
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.9,
+      "classification.tabular.pca.linear_svm:C": 710.2065787418736,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9671361502347416,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.8,
+      "classification.tabular.pca.linear_svm:C": 0.27083413537792983,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9612676056338028,
+      "2": -0.9671361502347416
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.99,
+      "classification.tabular.pca.linear_svm:C": 9.218602341482374,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9507042253521126,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9295774647887324,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.0010613438074823826,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9084507042253521,
+      "1": -0.9190140845070423,
+      "2": -0.9295774647887324
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.07316872885491624,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9765258215962441
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.022352019423454945,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 1.548666172605973,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9788732394366197,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 14,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.17823809978905086,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9765258215962441
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 15,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.024477442469640426,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  }
+]

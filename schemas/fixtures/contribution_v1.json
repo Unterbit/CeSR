@@ -1,0 +1,1026 @@
+{
+  "invalid": [
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "patient_name": "canary",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "unknown_top"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete",
+            "test_score": 1
+          }
+        ]
+      },
+      "name": "unknown_nested"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "evil",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "unknown_pipeline"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "private",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_scope"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "arbitrary",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "unknown_catalogue"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "missing_params"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1000000000.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "bad_range"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "failed"
+          }
+        ]
+      },
+      "name": "failed_quality"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 1,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "wrong_fold"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 2,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "quality_without_portfolio"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": true,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "bad_censor"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": true,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "wrong_schema_type"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "public_development",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          },
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "duplicate_event"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 2,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 3,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 7
+        },
+        "public_catalogue_id": null,
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_small_rows"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 2,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 2,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 8
+        },
+        "public_catalogue_id": null,
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_small_features"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 2,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 3,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 8
+        },
+        "public_catalogue_id": null,
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "group",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_grouped"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 2,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 3,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 8
+        },
+        "public_catalogue_id": "dev.synthetic.001",
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_catalogue_leak"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 1,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 3,
+          "imbalance_bin": 5,
+          "missing_bin": 0,
+          "rows_log2_bin": 8
+        },
+        "public_catalogue_id": null,
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_consent_version"
+    },
+    {
+      "batch": {
+        "app_version": "0.17.0",
+        "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+        "budget_s_bin": 20,
+        "consent_policy": 2,
+        "data_scope": "reviewed_private_aggregate",
+        "feature_schema": 1,
+        "fold_count": 2,
+        "hardware_class": "cpu_unspecified",
+        "input_kind": "tabular",
+        "intelligence_seq": 0,
+        "metric": "accuracy",
+        "profile": {
+          "features_log2_bin": 3,
+          "imbalance_bin": 0,
+          "missing_bin": 0,
+          "rows_log2_bin": 8
+        },
+        "public_catalogue_id": null,
+        "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+        "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+        "schema": 1,
+        "split_strategy": "iid",
+        "task": "classification",
+        "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+        "trials": [
+          {
+            "censored": false,
+            "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "evidence_kind": "full_training_cv",
+            "fidelity": "full_cv",
+            "folds_done": 2,
+            "params": {
+              "C": 1.0,
+              "class_weight": null,
+              "scaler": "standard"
+            },
+            "pipeline_id": "classification.tabular.raw.logistic",
+            "portfolio_size": 3,
+            "relative_quality_bin": 80,
+            "runtime_s_bin": 5,
+            "status": "complete"
+          }
+        ]
+      },
+      "name": "private_rare_class"
+    }
+  ],
+  "valid": [
+    {
+      "app_version": "0.17.0",
+      "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "budget_s_bin": 20,
+      "consent_policy": 1,
+      "data_scope": "public_development",
+      "feature_schema": 1,
+      "fold_count": 2,
+      "hardware_class": "cpu_unspecified",
+      "input_kind": "tabular",
+      "intelligence_seq": 0,
+      "metric": "accuracy",
+      "profile": {
+        "features_log2_bin": 2,
+        "imbalance_bin": 5,
+        "missing_bin": 0,
+        "rows_log2_bin": 7
+      },
+      "public_catalogue_id": "dev.synthetic.001",
+      "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+      "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "schema": 1,
+      "split_strategy": "iid",
+      "task": "classification",
+      "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "trials": [
+        {
+          "censored": false,
+          "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "evidence_kind": "full_training_cv",
+          "fidelity": "full_cv",
+          "folds_done": 2,
+          "params": {
+            "C": 1.0,
+            "class_weight": null,
+            "scaler": "standard"
+          },
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "portfolio_size": 3,
+          "relative_quality_bin": 80,
+          "runtime_s_bin": 5,
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "app_version": "0.17.0",
+      "batch_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "budget_s_bin": 20,
+      "consent_policy": 2,
+      "data_scope": "reviewed_private_aggregate",
+      "feature_schema": 1,
+      "fold_count": 2,
+      "hardware_class": "cpu_unspecified",
+      "input_kind": "tabular",
+      "intelligence_seq": 0,
+      "metric": "accuracy",
+      "profile": {
+        "features_log2_bin": 3,
+        "imbalance_bin": 5,
+        "missing_bin": 0,
+        "rows_log2_bin": 8
+      },
+      "public_catalogue_id": null,
+      "registry_digest": "2daf7b180d021d61b6ccaae91e6a744303dcf1973dc1f0464978f9e53ed255b5",
+      "run_token": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      "schema": 1,
+      "split_strategy": "iid",
+      "task": "classification",
+      "task_token": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      "trials": [
+        {
+          "censored": false,
+          "event_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+          "evidence_kind": "full_training_cv",
+          "fidelity": "full_cv",
+          "folds_done": 2,
+          "params": {
+            "C": 1.0,
+            "class_weight": null,
+            "scaler": "standard"
+          },
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "portfolio_size": 3,
+          "relative_quality_bin": 80,
+          "runtime_s_bin": 5,
+          "status": "complete"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2600 @@
+{
+  "id": "912c268a4d284ae0a50c241037568f1e",
+  "run_id": "912c268a4d284ae0a50c241037568f1e",
+  "status": "complete",
+  "name": "Predict sale_price",
+  "dataset_name": "cesr_example_homes.csv",
+  "goal": "Predict the sale price of a home from its size, age, bedrooms, and neighbourhood.",
+  "created_at": "2026-11-30T11:59:49.489698+00:00",
+  "updated_at": "2026-11-30T11:59:54.778321+00:00",
+  "elapsed_s": 3.8947241099995153,
+  "budget_s": 30,
+  "progress": 1.0,
+  "stage": "complete",
+  "message": "Your trained model and search audit are ready.",
+  "error": null,
+  "events": [
+    {
+      "stage": "profile",
+      "message": "Understanding your data and preparing independent validation folds.",
+      "progress": 0.0002107246000074762,
+      "elapsed_s": 0.0063243020003938,
+      "trials": 0
+    },
+    {
+      "stage": "route",
+      "message": "Prioritized 16 pipelines from 39 compatible installed options.",
+      "progress": 0.0004826983999919321,
+      "elapsed_s": 0.014482033000604133,
+      "trials": 0,
+      "search_depth": "quick",
+      "search_plan": {
+        "anchor_cap": 4,
+        "breadth_target": 6,
+        "breadth_fraction": 0.4,
+        "wave_size": 12,
+        "tunes_per_challenge": 2,
+        "tuning_families": 3,
+        "candidate_fraction": 0.2,
+        "tpe_startup_trials": 3,
+        "depth": "quick",
+        "anchor_target": 4,
+        "shortlist_limit": 16,
+        "stage_order": [
+          "baseline",
+          "protected coverage",
+          "broader comparisons",
+          "parameter tuning",
+          "complementary ensemble"
+        ],
+        "fidelity": "Every selectable candidate completes all declared folds and a verified full-data refit.",
+        "limitation": "Stages share the declared budget; a deeper plan does not guarantee every candidate will finish."
+      }
+    },
+    {
+      "stage": "baseline",
+      "message": "Testing Original inputs \u2192 Simple baseline.",
+      "progress": 0.0005537555000046269,
+      "elapsed_s": 0.016613255999800458,
+      "trials": 1,
+      "pipeline": "Original inputs \u2192 Simple baseline"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Simple baseline: validation fold 1 completed.",
+      "progress": 0.05950185810000524,
+      "elapsed_s": 1.7850588170003903,
+      "trials": 1,
+      "pipeline": "Original inputs \u2192 Simple baseline",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 152169.506611318,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Simple baseline: validation fold 2 completed.",
+      "progress": 0.06048375220001011,
+      "elapsed_s": 1.8145158810002613,
+      "trials": 1,
+      "pipeline": "Original inputs \u2192 Simple baseline",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 151553.89147782,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Simple baseline: validation fold 3 completed.",
+      "progress": 0.061218248800014405,
+      "elapsed_s": 1.8365505689998827,
+      "trials": 1,
+      "pipeline": "Original inputs \u2192 Simple baseline",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 149449.28384138938,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Simple baseline.",
+      "progress": 0.061252055433336255,
+      "elapsed_s": 1.83756230400013,
+      "trials": 1
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Simple baseline: complete.",
+      "progress": 0.06262423333334179,
+      "elapsed_s": 1.878728142,
+      "trials": 1,
+      "pipeline": "Original inputs \u2192 Simple baseline",
+      "status": "complete",
+      "trial_stage": "baseline",
+      "validation_score": 151057.56064350912,
+      "metric": "rmse",
+      "best_validation_score": 151057.56064350912,
+      "best_pipeline": "Original inputs \u2192 Simple baseline",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 151057.56064350912,
+      "preferred_pipeline": "Original inputs \u2192 Simple baseline",
+      "full_cv_completed": 1
+    },
+    {
+      "stage": "anchor",
+      "message": "Testing Original inputs \u2192 Ridge regression.",
+      "progress": 0.06265005723334979,
+      "elapsed_s": 1.879502419000346,
+      "trials": 2,
+      "pipeline": "Original inputs \u2192 Ridge regression"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 1 completed.",
+      "progress": 0.06319536816666489,
+      "elapsed_s": 1.8958644499998627,
+      "trials": 2,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 20250.98920791622,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 2 completed.",
+      "progress": 0.06356680669999454,
+      "elapsed_s": 1.9070070249999844,
+      "trials": 2,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 19787.010383988105,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 3 completed.",
+      "progress": 0.0640549032000005,
+      "elapsed_s": 1.9216514629997619,
+      "trials": 2,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 17446.98819908416,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Ridge regression.",
+      "progress": 0.06411639423334539,
+      "elapsed_s": 1.9234940000005736,
+      "trials": 2
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Ridge regression: complete.",
+      "progress": 0.06558907909999713,
+      "elapsed_s": 1.9676735550001467,
+      "trials": 2,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "status": "complete",
+      "trial_stage": "anchor",
+      "validation_score": 19161.662596996164,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 2
+    },
+    {
+      "stage": "anchor",
+      "message": "Testing Original inputs \u2192 Histogram gradient boosting.",
+      "progress": 0.06561922086666527,
+      "elapsed_s": 1.9685771670001486,
+      "trials": 3,
+      "pipeline": "Original inputs \u2192 Histogram gradient boosting"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Histogram gradient boosting: validation fold 1 completed.",
+      "progress": 0.06966436563334355,
+      "elapsed_s": 2.089996478000103,
+      "trials": 3,
+      "pipeline": "Original inputs \u2192 Histogram gradient boosting",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 26077.008318540687,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Histogram gradient boosting: validation fold 2 completed.",
+      "progress": 0.07195359943334552,
+      "elapsed_s": 2.15861140800007,
+      "trials": 3,
+      "pipeline": "Original inputs \u2192 Histogram gradient boosting",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 24734.86928421985,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Histogram gradient boosting: validation fold 3 completed.",
+      "progress": 0.07408733853335434,
+      "elapsed_s": 2.2226240820000385,
+      "trials": 3,
+      "pipeline": "Original inputs \u2192 Histogram gradient boosting",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 27273.161863853627,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Histogram gradient boosting.",
+      "progress": 0.07414586406666786,
+      "elapsed_s": 2.2243782460000148,
+      "trials": 3
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Histogram gradient boosting: complete.",
+      "progress": 0.0790872847666833,
+      "elapsed_s": 2.3726197240002875,
+      "trials": 3,
+      "pipeline": "Original inputs \u2192 Histogram gradient boosting",
+      "status": "complete",
+      "trial_stage": "anchor",
+      "validation_score": 26028.34648887139,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 3
+    },
+    {
+      "stage": "anchor",
+      "message": "Testing Original inputs \u2192 Extra trees.",
+      "progress": 0.07912695286668167,
+      "elapsed_s": 2.3738091670002177,
+      "trials": 4,
+      "pipeline": "Original inputs \u2192 Extra trees"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Extra trees: validation fold 1 completed.",
+      "progress": 0.0806143090333535,
+      "elapsed_s": 2.4184332370004995,
+      "trials": 4,
+      "pipeline": "Original inputs \u2192 Extra trees",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 24489.61380245628,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Extra trees: validation fold 2 completed.",
+      "progress": 0.08200995836665849,
+      "elapsed_s": 2.4603020760005165,
+      "trials": 4,
+      "pipeline": "Original inputs \u2192 Extra trees",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 26257.574150908964,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Extra trees: validation fold 3 completed.",
+      "progress": 0.08321180546666558,
+      "elapsed_s": 2.4963576600002853,
+      "trials": 4,
+      "pipeline": "Original inputs \u2192 Extra trees",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 24605.771468470768,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Extra trees.",
+      "progress": 0.08326166130000275,
+      "elapsed_s": 2.4978508499998497,
+      "trials": 4
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Extra trees: complete.",
+      "progress": 0.08689338093333086,
+      "elapsed_s": 2.6068023590005396,
+      "trials": 4,
+      "pipeline": "Original inputs \u2192 Extra trees",
+      "status": "complete",
+      "trial_stage": "anchor",
+      "validation_score": 25117.653140612005,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 4
+    },
+    {
+      "stage": "anchor",
+      "message": "Testing Original inputs \u2192 RBF support vector regression.",
+      "progress": 0.08698671593335044,
+      "elapsed_s": 2.6096021990006193,
+      "trials": 5,
+      "pipeline": "Original inputs \u2192 RBF support vector regression"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 RBF support vector regression: validation fold 1 completed.",
+      "progress": 0.08732811683333543,
+      "elapsed_s": 2.6198462889997245,
+      "trials": 5,
+      "pipeline": "Original inputs \u2192 RBF support vector regression",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 26402.243132007952,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 RBF support vector regression: validation fold 2 completed.",
+      "progress": 0.08757662573334528,
+      "elapsed_s": 2.6273008250000203,
+      "trials": 5,
+      "pipeline": "Original inputs \u2192 RBF support vector regression",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 25434.162356987326,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 RBF support vector regression: validation fold 3 completed.",
+      "progress": 0.08780003846668478,
+      "elapsed_s": 2.6340031770005226,
+      "trials": 5,
+      "pipeline": "Original inputs \u2192 RBF support vector regression",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 29404.06960656352,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 RBF support vector regression.",
+      "progress": 0.08785254193335276,
+      "elapsed_s": 2.6355784220004352,
+      "trials": 5
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 RBF support vector regression: complete.",
+      "progress": 0.08865458553333762,
+      "elapsed_s": 2.659638767000615,
+      "trials": 5,
+      "pipeline": "Original inputs \u2192 RBF support vector regression",
+      "status": "complete",
+      "trial_stage": "anchor",
+      "validation_score": 27080.158365186264,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 5
+    },
+    {
+      "stage": "challenge",
+      "message": "Testing Principal components \u2192 Bayesian ridge.",
+      "progress": 0.0887032632333406,
+      "elapsed_s": 2.6610984569997527,
+      "trials": 6,
+      "pipeline": "Principal components \u2192 Bayesian ridge"
+    },
+    {
+      "stage": "validation",
+      "message": "Principal components \u2192 Bayesian ridge: validation fold 1 completed.",
+      "progress": 0.08940825650000382,
+      "elapsed_s": 2.6822526930000095,
+      "trials": 6,
+      "pipeline": "Principal components \u2192 Bayesian ridge",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 30026.27889677505,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Principal components \u2192 Bayesian ridge: validation fold 2 completed.",
+      "progress": 0.0901325712333346,
+      "elapsed_s": 2.7039808520003135,
+      "trials": 6,
+      "pipeline": "Principal components \u2192 Bayesian ridge",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 27126.079440249097,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Principal components \u2192 Bayesian ridge: validation fold 3 completed.",
+      "progress": 0.09066174950000155,
+      "elapsed_s": 2.719855479999751,
+      "trials": 6,
+      "pipeline": "Principal components \u2192 Bayesian ridge",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 27289.307735920054,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Principal components \u2192 Bayesian ridge.",
+      "progress": 0.09073699860000488,
+      "elapsed_s": 2.7221128330002102,
+      "trials": 6
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Principal components \u2192 Bayesian ridge: complete.",
+      "progress": 0.09173989490000167,
+      "elapsed_s": 2.7521976580001137,
+      "trials": 6,
+      "pipeline": "Principal components \u2192 Bayesian ridge",
+      "status": "complete",
+      "trial_stage": "challenge",
+      "validation_score": 28147.222024314735,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 6
+    },
+    {
+      "stage": "challenge",
+      "message": "Testing Original inputs \u2192 Random forest.",
+      "progress": 0.09178821940001096,
+      "elapsed_s": 2.7536471330004133,
+      "trials": 7,
+      "pipeline": "Original inputs \u2192 Random forest"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Random forest: validation fold 1 completed.",
+      "progress": 0.09382186926668509,
+      "elapsed_s": 2.814659702999961,
+      "trials": 7,
+      "pipeline": "Original inputs \u2192 Random forest",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 25389.630963884665,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Random forest: validation fold 2 completed.",
+      "progress": 0.09553373886668244,
+      "elapsed_s": 2.8660162420001143,
+      "trials": 7,
+      "pipeline": "Original inputs \u2192 Random forest",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 28283.740472072586,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Random forest: validation fold 3 completed.",
+      "progress": 0.09731864106667369,
+      "elapsed_s": 2.9195633380004438,
+      "trials": 7,
+      "pipeline": "Original inputs \u2192 Random forest",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 28294.27514106931,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Random forest.",
+      "progress": 0.09741535480000797,
+      "elapsed_s": 2.9224634180000066,
+      "trials": 7
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Random forest: complete.",
+      "progress": 0.1022937741666586,
+      "elapsed_s": 3.068814416999885,
+      "trials": 7,
+      "pipeline": "Original inputs \u2192 Random forest",
+      "status": "complete",
+      "trial_stage": "challenge",
+      "validation_score": 27322.54885900885,
+      "metric": "rmse",
+      "best_validation_score": 19161.662596996164,
+      "best_pipeline": "Original inputs \u2192 Ridge regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 19161.662596996164,
+      "preferred_pipeline": "Original inputs \u2192 Ridge regression",
+      "full_cv_completed": 7
+    },
+    {
+      "stage": "challenge",
+      "message": "Testing Original inputs \u2192 Linear support vector regression.",
+      "progress": 0.1024530061000102,
+      "elapsed_s": 3.0735910339999464,
+      "trials": 8,
+      "pipeline": "Original inputs \u2192 Linear support vector regression"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 1 completed.",
+      "progress": 0.10286421710000772,
+      "elapsed_s": 3.0859293069997875,
+      "trials": 8,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 20547.441423158503,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 2 completed.",
+      "progress": 0.10326830970000932,
+      "elapsed_s": 3.0980521450001106,
+      "trials": 8,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 19786.0011617039,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 3 completed.",
+      "progress": 0.10365613346666577,
+      "elapsed_s": 3.109687128000587,
+      "trials": 8,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 16253.141038352715,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Linear support vector regression.",
+      "progress": 0.10371021526667998,
+      "elapsed_s": 3.111307821000082,
+      "trials": 8
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Linear support vector regression: complete.",
+      "progress": 0.1049202914333364,
+      "elapsed_s": 3.1476097639997533,
+      "trials": 8,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "status": "complete",
+      "trial_stage": "challenge",
+      "validation_score": 18862.194541071705,
+      "metric": "rmse",
+      "best_validation_score": 18862.194541071705,
+      "best_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 18862.194541071705,
+      "preferred_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "full_cv_completed": 8
+    },
+    {
+      "stage": "tune",
+      "message": "Testing Original inputs \u2192 Linear support vector regression.",
+      "progress": 0.10504133583332684,
+      "elapsed_s": 3.151241016000313,
+      "trials": 9,
+      "pipeline": "Original inputs \u2192 Linear support vector regression"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 1 completed.",
+      "progress": 0.10589196079999966,
+      "elapsed_s": 3.1767619390002437,
+      "trials": 9,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 20777.238386056517,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 2 completed.",
+      "progress": 0.10676157943335056,
+      "elapsed_s": 3.2028507679997347,
+      "trials": 9,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 20413.92537428509,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Linear support vector regression: validation fold 3 completed.",
+      "progress": 0.10738683429999582,
+      "elapsed_s": 3.221608243999981,
+      "trials": 9,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 17384.971721366735,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Linear support vector regression.",
+      "progress": 0.1075209674333261,
+      "elapsed_s": 3.225631606999741,
+      "trials": 9
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Linear support vector regression: complete.",
+      "progress": 0.10885368770001756,
+      "elapsed_s": 3.265611703000104,
+      "trials": 9,
+      "pipeline": "Original inputs \u2192 Linear support vector regression",
+      "status": "complete",
+      "trial_stage": "tune",
+      "validation_score": 19525.37849390278,
+      "metric": "rmse",
+      "best_validation_score": 18862.194541071705,
+      "best_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 18862.194541071705,
+      "preferred_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "full_cv_completed": 9
+    },
+    {
+      "stage": "challenge",
+      "message": "Testing Original inputs \u2192 Gradient boosting.",
+      "progress": 0.10898936716666867,
+      "elapsed_s": 3.2696816160005255,
+      "trials": 10,
+      "pipeline": "Original inputs \u2192 Gradient boosting"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Gradient boosting: validation fold 1 completed.",
+      "progress": 0.11019840243334329,
+      "elapsed_s": 3.3059559789999184,
+      "trials": 10,
+      "pipeline": "Original inputs \u2192 Gradient boosting",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 25178.32827008383,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Gradient boosting: validation fold 2 completed.",
+      "progress": 0.11126684280000822,
+      "elapsed_s": 3.3380088690000775,
+      "trials": 10,
+      "pipeline": "Original inputs \u2192 Gradient boosting",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 25633.796513499405,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Gradient boosting: validation fold 3 completed.",
+      "progress": 0.11232724673333602,
+      "elapsed_s": 3.369821088000208,
+      "trials": 10,
+      "pipeline": "Original inputs \u2192 Gradient boosting",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 24508.04445133647,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Gradient boosting.",
+      "progress": 0.11244600903334383,
+      "elapsed_s": 3.3733833160003996,
+      "trials": 10
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Gradient boosting: complete.",
+      "progress": 0.11467349516666824,
+      "elapsed_s": 3.4402058659998147,
+      "trials": 10,
+      "pipeline": "Original inputs \u2192 Gradient boosting",
+      "status": "complete",
+      "trial_stage": "challenge",
+      "validation_score": 25106.72307830657,
+      "metric": "rmse",
+      "best_validation_score": 18862.194541071705,
+      "best_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 18862.194541071705,
+      "preferred_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "full_cv_completed": 10
+    },
+    {
+      "stage": "tune",
+      "message": "Testing Original inputs \u2192 Ridge regression.",
+      "progress": 0.11482680183335106,
+      "elapsed_s": 3.4448051870003837,
+      "trials": 12,
+      "pipeline": "Original inputs \u2192 Ridge regression"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 1 completed.",
+      "progress": 0.11535931316666392,
+      "elapsed_s": 3.4607835309998336,
+      "trials": 12,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 140715.81020218684,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 2 completed.",
+      "progress": 0.11567706929999985,
+      "elapsed_s": 3.4703154440003345,
+      "trials": 12,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 141485.10727712457,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Ridge regression: validation fold 3 completed.",
+      "progress": 0.11595438119999622,
+      "elapsed_s": 3.478633929999887,
+      "trials": 12,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 138753.15386632862,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Ridge regression.",
+      "progress": 0.11606234523333114,
+      "elapsed_s": 3.4818731410005057,
+      "trials": 12
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Ridge regression: complete.",
+      "progress": 0.11697712270000314,
+      "elapsed_s": 3.5093148530004328,
+      "trials": 12,
+      "pipeline": "Original inputs \u2192 Ridge regression",
+      "status": "complete",
+      "trial_stage": "tune",
+      "validation_score": 140318.02378188,
+      "metric": "rmse",
+      "best_validation_score": 18862.194541071705,
+      "best_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 18862.194541071705,
+      "preferred_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "full_cv_completed": 11
+    },
+    {
+      "stage": "challenge",
+      "message": "Testing Original inputs \u2192 Elastic net.",
+      "progress": 0.11707624673332855,
+      "elapsed_s": 3.5122880930002793,
+      "trials": 13,
+      "pipeline": "Original inputs \u2192 Elastic net"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Elastic net: validation fold 1 completed.",
+      "progress": 0.117466350266659,
+      "elapsed_s": 3.523993222000172,
+      "trials": 13,
+      "pipeline": "Original inputs \u2192 Elastic net",
+      "fold": 1,
+      "folds": 3,
+      "fold_score": 20101.07703863185,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Elastic net: validation fold 2 completed.",
+      "progress": 0.1177420293666728,
+      "elapsed_s": 3.5322641160000785,
+      "trials": 13,
+      "pipeline": "Original inputs \u2192 Elastic net",
+      "fold": 2,
+      "folds": 3,
+      "fold_score": 19521.989336497463,
+      "metric": "rmse"
+    },
+    {
+      "stage": "validation",
+      "message": "Original inputs \u2192 Elastic net: validation fold 3 completed.",
+      "progress": 0.11806962866667163,
+      "elapsed_s": 3.542092235000382,
+      "trials": 13,
+      "pipeline": "Original inputs \u2192 Elastic net",
+      "fold": 3,
+      "folds": 3,
+      "fold_score": 17205.388541985867,
+      "metric": "rmse"
+    },
+    {
+      "stage": "refit",
+      "message": "Saving a fully trained Original inputs \u2192 Elastic net.",
+      "progress": 0.11821573653332962,
+      "elapsed_s": 3.546474679000312,
+      "trials": 13
+    },
+    {
+      "stage": "trial_complete",
+      "message": "Original inputs \u2192 Elastic net: complete.",
+      "progress": 0.11907945440001035,
+      "elapsed_s": 3.5723847340004795,
+      "trials": 13,
+      "pipeline": "Original inputs \u2192 Elastic net",
+      "status": "complete",
+      "trial_stage": "challenge",
+      "validation_score": 18942.818305705063,
+      "metric": "rmse",
+      "best_validation_score": 18862.194541071705,
+      "best_pipeline": "Original inputs \u2192 Linear support vector regression",
+      "selection_mode": "preferences",
+      "preferred_validation_score": 18942.818305705063,
+      "preferred_pipeline": "Original inputs \u2192 Elastic net",
+      "full_cv_completed": 12
+    },
+    {
+      "stage": "ensemble",
+      "message": "Checking complementary models using aligned validation predictions.",
+      "progress": 0.11938358070001413,
+      "elapsed_s": 3.581508553000276,
+      "trials": 13
+    },
+    {
+      "stage": "complete",
+      "message": "Your trained model is ready: Original inputs \u2192 Elastic net.",
+      "progress": 1.0,
+      "elapsed_s": 3.641823121000016,
+      "trials": 14
+    }
+  ],
+  "candidates": [
+    {
+      "trial": 0,
+      "pipeline_id": "regression.tabular.raw.baseline",
+      "name": "Original inputs \u2192 Simple baseline",
+      "family": "baseline",
+      "representation": "raw",
+      "stage": "baseline",
+      "status": "complete",
+      "score": 151057.56064350912,
+      "fold_scores": [
+        152169.506611318,
+        151553.89147782,
+        149449.28384138938
+      ],
+      "elapsed_s": 1.8605544940000982,
+      "model_bytes": 3427,
+      "latency_ms_per_row": 0.046399312495282174,
+      "feasible": true,
+      "params": {
+        "scaler": "standard"
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 151057.56064350912,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": true,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.964408484096506,
+        "size": 1.0
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 1,
+      "pipeline_id": "regression.tabular.raw.ridge",
+      "name": "Original inputs \u2192 Ridge regression",
+      "family": "ridge",
+      "representation": "raw",
+      "stage": "anchor",
+      "status": "complete",
+      "score": 19161.662596996164,
+      "fold_scores": [
+        20250.98920791622,
+        19787.010383988105,
+        17446.98819908416
+      ],
+      "elapsed_s": 0.08717999200052873,
+      "model_bytes": 4897,
+      "latency_ms_per_row": 0.05441295311925387,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "alpha": 1.0
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 19161.662596996164,
+      "within_accuracy_guardrail": true,
+      "preference_eligible": true,
+      "pareto_optimal": true,
+      "preference_score": 0.7829357259906986,
+      "preference_components": {
+        "accuracy": 0.6349636110037664,
+        "latency": 0.8223757039729799,
+        "size": 1.0
+      },
+      "preference_rank": 3,
+      "selected": false
+    },
+    {
+      "trial": 2,
+      "pipeline_id": "regression.tabular.raw.hist_gradient_boosting",
+      "name": "Original inputs \u2192 Histogram gradient boosting",
+      "family": "hist_gradient_boosting",
+      "representation": "raw",
+      "stage": "anchor",
+      "status": "complete",
+      "score": 26028.34648887139,
+      "fold_scores": [
+        26077.008318540687,
+        24734.86928421985,
+        27273.161863853627
+      ],
+      "elapsed_s": 0.4024251049995655,
+      "model_bytes": 317019,
+      "latency_ms_per_row": 0.064699234386012,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.01,
+        "max_iter": 160
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 26028.34648887139,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": false,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.6916293685906377,
+        "size": 0.015447023679968709
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 3,
+      "pipeline_id": "regression.tabular.raw.extra_trees",
+      "name": "Original inputs \u2192 Extra trees",
+      "family": "extra_trees",
+      "representation": "raw",
+      "stage": "anchor",
+      "status": "complete",
+      "score": 25117.653140612005,
+      "fold_scores": [
+        24489.61380245628,
+        26257.574150908964,
+        24605.771468470768
+      ],
+      "elapsed_s": 0.2318742959996598,
+      "model_bytes": 1679868,
+      "latency_ms_per_row": 0.08023953125757544,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "n_estimators": 64,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 25117.653140612005,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": false,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.557678863838957,
+        "size": 0.002915109996737839
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 4,
+      "pipeline_id": "regression.tabular.raw.rbf_svr",
+      "name": "Original inputs \u2192 RBF support vector regression",
+      "family": "rbf_svr",
+      "representation": "raw",
+      "stage": "anchor",
+      "status": "complete",
+      "score": 27080.158365186264,
+      "fold_scores": [
+        26402.243132007952,
+        25434.162356987326,
+        29404.06960656352
+      ],
+      "elapsed_s": 0.048588154999379185,
+      "model_bytes": 14950,
+      "latency_ms_per_row": 0.04875457813113826,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "C": 1.0,
+        "gamma": "scale",
+        "epsilon": 0.05
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 27080.158365186264,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": false,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.9178192559954869,
+        "size": 0.32755852842809363
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 5,
+      "pipeline_id": "regression.tabular.pca.bayesian_ridge",
+      "name": "Principal components \u2192 Bayesian ridge",
+      "family": "bayesian_ridge",
+      "representation": "pca",
+      "stage": "challenge",
+      "status": "complete",
+      "score": 28147.222024314735,
+      "fold_scores": [
+        30026.27889677505,
+        27126.079440249097,
+        27289.307735920054
+      ],
+      "elapsed_s": 0.08939218700015772,
+      "model_bytes": 6849,
+      "latency_ms_per_row": 0.04073984375452255,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "pca_variance": 0.95
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 28147.222024314735,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": true,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 1.0,
+        "size": 0.7149948897649292
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 6,
+      "pipeline_id": "regression.tabular.raw.random_forest",
+      "name": "Original inputs \u2192 Random forest",
+      "family": "random_forest",
+      "representation": "raw",
+      "stage": "challenge",
+      "status": "complete",
+      "score": 27322.54885900885,
+      "fold_scores": [
+        25389.630963884665,
+        28283.740472072586,
+        28294.27514106931
+      ],
+      "elapsed_s": 0.3137876850005341,
+      "model_bytes": 1074924,
+      "latency_ms_per_row": 0.10251542187234008,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "n_estimators": 64,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 27322.54885900885,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": false,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.43649911212791564,
+        "size": 0.004555670912548236
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 7,
+      "pipeline_id": "regression.tabular.raw.linear_svr",
+      "name": "Original inputs \u2192 Linear support vector regression",
+      "family": "linear_svr",
+      "representation": "raw",
+      "stage": "challenge",
+      "status": "complete",
+      "score": 18862.194541071705,
+      "fold_scores": [
+        20547.441423158503,
+        19786.0011617039,
+        16253.141038352715
+      ],
+      "elapsed_s": 0.07223413100018661,
+      "model_bytes": 5030,
+      "latency_ms_per_row": 0.057662515629886,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "C": 1.0,
+        "epsilon": 0.05
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 18862.194541071705,
+      "within_accuracy_guardrail": true,
+      "preference_eligible": true,
+      "pareto_optimal": true,
+      "preference_score": 0.8864195049087193,
+      "preference_components": {
+        "accuracy": 0.9532385949918264,
+        "latency": 0.7760308432243059,
+        "size": 0.973558648111332
+      },
+      "preference_rank": 2,
+      "selected": false
+    },
+    {
+      "trial": 8,
+      "pipeline_id": "regression.tabular.raw.linear_svr",
+      "name": "Original inputs \u2192 Linear support vector regression",
+      "family": "linear_svr",
+      "representation": "raw",
+      "stage": "tune",
+      "status": "complete",
+      "score": 19525.37849390278,
+      "fold_scores": [
+        20777.238386056517,
+        20413.92537428509,
+        17384.971721366735
+      ],
+      "elapsed_s": 0.11194678399988334,
+      "model_bytes": 4950,
+      "latency_ms_per_row": 0.08360449999145203,
+      "feasible": true,
+      "params": {
+        "scaler": "robust",
+        "C": 0.8024789945356486,
+        "epsilon": 0.003736704757800662
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 19525.37849390278,
+      "within_accuracy_guardrail": true,
+      "preference_eligible": true,
+      "pareto_optimal": false,
+      "preference_score": 0.5113141815371907,
+      "preference_components": {
+        "accuracy": 0.24840594993103815,
+        "latency": 0.5352330392654738,
+        "size": 0.9892929292929293
+      },
+      "preference_rank": 5,
+      "selected": false
+    },
+    {
+      "trial": 9,
+      "pipeline_id": "regression.tabular.raw.gradient_boosting",
+      "name": "Original inputs \u2192 Gradient boosting",
+      "family": "gradient_boosting",
+      "representation": "raw",
+      "stage": "challenge",
+      "status": "complete",
+      "score": 25106.72307830657,
+      "fold_scores": [
+        25178.32827008383,
+        25633.796513499405,
+        24508.04445133647
+      ],
+      "elapsed_s": 0.16614249699978245,
+      "model_bytes": 99142,
+      "latency_ms_per_row": 0.07231209374936043,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "n_estimators": 64,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 0.01,
+        "max_iter": 160
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 25106.72307830657,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": false,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.6188161385811198,
+        "size": 0.04939379879364951
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 10,
+      "pipeline_id": "regression.tabular.raw.gradient_boosting",
+      "name": "Original inputs \u2192 Gradient boosting",
+      "family": "gradient_boosting",
+      "representation": "raw",
+      "stage": "tune",
+      "status": "failed",
+      "elapsed_s": 0.0,
+      "error": "'1' not in (2, 5, 10, 20).",
+      "selected": false
+    },
+    {
+      "trial": 11,
+      "pipeline_id": "regression.tabular.raw.ridge",
+      "name": "Original inputs \u2192 Ridge regression",
+      "family": "ridge",
+      "representation": "raw",
+      "stage": "tune",
+      "status": "complete",
+      "score": 140318.02378188,
+      "fold_scores": [
+        140715.81020218684,
+        141485.10727712457,
+        138753.15386632862
+      ],
+      "elapsed_s": 0.06084719699993002,
+      "model_bytes": 4903,
+      "latency_ms_per_row": 0.045804812501160086,
+      "feasible": true,
+      "params": {
+        "scaler": "robust",
+        "alpha": 883.663736136492
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 140318.02378188,
+      "within_accuracy_guardrail": false,
+      "preference_eligible": false,
+      "pareto_optimal": true,
+      "preference_score": null,
+      "preference_components": {
+        "accuracy": 0.0,
+        "latency": 0.9769255277611241,
+        "size": 0.9987762594330002
+      },
+      "preference_rank": null,
+      "selected": false
+    },
+    {
+      "trial": 12,
+      "pipeline_id": "regression.tabular.raw.elastic_net",
+      "name": "Original inputs \u2192 Elastic net",
+      "family": "elastic_net",
+      "representation": "raw",
+      "stage": "challenge",
+      "status": "complete",
+      "score": 18942.818305705063,
+      "fold_scores": [
+        20101.07703863185,
+        19521.989336497463,
+        17205.388541985867
+      ],
+      "elapsed_s": 0.057454378999864275,
+      "model_bytes": 5078,
+      "latency_ms_per_row": 0.04474789062669515,
+      "feasible": true,
+      "params": {
+        "scaler": "standard",
+        "alpha": 0.001,
+        "l1_ratio": 0.5
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 18942.818305705063,
+      "within_accuracy_guardrail": true,
+      "preference_eligible": true,
+      "pareto_optimal": true,
+      "preference_score": 0.9398918363287068,
+      "preference_components": {
+        "accuracy": 0.8675515679781276,
+        "latency": 1.0,
+        "size": 0.9643560456872785
+      },
+      "preference_rank": 1,
+      "selected": true
+    },
+    {
+      "trial": 13,
+      "pipeline_id": "ensemble.convex_oof",
+      "name": "Complementary model ensemble",
+      "family": "ensemble",
+      "representation": "combined",
+      "stage": "ensemble",
+      "status": "complete",
+      "score": 18818.19627619199,
+      "fold_scores": [
+        20310.4595937838,
+        19705.795114296034,
+        16438.334120496133
+      ],
+      "elapsed_s": 0.0473897930005478,
+      "model_bytes": 8819,
+      "latency_ms_per_row": 0.1012581249995037,
+      "feasible": true,
+      "params": {
+        "members": [
+          "regression.tabular.raw.linear_svr",
+          "regression.tabular.raw.ridge"
+        ],
+        "weights": [
+          0.75,
+          0.25
+        ],
+        "weight_configurations_evaluated": 10
+      },
+      "validation_score_kind": "selection_cv",
+      "loss": 18818.19627619199,
+      "within_accuracy_guardrail": true,
+      "preference_eligible": true,
+      "pareto_optimal": true,
+      "preference_score": 0.6878232803229184,
+      "preference_components": {
+        "accuracy": 1.0,
+        "latency": 0.4419190126907295,
+        "size": 0.555278376233133
+      },
+      "preference_rank": 4,
+      "selected": false
+    }
+  ],
+  "interpretation": {
+    "goal": "Predict the sale price of a home from its size, age, bedrooms, and neighbourhood.",
+    "task": "regression",
+    "input_kind": "tabular",
+    "target": "sale_price",
+    "features": [
+      "area_sqft",
+      "age_years",
+      "bedrooms",
+      "neighbourhood"
+    ],
+    "group_column": null,
+    "time_column": null,
+    "split": "iid",
+    "metric": "rmse",
+    "positive_label": null,
+    "sampling_rate": null,
+    "gap": 0,
+    "prefer_equation": false,
+    "max_latency_ms": null,
+    "max_model_mb": null,
+    "parser": "rules",
+    "assumptions": [
+      "The numerical target is interpreted as a continuous prediction."
+    ],
+    "warnings": [],
+    "questions": [],
+    "summary": "Predict sale_price as a number from 4 inputs, and validate on held-out examples. Optimize prediction error (rmse).",
+    "evidence": [
+      {
+        "field": "target",
+        "value": "sale_price",
+        "source": "Goal and data checks",
+        "explanation": "This column supplies the known answers and is excluded from predictors."
+      },
+      {
+        "field": "task",
+        "value": "regression",
+        "source": "Goal and data checks",
+        "explanation": "Category predictions and numerical predictions use different objectives."
+      },
+      {
+        "field": "input_kind",
+        "value": "tabular",
+        "source": "Goal and data checks",
+        "explanation": "Signal windows treat ordered columns as samples; tables treat columns as distinct attributes."
+      },
+      {
+        "field": "metric",
+        "value": "rmse",
+        "source": "Goal and data checks",
+        "explanation": "This is the objective used to compare complete validation results."
+      },
+      {
+        "field": "split",
+        "value": "iid",
+        "source": "Goal and data checks",
+        "explanation": "This boundary determines which examples can be used to validate each fit."
+      }
+    ]
+  },
+  "result": {
+    "selected": {
+      "trial": 12,
+      "pipeline_id": "regression.tabular.raw.elastic_net",
+      "name": "Original inputs \u2192 Elastic net",
+      "family": "elastic_net",
+      "representation": "raw",
+      "backend": "sklearn",
+      "params": {
+        "scaler": "standard",
+        "alpha": 0.001,
+        "l1_ratio": 0.5
+      },
+      "seed": 42,
+      "id": "regression.tabular.raw.elastic_net"
+    },
+    "metric": "rmse",
+    "metric_label": "Prediction error (RMSE)",
+    "score": 18942.818305705063,
+    "score_kind": "selection_cv",
+    "validation_metrics": {
+      "rmse": 18984.08772848138,
+      "mae": 15533.832503540054,
+      "r2": 0.9839739567503124
+    },
+    "validation": {
+      "strategy": "iid",
+      "folds": 3,
+      "gap": 0,
+      "split_sha256": "d944711c39a648fc3a7984c5378d38ca9637a7ef76973a6fc3f64aa162ef1326",
+      "warnings": []
+    },
+    "leaderboard": [
+      {
+        "trial": 0,
+        "pipeline_id": "regression.tabular.raw.baseline",
+        "name": "Original inputs \u2192 Simple baseline",
+        "family": "baseline",
+        "representation": "raw",
+        "stage": "baseline",
+        "status": "complete",
+        "score": 151057.56064350912,
+        "fold_scores": [
+          152169.506611318,
+          151553.89147782,
+          149449.28384138938
+        ],
+        "elapsed_s": 1.8605544940000982,
+        "model_bytes": 3427,
+        "latency_ms_per_row": 0.046399312495282174,
+        "feasible": true,
+        "params": {
+          "scaler": "standard"
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 151057.56064350912,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": true,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.964408484096506,
+          "size": 1.0
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 1,
+        "pipeline_id": "regression.tabular.raw.ridge",
+        "name": "Original inputs \u2192 Ridge regression",
+        "family": "ridge",
+        "representation": "raw",
+        "stage": "anchor",
+        "status": "complete",
+        "score": 19161.662596996164,
+        "fold_scores": [
+          20250.98920791622,
+          19787.010383988105,
+          17446.98819908416
+        ],
+        "elapsed_s": 0.08717999200052873,
+        "model_bytes": 4897,
+        "latency_ms_per_row": 0.05441295311925387,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "alpha": 1.0
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 19161.662596996164,
+        "within_accuracy_guardrail": true,
+        "preference_eligible": true,
+        "pareto_optimal": true,
+        "preference_score": 0.7829357259906986,
+        "preference_components": {
+          "accuracy": 0.6349636110037664,
+          "latency": 0.8223757039729799,
+          "size": 1.0
+        },
+        "preference_rank": 3,
+        "selected": false
+      },
+      {
+        "trial": 2,
+        "pipeline_id": "regression.tabular.raw.hist_gradient_boosting",
+        "name": "Original inputs \u2192 Histogram gradient boosting",
+        "family": "hist_gradient_boosting",
+        "representation": "raw",
+        "stage": "anchor",
+        "status": "complete",
+        "score": 26028.34648887139,
+        "fold_scores": [
+          26077.008318540687,
+          24734.86928421985,
+          27273.161863853627
+        ],
+        "elapsed_s": 0.4024251049995655,
+        "model_bytes": 317019,
+        "latency_ms_per_row": 0.064699234386012,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "learning_rate": 0.08,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 0.01,
+          "max_iter": 160
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 26028.34648887139,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": false,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.6916293685906377,
+          "size": 0.015447023679968709
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 3,
+        "pipeline_id": "regression.tabular.raw.extra_trees",
+        "name": "Original inputs \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "raw",
+        "stage": "anchor",
+        "status": "complete",
+        "score": 25117.653140612005,
+        "fold_scores": [
+          24489.61380245628,
+          26257.574150908964,
+          24605.771468470768
+        ],
+        "elapsed_s": 0.2318742959996598,
+        "model_bytes": 1679868,
+        "latency_ms_per_row": 0.08023953125757544,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 64,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 25117.653140612005,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": false,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.557678863838957,
+          "size": 0.002915109996737839
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 4,
+        "pipeline_id": "regression.tabular.raw.rbf_svr",
+        "name": "Original inputs \u2192 RBF support vector regression",
+        "family": "rbf_svr",
+        "representation": "raw",
+        "stage": "anchor",
+        "status": "complete",
+        "score": 27080.158365186264,
+        "fold_scores": [
+          26402.243132007952,
+          25434.162356987326,
+          29404.06960656352
+        ],
+        "elapsed_s": 0.048588154999379185,
+        "model_bytes": 14950,
+        "latency_ms_per_row": 0.04875457813113826,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "C": 1.0,
+          "gamma": "scale",
+          "epsilon": 0.05
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 27080.158365186264,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": false,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.9178192559954869,
+          "size": 0.32755852842809363
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 5,
+        "pipeline_id": "regression.tabular.pca.bayesian_ridge",
+        "name": "Principal components \u2192 Bayesian ridge",
+        "family": "bayesian_ridge",
+        "representation": "pca",
+        "stage": "challenge",
+        "status": "complete",
+        "score": 28147.222024314735,
+        "fold_scores": [
+          30026.27889677505,
+          27126.079440249097,
+          27289.307735920054
+        ],
+        "elapsed_s": 0.08939218700015772,
+        "model_bytes": 6849,
+        "latency_ms_per_row": 0.04073984375452255,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "pca_variance": 0.95
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 28147.222024314735,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": true,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 1.0,
+          "size": 0.7149948897649292
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 6,
+        "pipeline_id": "regression.tabular.raw.random_forest",
+        "name": "Original inputs \u2192 Random forest",
+        "family": "random_forest",
+        "representation": "raw",
+        "stage": "challenge",
+        "status": "complete",
+        "score": 27322.54885900885,
+        "fold_scores": [
+          25389.630963884665,
+          28283.740472072586,
+          28294.27514106931
+        ],
+        "elapsed_s": 0.3137876850005341,
+        "model_bytes": 1074924,
+        "latency_ms_per_row": 0.10251542187234008,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 64,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 27322.54885900885,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": false,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.43649911212791564,
+          "size": 0.004555670912548236
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 7,
+        "pipeline_id": "regression.tabular.raw.linear_svr",
+        "name": "Original inputs \u2192 Linear support vector regression",
+        "family": "linear_svr",
+        "representation": "raw",
+        "stage": "challenge",
+        "status": "complete",
+        "score": 18862.194541071705,
+        "fold_scores": [
+          20547.441423158503,
+          19786.0011617039,
+          16253.141038352715
+        ],
+        "elapsed_s": 0.07223413100018661,
+        "model_bytes": 5030,
+        "latency_ms_per_row": 0.057662515629886,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "C": 1.0,
+          "epsilon": 0.05
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 18862.194541071705,
+        "within_accuracy_guardrail": true,
+        "preference_eligible": true,
+        "pareto_optimal": true,
+        "preference_score": 0.8864195049087193,
+        "preference_components": {
+          "accuracy": 0.9532385949918264,
+          "latency": 0.7760308432243059,
+          "size": 0.973558648111332
+        },
+        "preference_rank": 2,
+        "selected": false
+      },
+      {
+        "trial": 8,
+        "pipeline_id": "regression.tabular.raw.linear_svr",
+        "name": "Original inputs \u2192 Linear support vector regression",
+        "family": "linear_svr",
+        "representation": "raw",
+        "stage": "tune",
+        "status": "complete",
+        "score": 19525.37849390278,
+        "fold_scores": [
+          20777.238386056517,
+          20413.92537428509,
+          17384.971721366735
+        ],
+        "elapsed_s": 0.11194678399988334,
+        "model_bytes": 4950,
+        "latency_ms_per_row": 0.08360449999145203,
+        "feasible": true,
+        "params": {
+          "scaler": "robust",
+          "C": 0.8024789945356486,
+          "epsilon": 0.003736704757800662
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 19525.37849390278,
+        "within_accuracy_guardrail": true,
+        "preference_eligible": true,
+        "pareto_optimal": false,
+        "preference_score": 0.5113141815371907,
+        "preference_components": {
+          "accuracy": 0.24840594993103815,
+          "latency": 0.5352330392654738,
+          "size": 0.9892929292929293
+        },
+        "preference_rank": 5,
+        "selected": false
+      },
+      {
+        "trial": 9,
+        "pipeline_id": "regression.tabular.raw.gradient_boosting",
+        "name": "Original inputs \u2192 Gradient boosting",
+        "family": "gradient_boosting",
+        "representation": "raw",
+        "stage": "challenge",
+        "status": "complete",
+        "score": 25106.72307830657,
+        "fold_scores": [
+          25178.32827008383,
+          25633.796513499405,
+          24508.04445133647
+        ],
+        "elapsed_s": 0.16614249699978245,
+        "model_bytes": 99142,
+        "latency_ms_per_row": 0.07231209374936043,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 64,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0,
+          "learning_rate": 0.08,
+          "max_leaf_nodes": 31,
+          "l2_regularization": 0.01,
+          "max_iter": 160
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 25106.72307830657,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": false,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.6188161385811198,
+          "size": 0.04939379879364951
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 10,
+        "pipeline_id": "regression.tabular.raw.gradient_boosting",
+        "name": "Original inputs \u2192 Gradient boosting",
+        "family": "gradient_boosting",
+        "representation": "raw",
+        "stage": "tune",
+        "status": "failed",
+        "elapsed_s": 0.0,
+        "error": "'1' not in (2, 5, 10, 20).",
+        "selected": false
+      },
+      {
+        "trial": 11,
+        "pipeline_id": "regression.tabular.raw.ridge",
+        "name": "Original inputs \u2192 Ridge regression",
+        "family": "ridge",
+        "representation": "raw",
+        "stage": "tune",
+        "status": "complete",
+        "score": 140318.02378188,
+        "fold_scores": [
+          140715.81020218684,
+          141485.10727712457,
+          138753.15386632862
+        ],
+        "elapsed_s": 0.06084719699993002,
+        "model_bytes": 4903,
+        "latency_ms_per_row": 0.045804812501160086,
+        "feasible": true,
+        "params": {
+          "scaler": "robust",
+          "alpha": 883.663736136492
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 140318.02378188,
+        "within_accuracy_guardrail": false,
+        "preference_eligible": false,
+        "pareto_optimal": true,
+        "preference_score": null,
+        "preference_components": {
+          "accuracy": 0.0,
+          "latency": 0.9769255277611241,
+          "size": 0.9987762594330002
+        },
+        "preference_rank": null,
+        "selected": false
+      },
+      {
+        "trial": 12,
+        "pipeline_id": "regression.tabular.raw.elastic_net",
+        "name": "Original inputs \u2192 Elastic net",
+        "family": "elastic_net",
+        "representation": "raw",
+        "stage": "challenge",
+        "status": "complete",
+        "score": 18942.818305705063,
+        "fold_scores": [
+          20101.07703863185,
+          19521.989336497463,
+          17205.388541985867
+        ],
+        "elapsed_s": 0.057454378999864275,
+        "model_bytes": 5078,
+        "latency_ms_per_row": 0.04474789062669515,
+        "feasible": true,
+        "params": {
+          "scaler": "standard",
+          "alpha": 0.001,
+          "l1_ratio": 0.5
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 18942.818305705063,
+        "within_accuracy_guardrail": true,
+        "preference_eligible": true,
+        "pareto_optimal": true,
+        "preference_score": 0.9398918363287068,
+        "preference_components": {
+          "accuracy": 0.8675515679781276,
+          "latency": 1.0,
+          "size": 0.9643560456872785
+        },
+        "preference_rank": 1,
+        "selected": true
+      },
+      {
+        "trial": 13,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "stage": "ensemble",
+        "status": "complete",
+        "score": 18818.19627619199,
+        "fold_scores": [
+          20310.4595937838,
+          19705.795114296034,
+          16438.334120496133
+        ],
+        "elapsed_s": 0.0473897930005478,
+        "model_bytes": 8819,
+        "latency_ms_per_row": 0.1012581249995037,
+        "feasible": true,
+        "params": {
+          "members": [
+            "regression.tabular.raw.linear_svr",
+            "regression.tabular.raw.ridge"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 10
+        },
+        "validation_score_kind": "selection_cv",
+        "loss": 18818.19627619199,
+        "within_accuracy_guardrail": true,
+        "preference_eligible": true,
+        "pareto_optimal": true,
+        "preference_score": 0.6878232803229184,
+        "preference_components": {
+          "accuracy": 1.0,
+          "latency": 0.4419190126907295,
+          "size": 0.555278376233133
+        },
+        "preference_rank": 4,
+        "selected": false
+      }
+    ],
+    "explanation": "Original inputs \u2192 Elastic net was selected using your predictive-performance, prediction-speed, and compactness priorities among eligible completed models inside your accuracy guardrail. Its preprocessing and model were refitted on all supplied training examples and saved together. The tradeoff details show the CV gap and measured costs.",
+    "search": {
+      "elapsed_s": 3.641823121000016,
+      "budget_s": 30,
+      "n_trials": 14,
+      "n_completed": 13,
+      "n_failed": 1,
+      "n_screened": 0,
+      "optuna_trials": 6,
+      "worker_starts": 1,
+      "peak_worker_tree_rss_mb": 135.546875,
+      "memory_limit_mb": 2048,
+      "policy": "coverage_first",
+      "stop_reason": "trial_limit",
+      "depth": "quick",
+      "coverage_waves": 1,
+      "duplicate_proposals_reused": 3,
+      "stages": {
+        "baseline": {
+          "attempted": 1,
+          "completed": 1,
+          "elapsed_s": 1.8605544940000982
+        },
+        "anchor": {
+          "attempted": 4,
+          "completed": 4,
+          "elapsed_s": 0.7700675479991332
+        },
+        "challenge": {
+          "attempted": 5,
+          "completed": 5,
+          "elapsed_s": 0.6990108790005252
+        },
+        "tune": {
+          "attempted": 3,
+          "completed": 2,
+          "elapsed_s": 0.17279398099981336
+        },
+        "ensemble": {
+          "attempted": 1,
+          "completed": 1,
+          "elapsed_s": 0.0473897930005478
+        }
+      },
+      "unused_budget_s": 26.358176878999984,
+      "max_trials": 14,
+      "n_distinct_full_cv": 11,
+      "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+      "cleanup_and_reporting_seconds_included": false,
+      "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+    },
+    "audit": {
+      "format": "cesr-audit-1",
+      "evidence": "training_only_search_audit",
+      "test_used": false,
+      "validation_integrity": {
+        "status": "passed",
+        "issues": [],
+        "folds_checked": 3,
+        "validation_rows": 180,
+        "split_sha256": "d944711c39a648fc3a7984c5378d38ca9637a7ef76973a6fc3f64aa162ef1326",
+        "group_values_checked": false,
+        "time_values_checked": false,
+        "scope": "Recorded index boundaries and supplied metadata; this does not prove all examples are independent."
+      },
+      "coverage": {
+        "registered": 42,
+        "available": 39,
+        "compatible": 39,
+        "shortlisted": 16,
+        "attempted": 11,
+        "completed": 11,
+        "attempted_unique": 11,
+        "full_cv_unique": 11,
+        "full_cv_configurations": 13,
+        "eligible_configurations": 13,
+        "full_cv_families": [
+          "baseline",
+          "bayesian_ridge",
+          "elastic_net",
+          "ensemble",
+          "extra_trees",
+          "gradient_boosting",
+          "hist_gradient_boosting",
+          "linear_svr",
+          "random_forest",
+          "rbf_svr",
+          "ridge"
+        ],
+        "full_cv_representations": [
+          "combined",
+          "pca",
+          "raw"
+        ],
+        "shortlist_never_attempted": [
+          "regression.tabular.raw.random_features",
+          "regression.tabular.raw.bayesian_ridge",
+          "regression.tabular.pca.extra_trees",
+          "regression.tabular.raw.adaboost",
+          "regression.tabular.pca.hist_gradient_boosting",
+          "regression.tabular.pca.ridge",
+          "regression.tabular.pca.random_forest"
+        ],
+        "shortlist_not_completed": [
+          "regression.tabular.raw.random_features",
+          "regression.tabular.raw.bayesian_ridge",
+          "regression.tabular.pca.extra_trees",
+          "regression.tabular.raw.adaboost",
+          "regression.tabular.pca.hist_gradient_boosting",
+          "regression.tabular.pca.ridge",
+          "regression.tabular.pca.random_forest"
+        ],
+        "unavailable": [
+          {
+            "id": "regression.tabular.raw.sparse_equation",
+            "reason": "Equation search is disabled for this run."
+          },
+          {
+            "id": "regression.tabular.raw.equation_network",
+            "reason": "Equation search is disabled for this run."
+          },
+          {
+            "id": "regression.tabular.raw.pysr",
+            "reason": "Equation search is disabled for this run."
+          }
+        ]
+      },
+      "budget": {
+        "allowed_s": 30.0,
+        "used_s": 3.641823121000016,
+        "unused_s": 26.358176878999984,
+        "trials": 14,
+        "trial_limit": 14,
+        "stopping_reason": "trial_limit",
+        "stopping_reason_inferred": false,
+        "timing_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "failures": {
+        "count": 1,
+        "timeouts": 0,
+        "statuses": {
+          "complete": 13,
+          "failed": 1
+        },
+        "items": [
+          {
+            "trial": 10,
+            "pipeline_id": "regression.tabular.raw.gradient_boosting",
+            "name": "Original inputs \u2192 Gradient boosting",
+            "stage": "tune",
+            "status": "failed",
+            "error": "'1' not in (2, 5, 10, 20).",
+            "elapsed_s": 0.0
+          }
+        ]
+      },
+      "selection": {
+        "metric": "rmse",
+        "selected_score": 18942.818305705063,
+        "mode": "preferences",
+        "selection_policy_satisfied": true,
+        "weights_normalized": {
+          "accuracy": 0.4,
+          "latency": 0.4,
+          "size": 0.2
+        },
+        "guardrail": {
+          "value": 0.05,
+          "kind": "relative_loss_increase",
+          "display_unit": "relative_percent",
+          "absolute_loss_allowance": 940.9098138095995,
+          "best_cv_score": 18818.19627619199,
+          "score_limit": 19759.106090001587,
+          "direction": "at_most"
+        },
+        "preference_evidence_error": null,
+        "best_completed_score": 18818.19627619199,
+        "loss_gap_to_best_completed_cv": 124.62202951307336,
+        "selected_is_cv_best": false,
+        "fold_scores": [
+          20101.07703863185,
+          19521.989336497463,
+          17205.388541985867
+        ],
+        "fold_score_range": [
+          17205.388541985867,
+          20101.07703863185
+        ],
+        "fold_range_is_confidence_interval": false,
+        "test_selector_regret": null,
+        "selector_regret_status": "Requires a frozen candidate audit on independent evaluation data."
+      },
+      "findings": [
+        {
+          "code": "unattempted_shortlist",
+          "severity": "attention",
+          "title": "Some shortlisted models were not tested",
+          "detail": "7 of 16 shortlisted pipelines have no recorded trial.",
+          "action": "Increase protected coverage or the total/trial allowance; untried models have unknown accuracy."
+        },
+        {
+          "code": "unused_budget",
+          "severity": "attention",
+          "title": "The trial limit stopped the search early",
+          "detail": "About 26.4 seconds of the 30.0-second search allowance remained.",
+          "action": "Raise the trial cap or choose a time-driven allocation policy."
+        },
+        {
+          "code": "preference_tradeoff",
+          "severity": "info",
+          "title": "The selected model follows your priorities",
+          "detail": "Its CV objective loss is 124.622 above the accuracy leader, within the declared guardrail and with the highest measured preference score.",
+          "action": "Review the accuracy, prediction-speed, and saved-model-size components; choose accuracy mode for strict CV-score selection."
+        },
+        {
+          "code": "independent_evaluation",
+          "severity": "info",
+          "title": "The displayed score is selection evidence",
+          "detail": "The same validation folds informed screening, tuning, and model choice.",
+          "action": "Evaluate the frozen model on separately supplied labelled examples before claiming performance on new data."
+        }
+      ],
+      "warnings": [
+        "Skipped invalid search configuration for Original inputs \u2192 Gradient boosting: '1' not in (2, 5, 10, 20).",
+        "The trial-count limit stopped search while time remained. Raise max_trials as well as the time budget to search further.",
+        "Validation scores were used to select this pipeline and are optimistic selection evidence. Evaluate on untouched labelled data to measure independent performance."
+      ],
+      "reference_coverage": [],
+      "routing_rows": 38
+    },
+    "selection": {
+      "tie_tolerance": 940.9098138095995,
+      "candidate_count": 13,
+      "weights_requested": {
+        "accuracy": 40,
+        "latency": 40,
+        "size": 20
+      },
+      "weights_normalized": {
+        "accuracy": 0.4,
+        "latency": 0.4,
+        "size": 0.2
+      },
+      "guardrail": {
+        "value": 0.05,
+        "kind": "relative_loss_increase",
+        "display_unit": "relative_percent",
+        "absolute_loss_allowance": 940.9098138095995,
+        "best_cv_score": 18818.19627619199,
+        "score_limit": 19759.106090001587,
+        "direction": "at_most"
+      },
+      "best_cv_score": 18818.19627619199,
+      "best_cv_pipeline_id": "ensemble.convex_oof",
+      "pareto_objectives": [
+        "cv_loss",
+        "latency_ms_per_row",
+        "model_bytes"
+      ],
+      "pareto_scope": "All completed resource-feasible candidates with measured latency and model size; TRAIN-CV only.",
+      "utility_definitions": {
+        "accuracy": "1 minus CV-loss degradation divided by the allowed guardrail, clipped to [0,1]; exact best is 1 when allowance is zero.",
+        "latency": "Fastest measured eligible latency divided by this candidate's measured latency.",
+        "size": "Smallest measured eligible saved-estimator size divided by this candidate's size.",
+        "total": "Sum of normalized slider weights times these components, among candidates inside the accuracy guardrail."
+      },
+      "measurement_note": "Latency is measured on this host; model bytes are a compactness proxy, not mathematical complexity or interpretability.",
+      "candidates": [
+        {
+          "trial": 0,
+          "pipeline_id": "regression.tabular.raw.baseline",
+          "name": "Original inputs \u2192 Simple baseline",
+          "score": 151057.56064350912,
+          "loss": 151057.56064350912,
+          "cv_loss_gap": 132239.36436731712,
+          "latency_ms_per_row": 0.046399312495282174,
+          "model_bytes": 3427.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.964408484096506,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 1,
+          "pipeline_id": "regression.tabular.raw.ridge",
+          "name": "Original inputs \u2192 Ridge regression",
+          "score": 19161.662596996164,
+          "loss": 19161.662596996164,
+          "cv_loss_gap": 343.46632080417476,
+          "latency_ms_per_row": 0.05441295311925387,
+          "model_bytes": 4897.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 0.7829357259906986,
+          "preference_components": {
+            "accuracy": 0.6349636110037664,
+            "latency": 0.8223757039729799,
+            "size": 1.0
+          },
+          "selected": false,
+          "preference_rank": 3
+        },
+        {
+          "trial": 2,
+          "pipeline_id": "regression.tabular.raw.hist_gradient_boosting",
+          "name": "Original inputs \u2192 Histogram gradient boosting",
+          "score": 26028.34648887139,
+          "loss": 26028.34648887139,
+          "cv_loss_gap": 7210.1502126794,
+          "latency_ms_per_row": 0.064699234386012,
+          "model_bytes": 317019.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.6916293685906377,
+            "size": 0.015447023679968709
+          },
+          "selected": false
+        },
+        {
+          "trial": 3,
+          "pipeline_id": "regression.tabular.raw.extra_trees",
+          "name": "Original inputs \u2192 Extra trees",
+          "score": 25117.653140612005,
+          "loss": 25117.653140612005,
+          "cv_loss_gap": 6299.456864420015,
+          "latency_ms_per_row": 0.08023953125757544,
+          "model_bytes": 1679868.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.557678863838957,
+            "size": 0.002915109996737839
+          },
+          "selected": false
+        },
+        {
+          "trial": 4,
+          "pipeline_id": "regression.tabular.raw.rbf_svr",
+          "name": "Original inputs \u2192 RBF support vector regression",
+          "score": 27080.158365186264,
+          "loss": 27080.158365186264,
+          "cv_loss_gap": 8261.962088994274,
+          "latency_ms_per_row": 0.04875457813113826,
+          "model_bytes": 14950.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.9178192559954869,
+            "size": 0.32755852842809363
+          },
+          "selected": false
+        },
+        {
+          "trial": 5,
+          "pipeline_id": "regression.tabular.pca.bayesian_ridge",
+          "name": "Principal components \u2192 Bayesian ridge",
+          "score": 28147.222024314735,
+          "loss": 28147.222024314735,
+          "cv_loss_gap": 9329.025748122745,
+          "latency_ms_per_row": 0.04073984375452255,
+          "model_bytes": 6849.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 1.0,
+            "size": 0.7149948897649292
+          },
+          "selected": false
+        },
+        {
+          "trial": 6,
+          "pipeline_id": "regression.tabular.raw.random_forest",
+          "name": "Original inputs \u2192 Random forest",
+          "score": 27322.54885900885,
+          "loss": 27322.54885900885,
+          "cv_loss_gap": 8504.35258281686,
+          "latency_ms_per_row": 0.10251542187234008,
+          "model_bytes": 1074924.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.43649911212791564,
+            "size": 0.004555670912548236
+          },
+          "selected": false
+        },
+        {
+          "trial": 7,
+          "pipeline_id": "regression.tabular.raw.linear_svr",
+          "name": "Original inputs \u2192 Linear support vector regression",
+          "score": 18862.194541071705,
+          "loss": 18862.194541071705,
+          "cv_loss_gap": 43.99826487971586,
+          "latency_ms_per_row": 0.057662515629886,
+          "model_bytes": 5030.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 0.8864195049087193,
+          "preference_components": {
+            "accuracy": 0.9532385949918264,
+            "latency": 0.7760308432243059,
+            "size": 0.973558648111332
+          },
+          "selected": false,
+          "preference_rank": 2
+        },
+        {
+          "trial": 8,
+          "pipeline_id": "regression.tabular.raw.linear_svr",
+          "name": "Original inputs \u2192 Linear support vector regression",
+          "score": 19525.37849390278,
+          "loss": 19525.37849390278,
+          "cv_loss_gap": 707.1822177107897,
+          "latency_ms_per_row": 0.08360449999145203,
+          "model_bytes": 4950.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": false,
+          "preference_score": 0.5113141815371907,
+          "preference_components": {
+            "accuracy": 0.24840594993103815,
+            "latency": 0.5352330392654738,
+            "size": 0.9892929292929293
+          },
+          "selected": false,
+          "preference_rank": 5
+        },
+        {
+          "trial": 9,
+          "pipeline_id": "regression.tabular.raw.gradient_boosting",
+          "name": "Original inputs \u2192 Gradient boosting",
+          "score": 25106.72307830657,
+          "loss": 25106.72307830657,
+          "cv_loss_gap": 6288.526802114582,
+          "latency_ms_per_row": 0.07231209374936043,
+          "model_bytes": 99142.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.6188161385811198,
+            "size": 0.04939379879364951
+          },
+          "selected": false
+        },
+        {
+          "trial": 11,
+          "pipeline_id": "regression.tabular.raw.ridge",
+          "name": "Original inputs \u2192 Ridge regression",
+          "score": 140318.02378188,
+          "loss": 140318.02378188,
+          "cv_loss_gap": 121499.82750568802,
+          "latency_ms_per_row": 0.045804812501160086,
+          "model_bytes": 4903.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.9769255277611241,
+            "size": 0.9987762594330002
+          },
+          "selected": false
+        },
+        {
+          "trial": 12,
+          "pipeline_id": "regression.tabular.raw.elastic_net",
+          "name": "Original inputs \u2192 Elastic net",
+          "score": 18942.818305705063,
+          "loss": 18942.818305705063,
+          "cv_loss_gap": 124.62202951307336,
+          "latency_ms_per_row": 0.04474789062669515,
+          "model_bytes": 5078.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 0.9398918363287068,
+          "preference_components": {
+            "accuracy": 0.8675515679781276,
+            "latency": 1.0,
+            "size": 0.9643560456872785
+          },
+          "selected": true,
+          "preference_rank": 1
+        },
+        {
+          "trial": 13,
+          "pipeline_id": "ensemble.convex_oof",
+          "name": "Complementary model ensemble",
+          "score": 18818.19627619199,
+          "loss": 18818.19627619199,
+          "cv_loss_gap": 0.0,
+          "latency_ms_per_row": 0.1012581249995037,
+          "model_bytes": 8819.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 0.6878232803229184,
+          "preference_components": {
+            "accuracy": 1.0,
+            "latency": 0.4419190126907295,
+            "size": 0.555278376233133
+          },
+          "selected": false,
+          "preference_rank": 4
+        }
+      ],
+      "test_data_used": false,
+      "mode": "preferences",
+      "effective_mode": "preferences",
+      "rule": "Maximize the normalized user-weighted preference score among completed, resource-feasible candidates inside the declared accuracy guardrail.",
+      "weights_active": true,
+      "selection_policy_satisfied": true,
+      "selected_trial": 12,
+      "selected_pipeline_id": "regression.tabular.raw.elastic_net",
+      "selected_cv_loss_gap": 124.62202951307336,
+      "selected_preference_score": 0.9398918363287068,
+      "selected_within_guardrail": true,
+      "selected_is_cv_best": false,
+      "eligible_candidate_count": 13,
+      "full_fidelity_only": true
+    },
+    "warnings": [
+      "Skipped invalid search configuration for Original inputs \u2192 Gradient boosting: '1' not in (2, 5, 10, 20).",
+      "The trial-count limit stopped search while time remained. Raise max_trials as well as the time budget to search further.",
+      "Validation scores were used to select this pipeline and are optimistic selection evidence. Evaluate on untouched labelled data to measure independent performance."
+    ],
+    "model_size_bytes": 5078,
+    "latency_ms_per_row": 0.04474789062669515,
+    "equation": null,
+    "downloads": {
+      "model": "/api/runs/912c268a4d284ae0a50c241037568f1e/download/model",
+      "report": "/api/runs/912c268a4d284ae0a50c241037568f1e/download/report",
+      "leaderboard": "/api/runs/912c268a4d284ae0a50c241037568f1e/download/leaderboard",
+      "audit": "/api/runs/912c268a4d284ae0a50c241037568f1e/download/audit"
+    },
+    "prediction_features": [
+      "area_sqft",
+      "age_years",
+      "bedrooms",
+      "neighbourhood"
+    ]
+  },
+  "priorities": {
+    "mode": "preferences",
+    "summary": "Choose using your priorities: 40% predictive performance, 40% prediction speed, and 20% compactness. Allow at most 5% more prediction error (rmse) than the best completed validation result.",
+    "weights_requested": {
+      "accuracy": 40,
+      "latency": 40,
+      "size": 20
+    },
+    "weights_normalized": {
+      "accuracy": 0.4,
+      "latency": 0.4,
+      "size": 0.2
+    },
+    "accuracy_guardrail": 0.05,
+    "guardrail_unit": "relative_percent",
+    "guardrail_description": "at most 5% more prediction error (rmse) than the best completed validation result",
+    "guardrail_active": true,
+    "size_measure": "Saved estimator size, a compactness proxy; not mathematical complexity or interpretability.",
+    "latency_measure": "Measured prediction time on the training computer; deployment hardware can differ.",
+    "training_time": "The search budget is separate from prediction-speed importance."
+  },
+  "search_depth": "quick"
+}

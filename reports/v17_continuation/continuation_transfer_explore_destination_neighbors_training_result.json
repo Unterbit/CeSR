@@ -1,0 +1,1590 @@
+{
+  "model": "/workspace/scratch/2770460c848c/continuation_transfer_explore/destination_neighbors/model",
+  "task": {
+    "goal": "predict label",
+    "task": "classification",
+    "input_kind": "tabular",
+    "target": "label",
+    "features": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5"
+    ],
+    "group_column": null,
+    "time_column": null,
+    "split": "iid",
+    "metric": "accuracy",
+    "positive_label": null,
+    "sampling_rate": null,
+    "gap": 0,
+    "prefer_equation": false,
+    "max_latency_ms": null,
+    "max_model_mb": null,
+    "parser": "rules",
+    "assumptions": [],
+    "warnings": [],
+    "questions": []
+  },
+  "report": {
+    "version": "0.16.0",
+    "status": "trained",
+    "task": {
+      "goal": "predict label",
+      "task": "classification",
+      "input_kind": "tabular",
+      "target": "label",
+      "features": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5"
+      ],
+      "group_column": null,
+      "time_column": null,
+      "split": "iid",
+      "metric": "accuracy",
+      "positive_label": null,
+      "sampling_rate": null,
+      "gap": 0,
+      "prefer_equation": false,
+      "max_latency_ms": null,
+      "max_model_mb": null,
+      "parser": "rules",
+      "assumptions": [],
+      "warnings": [],
+      "questions": []
+    },
+    "selected_pipeline": {
+      "trial": 4,
+      "pipeline_id": "classification.tabular.raw.extra_trees",
+      "name": "Original inputs \u2192 Extra trees",
+      "family": "extra_trees",
+      "representation": "raw",
+      "backend": "sklearn",
+      "params": {
+        "scaler": "standard",
+        "n_estimators": 128,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "class_weight": null
+      },
+      "seed": 42,
+      "id": "classification.tabular.raw.extra_trees"
+    },
+    "metric": "accuracy",
+    "validation_score": 0.8500000000000001,
+    "validation_score_kind": "selection_cv",
+    "validation": {
+      "strategy": "iid",
+      "folds": 2,
+      "gap": 0,
+      "split_sha256": "fe13aa896934df3e2dd9eea9c4c3d0d9c3eb61eec029840659f5b390e7a08213",
+      "membership": [
+        {
+          "fold": 0,
+          "train": [
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            39,
+            41,
+            42,
+            44,
+            46,
+            47,
+            49,
+            52,
+            56,
+            57,
+            61,
+            63,
+            64,
+            65,
+            68,
+            71,
+            72,
+            73,
+            74,
+            77,
+            78,
+            79,
+            80,
+            82,
+            89,
+            90,
+            91,
+            92,
+            96,
+            97,
+            98,
+            100,
+            102,
+            107,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ],
+          "validation": [
+            0,
+            1,
+            5,
+            7,
+            10,
+            11,
+            12,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            43,
+            45,
+            48,
+            50,
+            51,
+            53,
+            54,
+            55,
+            58,
+            59,
+            60,
+            62,
+            66,
+            67,
+            69,
+            70,
+            75,
+            76,
+            81,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            93,
+            94,
+            95,
+            99,
+            101,
+            103,
+            104,
+            105,
+            106,
+            108,
+            109,
+            113,
+            114,
+            115,
+            119
+          ]
+        },
+        {
+          "fold": 1,
+          "train": [
+            0,
+            1,
+            5,
+            7,
+            10,
+            11,
+            12,
+            19,
+            20,
+            21,
+            22,
+            24,
+            27,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            43,
+            45,
+            48,
+            50,
+            51,
+            53,
+            54,
+            55,
+            58,
+            59,
+            60,
+            62,
+            66,
+            67,
+            69,
+            70,
+            75,
+            76,
+            81,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            93,
+            94,
+            95,
+            99,
+            101,
+            103,
+            104,
+            105,
+            106,
+            108,
+            109,
+            113,
+            114,
+            115,
+            119
+          ],
+          "validation": [
+            2,
+            3,
+            4,
+            6,
+            8,
+            9,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            39,
+            41,
+            42,
+            44,
+            46,
+            47,
+            49,
+            52,
+            56,
+            57,
+            61,
+            63,
+            64,
+            65,
+            68,
+            71,
+            72,
+            73,
+            74,
+            77,
+            78,
+            79,
+            80,
+            82,
+            89,
+            90,
+            91,
+            92,
+            96,
+            97,
+            98,
+            100,
+            102,
+            107,
+            110,
+            111,
+            112,
+            116,
+            117,
+            118
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    "profile": {
+      "fingerprint": "2f57965a123fbd0b46ccc42ca9ecfd20db95a97bd4cfac27e6efb1570da61259",
+      "n_rows": 120,
+      "n_samples": 120,
+      "n_features": 6,
+      "n_numeric": 6,
+      "n_categorical": 0,
+      "numeric_feature_names": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5"
+      ],
+      "categorical_feature_names": [],
+      "numeric_fraction": 1.0,
+      "missing_fraction": 0.0,
+      "task": "classification",
+      "input_kind": "tabular",
+      "feature_sample_ratio": 0.05,
+      "constant_feature_fraction": 0.0,
+      "n_classes": 2,
+      "class_imbalance": 1.0,
+      "minority_fraction": 0.5,
+      "mean_lag1_correlation": null,
+      "spectral_peak_ratio": null,
+      "target_std": null,
+      "meta_features_source": "training_data_only",
+      "feature_names": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5"
+      ],
+      "split": "iid"
+    },
+    "classes": [
+      0,
+      1
+    ],
+    "positive_label": 1,
+    "selection": {
+      "tie_tolerance": 0.005,
+      "candidate_count": 5,
+      "weights_requested": {
+        "accuracy": 70.0,
+        "latency": 20.0,
+        "size": 10.0
+      },
+      "weights_normalized": {
+        "accuracy": 1.0,
+        "latency": 0.0,
+        "size": 0.0
+      },
+      "guardrail": {
+        "value": 0.005,
+        "kind": "absolute_score_drop",
+        "display_unit": "percentage_points",
+        "absolute_loss_allowance": 0.005,
+        "best_cv_score": 0.8500000000000001,
+        "score_limit": 0.8450000000000001,
+        "direction": "at_least"
+      },
+      "best_cv_score": 0.8500000000000001,
+      "best_cv_pipeline_id": "classification.tabular.raw.extra_trees",
+      "pareto_objectives": [
+        "cv_loss",
+        "latency_ms_per_row",
+        "model_bytes"
+      ],
+      "pareto_scope": "All completed resource-feasible candidates with measured latency and model size; TRAIN-CV only.",
+      "utility_definitions": {
+        "accuracy": "1 minus CV-loss degradation divided by the allowed guardrail, clipped to [0,1]; exact best is 1 when allowance is zero.",
+        "latency": "Fastest measured eligible latency divided by this candidate's measured latency.",
+        "size": "Smallest measured eligible saved-estimator size divided by this candidate's size.",
+        "total": "Sum of normalized slider weights times these components, among candidates inside the accuracy guardrail."
+      },
+      "measurement_note": "Latency is measured on this host; model bytes are a compactness proxy, not mathematical complexity or interpretability.",
+      "candidates": [
+        {
+          "trial": 0,
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "name": "Original inputs \u2192 Simple baseline",
+          "score": 0.5,
+          "loss": -0.5,
+          "cv_loss_gap": 0.3500000000000001,
+          "latency_ms_per_row": 0.024824171873660816,
+          "model_bytes": 2226.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 1,
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "name": "Original inputs \u2192 Logistic regression",
+          "score": 0.7833333333333333,
+          "loss": -0.7833333333333333,
+          "cv_loss_gap": 0.06666666666666676,
+          "latency_ms_per_row": 0.026707312485996226,
+          "model_bytes": 3226.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 2,
+          "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+          "name": "Original inputs \u2192 Histogram gradient boosting",
+          "score": 0.8083333333333333,
+          "loss": -0.8083333333333333,
+          "cv_loss_gap": 0.04166666666666674,
+          "latency_ms_per_row": 0.05698612500282252,
+          "model_bytes": 249810.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 3,
+          "pipeline_id": "classification.tabular.raw.adaboost",
+          "name": "Original inputs \u2192 AdaBoost",
+          "score": 0.725,
+          "loss": -0.725,
+          "cv_loss_gap": 0.1250000000000001,
+          "latency_ms_per_row": 0.11499645313506335,
+          "model_bytes": 85174.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.8824848266716409,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 4,
+          "pipeline_id": "classification.tabular.raw.extra_trees",
+          "name": "Original inputs \u2192 Extra trees",
+          "score": 0.8500000000000001,
+          "loss": -0.8500000000000001,
+          "cv_loss_gap": 0.0,
+          "latency_ms_per_row": 0.10148262501274985,
+          "model_bytes": 711739.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 1.0,
+          "preference_components": {
+            "accuracy": 1.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": true,
+          "preference_rank": 1
+        }
+      ],
+      "test_data_used": false,
+      "mode": "accuracy",
+      "effective_mode": "legacy_tolerance",
+      "rule": "Within the explicitly requested legacy tolerance, prefer a simpler pipeline; no hidden one-observation allowance is added.",
+      "weights_active": false,
+      "selection_policy_satisfied": true,
+      "selected_trial": 4,
+      "selected_pipeline_id": "classification.tabular.raw.extra_trees",
+      "selected_cv_loss_gap": 0.0,
+      "selected_preference_score": 1.0,
+      "selected_within_guardrail": true,
+      "selected_is_cv_best": true,
+      "eligible_candidate_count": 5,
+      "full_fidelity_only": true
+    },
+    "catalogue": {
+      "total_for_task": 33,
+      "available_compatible": 33,
+      "shortlisted": 5,
+      "shortlist": [
+        "classification.tabular.raw.logistic",
+        "classification.tabular.raw.hist_gradient_boosting",
+        "classification.tabular.raw.adaboost",
+        "classification.tabular.raw.extra_trees",
+        "classification.tabular.pca.random_forest"
+      ],
+      "excluded": []
+    },
+    "coverage": {
+      "distinct_attempted": 5,
+      "distinct_full_cv": 5,
+      "protected_anchors": [
+        "classification.tabular.raw.logistic",
+        "classification.tabular.raw.hist_gradient_boosting"
+      ],
+      "protected_completed": [
+        "classification.tabular.raw.hist_gradient_boosting",
+        "classification.tabular.raw.logistic"
+      ],
+      "protected_incomplete": [],
+      "shortlisted_not_attempted": [
+        "classification.tabular.pca.random_forest"
+      ],
+      "status_counts": {
+        "full_cv_complete": 5,
+        "compatible_not_shortlisted": 27,
+        "shortlisted_not_attempted": 1
+      },
+      "pipelines": [
+        {
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "family": "baseline",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "family": "logistic",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": true
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.linear_svm",
+          "family": "linear_svm",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.rbf_svm",
+          "family": "rbf_svm",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.knn",
+          "family": "knn",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.random_forest",
+          "family": "random_forest",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.extra_trees",
+          "family": "extra_trees",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+          "family": "hist_gradient_boosting",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": true
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gradient_boosting",
+          "family": "gradient_boosting",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.gaussian_nb",
+          "family": "gaussian_nb",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.lda",
+          "family": "lda",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.sgd",
+          "family": "sgd",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.mlp",
+          "family": "mlp",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.decision_tree",
+          "family": "decision_tree",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.adaboost",
+          "family": "adaboost",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.qda",
+          "family": "qda",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.random_features",
+          "family": "random_features",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.logistic",
+          "family": "logistic",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.linear_svm",
+          "family": "linear_svm",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.rbf_svm",
+          "family": "rbf_svm",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.knn",
+          "family": "knn",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.random_forest",
+          "family": "random_forest",
+          "representation": "pca",
+          "status": "shortlisted_not_attempted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.extra_trees",
+          "family": "extra_trees",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.hist_gradient_boosting",
+          "family": "hist_gradient_boosting",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.gradient_boosting",
+          "family": "gradient_boosting",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.gaussian_nb",
+          "family": "gaussian_nb",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.lda",
+          "family": "lda",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.sgd",
+          "family": "sgd",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.mlp",
+          "family": "mlp",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.decision_tree",
+          "family": "decision_tree",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.adaboost",
+          "family": "adaboost",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.qda",
+          "family": "qda",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "classification.tabular.pca.random_features",
+          "family": "random_features",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        }
+      ]
+    },
+    "candidate_artifacts": [],
+    "search_plan": {
+      "anchor_cap": 8,
+      "breadth_target": 10,
+      "breadth_fraction": 0.5,
+      "wave_size": 20,
+      "tunes_per_challenge": 1,
+      "tuning_families": 5,
+      "candidate_fraction": 0.3,
+      "tpe_startup_trials": 4,
+      "depth": "standard",
+      "anchor_target": 6,
+      "shortlist_limit": 5,
+      "stage_order": [
+        "baseline",
+        "protected coverage",
+        "broader comparisons",
+        "parameter tuning",
+        "complementary ensemble"
+      ],
+      "fidelity": "Every selectable candidate completes all declared folds and a verified full-data refit.",
+      "limitation": "Stages share the declared budget; a deeper plan does not guarantee every candidate will finish."
+    },
+    "routing": [
+      {
+        "id": "classification.tabular.raw.logistic",
+        "score": 1.4463258832404533,
+        "prior_score": 1.2617678443206044,
+        "history_score": 1.0,
+        "reasons": [
+          "Inexpensive regularized baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_pipeline_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "logistic",
+        "representation": "raw",
+        "cost": 0.2,
+        "exploration_key": 0.5785035226621007,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.logistic",
+        "score": 1.443866646528729,
+        "prior_score": 1.2584888620383055,
+        "history_score": 1.0,
+        "reasons": [
+          "Inexpensive regularized baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_family_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "logistic",
+        "representation": "pca",
+        "cost": 0.24,
+        "exploration_key": 0.30506943384662605,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.extra_trees",
+        "score": 1.280916000132341,
+        "prior_score": 1.291221333509788,
+        "history_score": 0.625,
+        "reasons": [
+          "Broad nonlinear baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_pipeline_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "extra_trees",
+        "representation": "raw",
+        "cost": 0.8,
+        "exploration_key": 0.6138511730755639,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.extra_trees",
+        "score": 1.274529164506818,
+        "prior_score": 1.2827055526757574,
+        "history_score": 0.625,
+        "reasons": [
+          "Broad nonlinear baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_pipeline_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "extra_trees",
+        "representation": "pca",
+        "cost": 0.96,
+        "exploration_key": 0.49793641829062063,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.random_forest",
+        "score": 1.271154263963573,
+        "prior_score": 1.271154263963573,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "random_forest",
+        "representation": "raw",
+        "cost": 1.2,
+        "exploration_key": 0.8111520599873112,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.random_forest",
+        "score": 1.2608001960694888,
+        "prior_score": 1.2608001960694888,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "random_forest",
+        "representation": "pca",
+        "cost": 1.44,
+        "exploration_key": 0.7422386509346502,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.gradient_boosting",
+        "score": 1.2583709268125844,
+        "prior_score": 1.2583709268125844,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "gradient_boosting",
+        "representation": "raw",
+        "cost": 1.5,
+        "exploration_key": 0.1195592176351618,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.linear_svm",
+        "score": 1.257685644868579,
+        "prior_score": 1.257685644868579,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "linear_svm",
+        "representation": "raw",
+        "cost": 0.25,
+        "exploration_key": 0.008624821012956465,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.linear_svm",
+        "score": 1.2537635735532509,
+        "prior_score": 1.2537635735532509,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "linear_svm",
+        "representation": "pca",
+        "cost": 0.3,
+        "exploration_key": 0.30129739336498645,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.gradient_boosting",
+        "score": 1.247038058281884,
+        "prior_score": 1.247038058281884,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "gradient_boosting",
+        "representation": "pca",
+        "cost": 1.7999999999999998,
+        "exploration_key": 0.18426695402432355,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.random_features",
+        "score": 1.1329996370754265,
+        "prior_score": 1.1329996370754265,
+        "history_score": null,
+        "reasons": [
+          "Tests nonlinear kernel-like effects with a bounded random-feature map."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "random_features",
+        "representation": "raw",
+        "cost": 0.6,
+        "exploration_key": 0.19474604184092156,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.adaboost",
+        "score": 1.1269371748937829,
+        "prior_score": 1.1269371748937829,
+        "history_score": null,
+        "reasons": [
+          "Tests a complementary ensemble of shallow decision trees."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "adaboost",
+        "representation": "raw",
+        "cost": 0.7,
+        "exploration_key": 0.6935679022102835,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.random_features",
+        "score": 1.125767570917464,
+        "prior_score": 1.125767570917464,
+        "history_score": null,
+        "reasons": [
+          "Tests nonlinear kernel-like effects with a bounded random-feature map."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "random_features",
+        "representation": "pca",
+        "cost": 0.72,
+        "exploration_key": 0.9092826085769578,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.adaboost",
+        "score": 1.1190234428379107,
+        "prior_score": 1.1190234428379107,
+        "history_score": null,
+        "reasons": [
+          "Tests a complementary ensemble of shallow decision trees."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "adaboost",
+        "representation": "pca",
+        "cost": 0.84,
+        "exploration_key": 0.3261304613076944,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.decision_tree",
+        "score": 1.1060238057624843,
+        "prior_score": 1.1060238057624843,
+        "history_score": null,
+        "reasons": [
+          "Tests compact threshold rules; depth and pruning are tunable."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "decision_tree",
+        "representation": "raw",
+        "cost": 0.15,
+        "exploration_key": 0.560424633602962,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.decision_tree",
+        "score": 1.1034485561522427,
+        "prior_score": 1.1034485561522427,
+        "history_score": null,
+        "reasons": [
+          "Tests compact threshold rules; depth and pruning are tunable."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "decision_tree",
+        "representation": "pca",
+        "cost": 0.18,
+        "exploration_key": 0.8940481038064205,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.hist_gradient_boosting",
+        "score": 1.093416000132341,
+        "prior_score": 1.291221333509788,
+        "history_score": 0.25,
+        "reasons": [
+          "Broad nonlinear baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_pipeline_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "hist_gradient_boosting",
+        "representation": "raw",
+        "cost": 0.8,
+        "exploration_key": 0.6532589472336273,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.hist_gradient_boosting",
+        "score": 1.087029164506818,
+        "prior_score": 1.2827055526757574,
+        "history_score": 0.25,
+        "reasons": [
+          "Broad nonlinear baseline.",
+          "Training-CV experience from 1 other dataset(s); same-task/source results excluded."
+        ],
+        "source": "other_dataset_family_history",
+        "history_datasets": 1,
+        "compatible_history_datasets": 1,
+        "family": "hist_gradient_boosting",
+        "representation": "pca",
+        "cost": 0.96,
+        "exploration_key": 0.3805257085706421,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.qda",
+        "score": 1.0794534891891836,
+        "prior_score": 1.0794534891891836,
+        "history_score": null,
+        "reasons": [
+          "Tests regularized class-specific covariance shapes; enough examples per feature matter."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "qda",
+        "representation": "raw",
+        "cost": 0.5,
+        "exploration_key": 0.7711707489587555,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.qda",
+        "score": 1.0729996370754264,
+        "prior_score": 1.0729996370754264,
+        "history_score": null,
+        "reasons": [
+          "Tests regularized class-specific covariance shapes; enough examples per feature matter."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "qda",
+        "representation": "pca",
+        "cost": 0.6,
+        "exploration_key": 0.5075623368350531,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.gaussian_nb",
+        "score": 0.9904689820195676,
+        "prior_score": 0.9904689820195676,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "gaussian_nb",
+        "representation": "raw",
+        "cost": 0.1,
+        "exploration_key": 0.955879297035689,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.gaussian_nb",
+        "score": 0.9886671314692996,
+        "prior_score": 0.9886671314692996,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "gaussian_nb",
+        "representation": "pca",
+        "cost": 0.12,
+        "exploration_key": 0.1723078402176368,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.sgd",
+        "score": 0.9817678443206045,
+        "prior_score": 0.9817678443206045,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "sgd",
+        "representation": "raw",
+        "cost": 0.2,
+        "exploration_key": 0.2959058815281036,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.sgd",
+        "score": 0.9784888620383054,
+        "prior_score": 0.9784888620383054,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "sgd",
+        "representation": "pca",
+        "cost": 0.24,
+        "exploration_key": 0.12280399543314169,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.knn",
+        "score": 0.9699895407549662,
+        "prior_score": 0.9699895407549662,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "knn",
+        "representation": "raw",
+        "cost": 0.35,
+        "exploration_key": 0.9929564079327917,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.lda",
+        "score": 0.9663527763378787,
+        "prior_score": 0.9663527763378787,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "lda",
+        "representation": "raw",
+        "cost": 0.4,
+        "exploration_key": 0.03036584666764057,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.knn",
+        "score": 0.964934312838683,
+        "prior_score": 0.964934312838683,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "knn",
+        "representation": "pca",
+        "cost": 0.42,
+        "exploration_key": 0.7084321248184771,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.lda",
+        "score": 0.9607957912223977,
+        "prior_score": 0.9607957912223977,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "lda",
+        "representation": "pca",
+        "cost": 0.48,
+        "exploration_key": 0.9891115319947011,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.rbf_svm",
+        "score": 0.9306852819440055,
+        "prior_score": 0.9306852819440055,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "rbf_svm",
+        "representation": "raw",
+        "cost": 1.0,
+        "exploration_key": 0.050082159750782895,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.rbf_svm",
+        "score": 0.921154263963573,
+        "prior_score": 0.921154263963573,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "rbf_svm",
+        "representation": "pca",
+        "cost": 1.2,
+        "exploration_key": 0.5908917660579538,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.raw.mlp",
+        "score": 0.8901387711331891,
+        "prior_score": 0.8901387711331891,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "mlp",
+        "representation": "raw",
+        "cost": 2.0,
+        "exploration_key": 0.8140966766365606,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "classification.tabular.pca.mlp",
+        "score": 0.8776224568377884,
+        "prior_score": 0.8776224568377884,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 1,
+        "family": "mlp",
+        "representation": "pca",
+        "cost": 2.4,
+        "exploration_key": 0.07625759377249308,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      }
+    ],
+    "search": {
+      "elapsed_s": 2.328841376998753,
+      "budget_s": 20.0,
+      "n_trials": 5,
+      "n_completed": 5,
+      "n_failed": 0,
+      "n_screened": 0,
+      "optuna_trials": 0,
+      "worker_starts": 1,
+      "peak_worker_tree_rss_mb": 131.37890625,
+      "memory_limit_mb": 2048,
+      "policy": "coverage_first",
+      "stop_reason": "trial_limit",
+      "depth": "standard",
+      "coverage_waves": 1,
+      "duplicate_proposals_reused": 0,
+      "stages": {
+        "baseline": {
+          "attempted": 1,
+          "completed": 1,
+          "elapsed_s": 1.236822114999086
+        },
+        "anchor": {
+          "attempted": 2,
+          "completed": 2,
+          "elapsed_s": 0.2651537349993305
+        },
+        "challenge": {
+          "attempted": 2,
+          "completed": 2,
+          "elapsed_s": 0.7747131050000462
+        }
+      },
+      "unused_budget_s": 17.671158623001247,
+      "max_trials": 5,
+      "n_distinct_full_cv": 5,
+      "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+      "cleanup_and_reporting_seconds_included": false,
+      "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+    },
+    "settings": {
+      "time_budget_s": 20.0,
+      "max_trials": 5,
+      "shortlist_size": 5,
+      "finalists": 1,
+      "folds": 2,
+      "seed": 42,
+      "trial_timeout_s": 8.0,
+      "memory_limit_mb": 2048,
+      "threads_per_trial": 1,
+      "exploration_fraction": 0.2,
+      "selection_tolerance": 0.005,
+      "selection_mode": "accuracy",
+      "objective_weights": {
+        "accuracy": 70.0,
+        "latency": 20.0,
+        "size": 10.0
+      },
+      "accuracy_guardrail": 0.02,
+      "search_depth": "standard",
+      "ensemble": false,
+      "symbolic": "off",
+      "signal_backends": false,
+      "history_path": null,
+      "experience_mode": "read",
+      "experience_path": null,
+      "experience_snapshot_path": null,
+      "experience_snapshot_sha256": null,
+      "resume_mode": "off",
+      "meta_routing": "neighbors",
+      "lineage_id": null,
+      "routing": "adaptive",
+      "cache_features": true,
+      "holdout_fraction": 0.0,
+      "search_policy": "coverage_first",
+      "anchor_count": 6,
+      "candidate_ids": null,
+      "candidate_parameters": null,
+      "retain_candidates": false
+    },
+    "model_bytes": 711739,
+    "latency_ms_per_row": 0.10148262501274985,
+    "latency_measurement": "Median of three warmed prediction batches on this host; not a deployment latency guarantee.",
+    "equation": null,
+    "equation_details": null,
+    "warnings": [
+      "The trial-count limit stopped search while time remained. Raise max_trials as well as the time budget to search further.",
+      "Validation scores were used to select this pipeline and are optimistic selection evidence. Evaluate on untouched labelled data to measure independent performance."
+    ],
+    "test_data_used_for_selection": false,
+    "experience": {
+      "schema_version": 2,
+      "mode": "read",
+      "resume_mode": "off",
+      "snapshot_digest": "881cbfc76a539df88e873abb1c6ae9829f24c2ba903b6bcaacc871df6e860fbe",
+      "compatible_prior_recipes": 0,
+      "transfer_lineages": 1,
+      "lineage_known": true,
+      "counts": {
+        "trial_starts": 0,
+        "folds": 0,
+        "warm_started": 0,
+        "historical_tuning_enqueued": 0
+      },
+      "exploration_reserved": 1,
+      "exploration_attempted": 1,
+      "incumbent": {
+        "prior_found": false,
+        "revalidated": false,
+        "decision": "no_prior",
+        "checkpoint_available": false
+      },
+      "exact_resume": false,
+      "warnings": [],
+      "note": "Prior recipes are re-evaluated; prior scores and external evaluation outcomes do not select models."
+    },
+    "validation_metrics": {
+      "accuracy": 0.85,
+      "balanced_accuracy": 0.8500000000000001,
+      "f1_macro": 0.8499583217560434,
+      "recall": 0.8333333333333334,
+      "precision": 0.8620689655172413,
+      "f2": 0.8389261744966443,
+      "roc_auc": 0.9301388888888888,
+      "average_precision": 0.9396345321358262,
+      "log_loss": 0.35600766831016,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "confusion_matrix": [
+        [
+          52,
+          8
+        ],
+        [
+          10,
+          50
+        ]
+      ],
+      "per_class": {
+        "0": {
+          "precision": 0.8387096774193549,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.8524590163934426,
+          "support": 60.0
+        },
+        "1": {
+          "precision": 0.8620689655172413,
+          "recall": 0.8333333333333334,
+          "f1-score": 0.847457627118644,
+          "support": 60.0
+        },
+        "accuracy": 0.85,
+        "macro avg": {
+          "precision": 0.850389321468298,
+          "recall": 0.8500000000000001,
+          "f1-score": 0.8499583217560434,
+          "support": 120.0
+        },
+        "weighted avg": {
+          "precision": 0.8503893214682982,
+          "recall": 0.85,
+          "f1-score": 0.8499583217560432,
+          "support": 120.0
+        }
+      }
+    },
+    "validation_metrics_note": "Pooled OOF diagnostic metrics; the selection objective above is the mean of fold scores.",
+    "model_sha256": "c480eef88bdd9406dae4d48593e4fd90a0edea9ea47811849d67d6a5ed3e2831"
+  }
+}

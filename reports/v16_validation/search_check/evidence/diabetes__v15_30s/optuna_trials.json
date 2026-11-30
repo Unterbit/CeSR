@@ -1,0 +1,258 @@
+[
+  {
+    "pipeline_id": "regression.tabular.raw.ridge",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 67.38863330608261,
+    "params": {
+      "regression.tabular.raw.ridge:scaler": "robust",
+      "regression.tabular.raw.ridge:alpha": 883.663736136492
+    },
+    "intermediate_values": {
+      "0": 72.20945743829911,
+      "1": 68.31082535933336,
+      "2": 67.38863330608261
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.ridge",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": 56.880579459111665,
+    "params": {
+      "regression.tabular.raw.ridge:scaler": "robust",
+      "regression.tabular.raw.ridge:alpha": 0.38416717777976245
+    },
+    "intermediate_values": {
+      "0": 55.350857026130285,
+      "1": 56.980984537222625,
+      "2": 56.880579459111665
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.kernel_ridge",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 71.82272076097777,
+    "params": {
+      "regression.tabular.raw.kernel_ridge:scaler": "robust",
+      "regression.tabular.raw.kernel_ridge:alpha": 0.002228685999926005,
+      "regression.tabular.raw.kernel_ridge:gamma": 1.8079657862272178
+    },
+    "intermediate_values": {
+      "0": 75.12782678378194,
+      "1": 72.43757689076288,
+      "2": 71.82272076097777
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.rbf_svr",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 60.746069702567155,
+    "params": {
+      "regression.tabular.raw.rbf_svr:scaler": "standard",
+      "regression.tabular.raw.rbf_svr:C": 1.5260597589126281,
+      "regression.tabular.raw.rbf_svr:gamma": 0.0006799998510772482,
+      "regression.tabular.raw.rbf_svr:epsilon": 0.024103802702171037
+    },
+    "intermediate_values": {
+      "0": 62.55370184607625,
+      "1": 60.71595200177541,
+      "2": 60.746069702567155
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.elastic_net",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 56.90424472430141,
+    "params": {
+      "regression.tabular.raw.elastic_net:scaler": "robust",
+      "regression.tabular.raw.elastic_net:alpha": 2.535275074375628e-05,
+      "regression.tabular.raw.elastic_net:l1_ratio": 0.757334952756648
+    },
+    "intermediate_values": {
+      "0": 55.34066344233295,
+      "1": 57.033947888553385,
+      "2": 56.90424472430141
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.elastic_net",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": 56.291406138098864,
+    "params": {
+      "regression.tabular.raw.elastic_net:scaler": "robust",
+      "regression.tabular.raw.elastic_net:alpha": 0.02259804534362384,
+      "regression.tabular.raw.elastic_net:l1_ratio": 0.4898618599093208
+    },
+    "intermediate_values": {
+      "0": 55.05572498200558,
+      "1": 56.208458630685584,
+      "2": 56.291406138098864
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.elastic_net",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": 56.42270817476301,
+    "params": {
+      "regression.tabular.raw.elastic_net:scaler": "robust",
+      "regression.tabular.raw.elastic_net:alpha": 0.013515264830455882,
+      "regression.tabular.raw.elastic_net:l1_ratio": 0.34712551204801934
+    },
+    "intermediate_values": {
+      "0": 54.712258632731675,
+      "1": 56.355213454406076,
+      "2": 56.42270817476301
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.bayesian_ridge",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 56.61000396999085,
+    "params": {
+      "regression.tabular.raw.bayesian_ridge:scaler": "standard"
+    },
+    "intermediate_values": {
+      "0": 55.073945430974014,
+      "1": 56.625830315160314,
+      "2": 56.61000396999085
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.raw.bayesian_ridge",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": 56.59888968619881,
+    "params": {
+      "regression.tabular.raw.bayesian_ridge:scaler": "robust"
+    },
+    "intermediate_values": {
+      "0": 55.13000165388943,
+      "1": 56.58832686318001,
+      "2": 56.59888968619881
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.huber",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 56.13208238079466,
+    "params": {
+      "regression.tabular.pca.huber:scaler": "robust",
+      "regression.tabular.pca.huber:pca_variance": 0.9,
+      "regression.tabular.pca.huber:alpha": 0.01019589414412061,
+      "regression.tabular.pca.huber:epsilon": 1.5931462218910042
+    },
+    "intermediate_values": {
+      "0": 52.87802769928452,
+      "1": 55.835753984662155,
+      "2": 56.13208238079466
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.huber",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": 56.111220991091955,
+    "params": {
+      "regression.tabular.pca.huber:scaler": "robust",
+      "regression.tabular.pca.huber:pca_variance": 0.9,
+      "regression.tabular.pca.huber:alpha": 0.013341371296960131,
+      "regression.tabular.pca.huber:epsilon": 1.7444009294059442
+    },
+    "intermediate_values": {
+      "0": 52.874681470370795,
+      "1": 55.834593763648115,
+      "2": 56.111220991091955
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.huber",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": 56.30233488920646,
+    "params": {
+      "regression.tabular.pca.huber:scaler": "robust",
+      "regression.tabular.pca.huber:pca_variance": 0.8,
+      "regression.tabular.pca.huber:alpha": 0.0002896507107613949,
+      "regression.tabular.pca.huber:epsilon": 1.7536781252298677
+    },
+    "intermediate_values": {
+      "0": 52.78935316959298,
+      "1": 55.6760314287729,
+      "2": 56.30233488920646
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.huber",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": 56.32097725480403,
+    "params": {
+      "regression.tabular.pca.huber:scaler": "robust",
+      "regression.tabular.pca.huber:pca_variance": 0.8,
+      "regression.tabular.pca.huber:alpha": 0.2876193031234874,
+      "regression.tabular.pca.huber:epsilon": 1.3268120161750931
+    },
+    "intermediate_values": {
+      "0": 52.705774769326545,
+      "1": 55.70520181084963,
+      "2": 56.32097725480403
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.huber",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": 56.0760101521449,
+    "params": {
+      "regression.tabular.pca.huber:scaler": "standard",
+      "regression.tabular.pca.huber:pca_variance": 0.9,
+      "regression.tabular.pca.huber:alpha": 2.5396607665686494e-06,
+      "regression.tabular.pca.huber:epsilon": 1.9623527287782236
+    },
+    "intermediate_values": {
+      "0": 52.87361661908296,
+      "1": 55.77377129086399,
+      "2": 56.0760101521449
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.ridge",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": 67.19727138727633,
+    "params": {
+      "regression.tabular.pca.ridge:scaler": "robust",
+      "regression.tabular.pca.ridge:pca_variance": 0.99,
+      "regression.tabular.pca.ridge:alpha": 285.345106252017
+    },
+    "intermediate_values": {
+      "0": 71.38227552737517,
+      "1": 67.75676640636976,
+      "2": 67.19727138727633
+    }
+  },
+  {
+    "pipeline_id": "regression.tabular.pca.ridge",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": 56.21173666269281,
+    "params": {
+      "regression.tabular.pca.ridge:scaler": "standard",
+      "regression.tabular.pca.ridge:pca_variance": 0.8,
+      "regression.tabular.pca.ridge:alpha": 0.0003913828860025678
+    },
+    "intermediate_values": {
+      "0": 52.80039116978956,
+      "1": 55.55183570068324,
+      "2": 56.21173666269281
+    }
+  }
+]

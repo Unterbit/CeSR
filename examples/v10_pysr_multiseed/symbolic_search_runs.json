@@ -1,0 +1,24 @@
+[
+  {
+    "view": "raw",
+    "seed": 42,
+    "status": "COMPLETED",
+    "operator_preset": "polynomial",
+    "maxsize": 15,
+    "n_candidates": 6,
+    "best_validation_error": 7.31763679313383e-08,
+    "best_equation": "((((x0 * 0.50000006) + -0.2) * x0) + 1.9999999) - x0",
+    "search_and_profile_s": 12.429073673999937
+  },
+  {
+    "view": "raw",
+    "seed": 10015,
+    "status": "COMPLETED",
+    "operator_preset": "polynomial",
+    "maxsize": 15,
+    "n_candidates": 6,
+    "best_validation_error": 1.136520964075768e-08,
+    "best_equation": "((x0 * -0.19999999) + (((x0 * x0) * 0.5) - x0)) + 2.0",
+    "search_and_profile_s": 0.3941240760000255
+  }
+]

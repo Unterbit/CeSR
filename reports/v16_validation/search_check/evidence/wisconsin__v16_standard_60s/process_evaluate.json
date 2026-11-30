@@ -1,0 +1,9 @@
+{
+  "command": "evaluate",
+  "started_at": "2026-11-30T12:05:00.941311+00:00",
+  "finished_at": "2026-11-30T12:05:02.496999+00:00",
+  "wall_s": 1.5556988449998244,
+  "returncode": 0,
+  "timed_out": false,
+  "error": null
+}

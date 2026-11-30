@@ -1,0 +1,8 @@
+Experimental CeSR Collective pilot v0.17.1
+
+Existing v0.17 users: use the separate Quick Update ZIP after closing CeSR.
+New installation: use install_windows.bat core, then START_CESR_WINDOWS.bat.
+Linux/macOS: bash setup_unix.sh core, then bash launch_unix.sh.
+
+Read README_COLLECTIVE_DEVELOPMENT.md and docs/IMPLEMENTATION_STATUS.md before use.
+This release does not establish the long-term published-performance target.

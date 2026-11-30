@@ -1,0 +1,9 @@
+{
+  "backend": "pysr",
+  "view": "raw",
+  "validation_error": 0.023366948789374366,
+  "feasible": true,
+  "selected_overall": false,
+  "notes": "Expression warnings: [\"Exponential may overflow or change rapidly outside the training range.\"]",
+  "notice": "Ranked by validation error; no separate test evaluation. Input coordinates are FeatureView output."
+}

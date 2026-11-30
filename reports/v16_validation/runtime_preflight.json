@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "python": "/workspace/scratch/9c1319e492b5/venv/bin/python",
+  "python_version": "3.12.14",
+  "project_version": "0.16.0",
+  "problems": [],
+  "installed": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3",
+    "sympy": "1.14.0",
+    "psutil": "7.2.2",
+    "optuna": "4.9.0",
+    "fastapi": "0.141.1",
+    "uvicorn": "0.52.1",
+    "python-multipart": "0.0.32",
+    "Pillow": "13.0.0"
+  },
+  "scope": "studio",
+  "outside_scope": [
+    {
+      "package": "streamlit",
+      "reason": "Used by the retained research_app.py, not Model Studio."
+    }
+  ],
+  "packages_changed": false
+}

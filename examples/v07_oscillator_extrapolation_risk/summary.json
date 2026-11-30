@@ -1,0 +1,115 @@
+{
+  "selected": "PySR sin(x0 + x0) / exp((x0 * 0.3011765) - (-0.001552112 / sin(x0 - -0.2909426))",
+  "backend": "pysr",
+  "view": "raw",
+  "selected_equation": "sin(x0 + x0) / exp((x0 * 0.3011765) - (-0.001552112 / sin(x0 - -0.2909426)))",
+  "validation_error": 0.026499167035477292,
+  "test_error": 0.19171734682866762,
+  "test_secondary": 0.040436407693481315,
+  "training_input_min": [
+    0.004496125899116
+  ],
+  "training_input_max": [
+    4.26165466443916
+  ],
+  "test_outside_training_range_fraction": 1.0,
+  "metric": "RMSE (lower better)",
+  "test_secondary_metric": "MAE",
+  "latency_ms_per_sample_batched": 0.000697234375,
+  "serialized_model_kb": 0.9033203125,
+  "complexity_proxy": 16.0,
+  "n_candidates": 27,
+  "n_pareto": 11,
+  "n_test": 100,
+  "errors_and_skips": [],
+  "auto_view_analysis": {
+    "reason": "Representations explicitly provided",
+    "input_kind": "auto"
+  },
+  "effective_views": [
+    "raw"
+  ],
+  "adaptive_runs": [
+    {
+      "view": "raw",
+      "search_wall_s": 1.5036064230002921,
+      "requested_trials": 10,
+      "completed_trials": 10,
+      "families_available": [
+        "ridge",
+        "elastic_net",
+        "polynomial_ridge",
+        "decision_tree",
+        "random_forest",
+        "extra_trees",
+        "hist_gradient_boosting",
+        "gradient_boosting",
+        "knn",
+        "svr",
+        "mlp"
+      ]
+    }
+  ],
+  "selection_status": "FEASIBLE_MODEL_SELECTED",
+  "selected_violations": [],
+  "selection_policy": "best_accuracy",
+  "n_feasible": 27,
+  "accuracy_slack_relative": 0.05,
+  "requirements": {
+    "max_validation_error": null,
+    "min_balanced_accuracy": null,
+    "min_accuracy": null,
+    "max_latency_ms": null,
+    "max_model_kb": null,
+    "max_training_seconds": null
+  },
+  "test_metrics": {
+    "rmse": 0.19171734682866762,
+    "mae": 0.040436407693481315,
+    "r2": -2.30389967069663,
+    "rmse_vs_noiseless_truth": 0.18652515521204627,
+    "mae_vs_noiseless_truth": 0.019924548784409014,
+    "data_noise_rmse": 0.026785032098217358
+  },
+  "splits": {
+    "train_rows": 300,
+    "validation_rows": 100,
+    "test_rows": 100,
+    "group_independent": false,
+    "seed": 42,
+    "split_strategy": "chronological",
+    "embargo_rows": 0
+  },
+  "ground_truth_formula": null,
+  "selected_complexity": {
+    "model_type": "SympyEquation",
+    "n_train": 300,
+    "n_raw_features": 1,
+    "estimated_transformed_features": 1,
+    "feature_time_big_o": "O(d)",
+    "feature_assumptions": "Pass through d input values; no frequency transform.",
+    "model_predict_big_o_per_sample": "O(e)",
+    "model_train_big_o": "heuristic / budget-dependent",
+    "predict_total_big_o_per_sample": "O(d) + O(e)",
+    "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+    "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+    "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+    "expression": "sin(x0 + x0)/exp(x0*0.3011765 - (-1)*0.001552112/sin(x0 - 1*(-0.2909426)))",
+    "symbolic_ops": 10,
+    "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+    "operation_estimate": 10,
+    "operation_unit": "symbolic operations (unequal cost)"
+  },
+  "selected_latency": {
+    "single_p50_ms": 0.04269,
+    "single_p95_ms": 0.07579919999999998,
+    "batch_p50_ms": 0.044623,
+    "batch_p95_ms": 0.046529600000000004,
+    "batch_size": 64,
+    "batch_per_row_ms": 0.000697234375
+  },
+  "selected_configuration": "SympyEquation(expression=sin(x0 + x0)/exp(x0*0.3011765 - (-1)*0.001552112/sin(x0 - 1*(-0.2909426))),\n              n_features=1)",
+  "best_validation_error": 0.026499167035477292,
+  "candidate_failures_and_skips": [],
+  "test_goal_met": null
+}

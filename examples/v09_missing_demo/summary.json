@@ -1,0 +1,154 @@
+{
+  "selected": "logistic",
+  "backend": "sklearn",
+  "view": "raw",
+  "selected_equation": null,
+  "validation_error": 0.25,
+  "test_error": 0.33333333333333337,
+  "test_secondary": 0.6613756613756614,
+  "missing_values": {
+    "method": "training-fold median",
+    "imputation_enabled": true,
+    "test_rows_with_missing_fraction": 0.5625,
+    "range_comparison": "Only observed values are compared with training ranges."
+  },
+  "training_input_min": [
+    -2.2284954693556256,
+    -3.6167063009602898,
+    -2.234703828837016,
+    -3.5325282668307443,
+    -2.6215725926476905,
+    -6.068112254089807
+  ],
+  "training_input_max": [
+    3.0854336830225484,
+    2.701525592803863,
+    2.870347506785256,
+    5.729764809657096,
+    3.232858591243665,
+    3.4384865413205903
+  ],
+  "test_outside_training_range_fraction": 0.10416666666666667,
+  "metric": "1 - accuracy (lower better)",
+  "test_secondary_metric": "macro-F1",
+  "latency_ms_per_sample_batched": 0.0012915416666666667,
+  "serialized_model_kb": 1.2109375,
+  "complexity_proxy": 7.0,
+  "n_candidates": 10,
+  "n_pareto": 1,
+  "n_test": 48,
+  "errors_and_skips": [],
+  "auto_view_analysis": {
+    "input_kind": "tabular",
+    "n_features": 6,
+    "reason": "Tabular or narrow feature matrix; FFT/wavelets need ordered time samples.",
+    "spectral_peak_ratio": null,
+    "mean_lag1_correlation": null
+  },
+  "effective_views": [
+    "raw"
+  ],
+  "adaptive_runs": [
+    {
+      "view": "raw",
+      "search_wall_s": 1.3144990409996353,
+      "requested_trials": 5,
+      "inner_folds": 3,
+      "completed_trials": 5,
+      "families_available": [
+        "logistic",
+        "gaussian_nb",
+        "decision_tree",
+        "random_forest",
+        "extra_trees",
+        "hist_gradient_boosting",
+        "gradient_boosting",
+        "knn",
+        "svc",
+        "mlp"
+      ]
+    }
+  ],
+  "selection_status": "NO_FEASIBLE_MODEL",
+  "selected_violations": [
+    "validation accuracy 0.75 < 0.8"
+  ],
+  "selection_policy": "fastest_near_best",
+  "n_feasible": 0,
+  "accuracy_slack_relative": 0.05,
+  "requirements": {
+    "max_validation_error": null,
+    "min_balanced_accuracy": null,
+    "min_accuracy": 0.8,
+    "min_sensitivity": null,
+    "min_specificity": null,
+    "max_latency_ms": null,
+    "max_model_kb": null,
+    "max_training_seconds": null
+  },
+  "test_metrics": {
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.6666666666666666,
+    "precision_macro": 0.6777777777777778,
+    "recall_macro": 0.6666666666666666,
+    "f1_macro": 0.6613756613756614
+  },
+  "test_confidence_intervals": {
+    "status": "95% Wilson intervals; assumes independent test rows",
+    "accuracy": {
+      "correct": 32,
+      "total": 48,
+      "lower": 0.5254010970594799,
+      "upper": 0.7832321930518144
+    }
+  },
+  "splits": {
+    "train_rows": 144,
+    "validation_rows": 48,
+    "test_rows": 48,
+    "group_independent": false,
+    "seed": 42,
+    "split_strategy": "random",
+    "embargo_rows": 0,
+    "scoring_unit": "row (not patient aggregate)",
+    "group_warning": "No groups supplied; independent rows assumed."
+  },
+  "ground_truth_formula": null,
+  "selected_complexity": {
+    "model_type": "LogisticRegression",
+    "n_train": 144,
+    "n_raw_features": 6,
+    "estimated_transformed_features": 6,
+    "feature_time_big_o": "O(d)",
+    "feature_assumptions": "Pass through d input values; no frequency transform.",
+    "model_predict_big_o_per_sample": "O(d)",
+    "model_train_big_o": "solver-dependent (not claimed)",
+    "predict_total_big_o_per_sample": "O(d) + O(d)",
+    "auxiliary_space_big_o": "O(d)",
+    "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+    "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+    "nonzero_coefficients": 6,
+    "assumptions": "Dense dot product over d transformed features; sparse coefficients could help.",
+    "operation_estimate": 6,
+    "operation_unit": "dense multiply-accumulates; excludes activation and transforms"
+  },
+  "selected_latency": {
+    "single_p50_ms": 0.05974,
+    "single_p95_ms": 0.086701,
+    "batch_p50_ms": 0.061994,
+    "batch_p95_ms": 0.09869879999999998,
+    "batch_size": 48,
+    "batch_per_row_ms": 0.0012915416666666667
+  },
+  "selected_configuration": "{\"max_iter\": \"600\", \"C\": \"1.0\", \"random_state\": \"None\"}",
+  "best_validation_error": 0.25,
+  "candidate_failures_and_skips": [],
+  "test_goal_met": false,
+  "test_requirement_results": {
+    "accuracy": {
+      "required": 0.8,
+      "observed": 0.6666666666666666,
+      "point_estimate_passed": false
+    }
+  }
+}

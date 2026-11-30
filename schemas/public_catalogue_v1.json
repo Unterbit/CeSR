@@ -1,0 +1,1413 @@
+{
+  "pipelines": {
+    "classification.tabular.raw.adaboost": {
+      "input_kind": "tabular",
+      "parameters": {
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            1.5
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            32,
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.baseline": {
+      "input_kind": "tabular",
+      "parameters": {
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.decision_tree": {
+      "input_kind": "tabular",
+      "parameters": {
+        "ccp_alpha": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.0,
+            0.0001,
+            0.001,
+            0.01
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            4,
+            6,
+            10,
+            null
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.extra_trees": {
+      "input_kind": "tabular",
+      "parameters": {
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            4,
+            8,
+            16
+          ]
+        },
+        "max_features": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.gaussian_nb": {
+      "input_kind": "tabular",
+      "parameters": {
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        },
+        "var_smoothing": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-12,
+            1e-05
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.gradient_boosting": {
+      "input_kind": "tabular",
+      "parameters": {
+        "l2_regularization": {
+          "kind": "fixed",
+          "value": 0.01
+        },
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            0.3
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            3,
+            5
+          ]
+        },
+        "max_features": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "max_iter": {
+          "kind": "fixed",
+          "value": 160
+        },
+        "max_leaf_nodes": {
+          "kind": "fixed",
+          "value": 31
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            5,
+            10,
+            20
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.hist_gradient_boosting": {
+      "input_kind": "tabular",
+      "parameters": {
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "l2_regularization": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            10
+          ]
+        },
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            0.3
+          ]
+        },
+        "max_iter": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            80,
+            160,
+            320
+          ]
+        },
+        "max_leaf_nodes": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            7,
+            15,
+            31,
+            63
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            5,
+            10,
+            20
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.knn": {
+      "input_kind": "tabular",
+      "parameters": {
+        "n_neighbors": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            3,
+            5,
+            9,
+            15
+          ]
+        },
+        "p": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        },
+        "weights": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "uniform",
+            "distance"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.lda": {
+      "input_kind": "tabular",
+      "parameters": {
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.linear_svm": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.logistic": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.mlp": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            1
+          ]
+        },
+        "depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "learning_rate_init": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0002,
+            0.01
+          ]
+        },
+        "max_iter": {
+          "kind": "fixed",
+          "value": 250
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        },
+        "width": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            16,
+            32,
+            64,
+            128
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.qda": {
+      "input_kind": "tabular",
+      "parameters": {
+        "reg_param": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.01,
+            1.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.random_features": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "gamma": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0001,
+            10.0
+          ]
+        },
+        "n_components": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256,
+            512
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.random_forest": {
+      "input_kind": "tabular",
+      "parameters": {
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            4,
+            8,
+            16
+          ]
+        },
+        "max_features": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.rbf_svm": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "gamma": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            10.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "classification.tabular.raw.sgd": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            0.1
+          ]
+        },
+        "class_weight": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            "balanced"
+          ]
+        },
+        "l1_ratio": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.05,
+            0.9
+          ]
+        },
+        "penalty": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "l2",
+            "elasticnet"
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "classification"
+    },
+    "regression.tabular.raw.adaboost": {
+      "input_kind": "tabular",
+      "parameters": {
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            1.5
+          ]
+        },
+        "loss": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "linear",
+            "square",
+            "exponential"
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            32,
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.baseline": {
+      "input_kind": "tabular",
+      "parameters": {
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.bayesian_ridge": {
+      "input_kind": "tabular",
+      "parameters": {
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.decision_tree": {
+      "input_kind": "tabular",
+      "parameters": {
+        "ccp_alpha": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.0,
+            0.0001,
+            0.001,
+            0.01
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            4,
+            6,
+            10,
+            null
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.elastic_net": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            1
+          ]
+        },
+        "l1_ratio": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.05,
+            1.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.extra_trees": {
+      "input_kind": "tabular",
+      "parameters": {
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            4,
+            8,
+            16
+          ]
+        },
+        "max_features": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.gaussian_process": {
+      "input_kind": "tabular",
+      "parameters": {
+        "length_scale": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.05,
+            20
+          ]
+        },
+        "noise": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            0.5
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.gradient_boosting": {
+      "input_kind": "tabular",
+      "parameters": {
+        "l2_regularization": {
+          "kind": "fixed",
+          "value": 0.01
+        },
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            0.3
+          ]
+        },
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            3,
+            5
+          ]
+        },
+        "max_features": {
+          "kind": "fixed",
+          "value": 1.0
+        },
+        "max_iter": {
+          "kind": "fixed",
+          "value": 160
+        },
+        "max_leaf_nodes": {
+          "kind": "fixed",
+          "value": 31
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            5,
+            10,
+            20
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.hist_gradient_boosting": {
+      "input_kind": "tabular",
+      "parameters": {
+        "l2_regularization": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            10
+          ]
+        },
+        "learning_rate": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.02,
+            0.3
+          ]
+        },
+        "max_iter": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            80,
+            160,
+            320
+          ]
+        },
+        "max_leaf_nodes": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            7,
+            15,
+            31,
+            63
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            2,
+            5,
+            10,
+            20
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.huber": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            1.0
+          ]
+        },
+        "epsilon": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1.1,
+            2.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.kernel_ridge": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            1000.0
+          ]
+        },
+        "gamma": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            10.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.knn": {
+      "input_kind": "tabular",
+      "parameters": {
+        "n_neighbors": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            3,
+            5,
+            9,
+            15
+          ]
+        },
+        "p": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        },
+        "weights": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "uniform",
+            "distance"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.linear_svr": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "epsilon": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0001,
+            0.5
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.mlp": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-06,
+            1
+          ]
+        },
+        "depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "learning_rate_init": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0002,
+            0.01
+          ]
+        },
+        "max_iter": {
+          "kind": "fixed",
+          "value": 250
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        },
+        "width": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            16,
+            32,
+            64,
+            128
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.pls": {
+      "input_kind": "tabular",
+      "parameters": {
+        "n_components": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.random_features": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            1000.0
+          ]
+        },
+        "gamma": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0001,
+            10.0
+          ]
+        },
+        "n_components": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256,
+            512
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.random_forest": {
+      "input_kind": "tabular",
+      "parameters": {
+        "max_depth": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            null,
+            4,
+            8,
+            16
+          ]
+        },
+        "max_features": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            0.5,
+            0.75,
+            1.0
+          ]
+        },
+        "min_samples_leaf": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "n_estimators": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            64,
+            128,
+            256
+          ]
+        },
+        "scaler": {
+          "kind": "fixed",
+          "value": "standard"
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.rbf_svr": {
+      "input_kind": "tabular",
+      "parameters": {
+        "C": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.001,
+            1000.0
+          ]
+        },
+        "epsilon": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            0.0001,
+            0.5
+          ]
+        },
+        "gamma": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            10.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.ridge": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            1000.0
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    },
+    "regression.tabular.raw.spline_ridge": {
+      "input_kind": "tabular",
+      "parameters": {
+        "alpha": {
+          "kind": "float",
+          "step": null,
+          "values": [
+            1e-05,
+            1000.0
+          ]
+        },
+        "degree": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        "n_knots": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            3,
+            5,
+            8,
+            12
+          ]
+        },
+        "scaler": {
+          "kind": "categorical",
+          "step": null,
+          "values": [
+            "standard",
+            "robust"
+          ]
+        }
+      },
+      "task": "regression"
+    }
+  },
+  "public_catalogue_ids": [
+    "dev.synthetic.001",
+    "dev.synthetic.002",
+    "dev.synthetic.003"
+  ],
+  "schema": 1
+}

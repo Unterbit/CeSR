@@ -1,0 +1,9 @@
+{
+  "backend": "oscillator",
+  "view": "raw",
+  "validation_error": 0.023921191399562707,
+  "feasible": true,
+  "selected_overall": false,
+  "notes": "Predefined damped-oscillator template; fitted from training data only. {\"amplitude\": -0.9985912388270197, \"decay_rate\": 0.29788264149810173, \"angular_frequency\": 2.0043553903871696, \"phase\": 3.1555347944472847, \"offset\": -0.0005916893158863313, \"origin\": 0.0107363383236124, \"training_span\": 4.042832354334552, \"starts_attempted\": 12, \"initial_frequency_range\": [0.031083086096523514, 15.541543048261756], \"template\": \"A*exp(-decay*(x-origin))*sin(omega*(x-origin)+phase)+offset\"}; Warnings: [\"Exponential may overflow or change rapidly outside the training range.\"]",
+  "notice": "Ranked by validation error; no separate test evaluation. Input coordinates are FeatureView output."
+}

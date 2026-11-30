@@ -1,0 +1,828 @@
+[
+  {
+    "label": "PySR 0.10238485",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "0.102384850000000",
+      "symbolic_ops": 0,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 0,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=0.102384850000000, n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.024706,
+      "single_p95_ms": 0.06282739999999998,
+      "batch_p50_ms": 0.031379,
+      "batch_p95_ms": 0.22560519999999998,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000490296875
+    },
+    "validation_metrics": {
+      "rmse": 0.18791976536304306,
+      "mae": 0.16130885838572476,
+      "r2": -0.22630747175338106
+    }
+  },
+  {
+    "label": "PySR sin(x0 * 1.9389397)",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "sin(x0*1.9389397)",
+      "symbolic_ops": 2,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 2,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=sin(x0*1.9389397), n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.022732,
+      "single_p95_ms": 0.0287684,
+      "batch_p50_ms": 0.028202,
+      "batch_p95_ms": 0.17304060000000002,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.00044065625
+    },
+    "validation_metrics": {
+      "rmse": 0.5380356834142691,
+      "mae": 0.4900524031837524,
+      "r2": -9.05255854015569
+    }
+  },
+  {
+    "label": "PySR cos(x0) * sin(x0)",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "sin(x0)*cos(x0)",
+      "symbolic_ops": 3,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 3,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=sin(x0)*cos(x0), n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.022682,
+      "single_p95_ms": 0.028899599999999998,
+      "batch_p50_ms": 0.023033,
+      "batch_p95_ms": 0.0251412,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000359890625
+    },
+    "validation_metrics": {
+      "rmse": 0.18219302933622802,
+      "mae": 0.15992305169302343,
+      "r2": -0.15270443806389822
+    }
+  },
+  {
+    "label": "PySR sin(x0 * 1.9864258) * 0.56306076",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "sin(x0*1.9864258)*0.56306076",
+      "symbolic_ops": 3,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 3,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=sin(x0*1.9864258)*0.56306076, n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.024947,
+      "single_p95_ms": 0.047196199999999994,
+      "batch_p50_ms": 0.023253,
+      "batch_p95_ms": 0.0254094,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000363328125
+    },
+    "validation_metrics": {
+      "rmse": 0.22476090868717838,
+      "mae": 0.2017024825667777,
+      "r2": -0.7542682765000972
+    }
+  },
+  {
+    "label": "PySR (sin(x0) - -0.122429565) * cos(x0)",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "(sin(x0) - 1*(-0.122429565))*cos(x0)",
+      "symbolic_ops": 4,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 4,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=(sin(x0) - 1*(-0.122429565))*cos(x0), n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.041257,
+      "single_p95_ms": 0.1358574,
+      "batch_p50_ms": 0.031508,
+      "batch_p95_ms": 0.0403554,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.0004923125
+    },
+    "validation_metrics": {
+      "rmse": 0.13346872362003617,
+      "mae": 0.1160180200597304,
+      "r2": 0.3813949431042293
+    }
+  },
+  {
+    "label": "PySR exp(x0 * -0.29707792) * sin(x0 * 2.0006516)",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(x0*(-0.29707792))*sin(x0*2.0006516)",
+      "symbolic_ops": 5,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 5,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(x0*(-0.29707792))*sin(x0*2.0006516), n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.024606,
+      "single_p95_ms": 0.04808019999999999,
+      "batch_p50_ms": 0.023934,
+      "batch_p95_ms": 0.0257386,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.00037396875
+    },
+    "validation_metrics": {
+      "rmse": 0.02341198620351986,
+      "mae": 0.018152107547778906,
+      "r2": 0.9809659603178714
+    }
+  },
+  {
+    "label": "PySR sin(x0 * 2.000667) * (exp(x0 * -0.29592282) * 0.99751127)",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "sin(x0*2.000667)*exp(x0*(-0.29592282))*0.99751127",
+      "symbolic_ops": 6,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 6,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=sin(x0*2.000667)*exp(x0*(-0.29592282))*0.99751127,\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.039053,
+      "single_p95_ms": 0.05578999999999999,
+      "batch_p50_ms": 0.043611,
+      "batch_p95_ms": 0.06867559999999999,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000681421875
+    },
+    "validation_metrics": {
+      "rmse": 0.023430792602212386,
+      "mae": 0.018169949739067562,
+      "r2": 0.9809353686792319
+    }
+  },
+  {
+    "label": "PySR exp(x0 * (sin(exp(-0.2970721 * cos(sin(x0))) * 2.0007749) * -0.2970721)) * ",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(x0*sin(exp(-0.2970721*cos(sin(x0)))*2.0007749)*(-0.2970721))*sin(x0*2.0007749)",
+      "symbolic_ops": 12,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 12,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(x0*sin(exp(-0.2970721*cos(sin(x0)))*2.0007749)*(-0.2970721))*sin(x0*2.0007749),\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.028554,
+      "single_p95_ms": 0.03551,
+      "batch_p50_ms": 0.033232,
+      "batch_p95_ms": 0.12400599999999998,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.00051925
+    },
+    "validation_metrics": {
+      "rmse": 0.02342632816967004,
+      "mae": 0.018156925417448278,
+      "r2": 0.9809426330217881
+    }
+  },
+  {
+    "label": "PySR exp(x0 * (sin(exp(-0.2970721 * cos(sin(x0 + 0.20477834))) * 2.0007749) * -0",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(x0*sin(exp(-0.2970721*cos(sin(x0 + 0.20477834)))*2.0007749)*(-0.2970721))*sin(x0*2.0007749)",
+      "symbolic_ops": 13,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 13,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(x0*sin(exp(-0.2970721*cos(sin(x0 + 0.20477834)))*2.0007749)*(-0.2970721))*sin(x0*2.0007749),\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.030297,
+      "single_p95_ms": 0.0510234,
+      "batch_p50_ms": 0.060734,
+      "batch_p95_ms": 0.18907719999999997,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.00094896875
+    },
+    "validation_metrics": {
+      "rmse": 0.023366948789374366,
+      "mae": 0.018101284972450397,
+      "r2": 0.981039121081303
+    }
+  },
+  {
+    "label": "PySR (sin(2.00066 * exp(sin(exp(exp(-0.29656607 * x0))) * -0.2970721)) * exp(-0.",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(-0.29656607*x0)*sin(x0*2.00066)*sin(2.00066*exp(sin(exp(exp(-0.29656607*x0)))*(-0.2970721)))",
+      "symbolic_ops": 15,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 15,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(-0.29656607*x0)*sin(x0*2.00066)*sin(2.00066*exp(sin(exp(exp(-0.29656607*x0)))*(-0.2970721))),\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.031259,
+      "single_p95_ms": 0.07245919999999997,
+      "batch_p50_ms": 0.032311,
+      "batch_p95_ms": 0.034748999999999995,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000504859375
+    },
+    "validation_metrics": {
+      "rmse": 0.02342391747097473,
+      "mae": 0.018164654987160033,
+      "r2": 0.9809465550368437
+    }
+  },
+  {
+    "label": "fitted damped oscillation",
+    "backend": "oscillator",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "-0.00059168931588633126 - 1.0017900145767505*exp(-0.29788264149810173*x0)*sin(2.0043553903871696*x0 + 3.1340153568553318)",
+      "symbolic_ops": 9,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 9,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=-0.00059168931588633126 - 1.0017900145767505*exp(-0.29788264149810173*x0)*sin(2.0043553903871696*x0 + 3.1340153568553318),\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.026981,
+      "single_p95_ms": 0.032,
+      "batch_p50_ms": 0.033673,
+      "batch_p95_ms": 0.09586739999999999,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.000526140625
+    },
+    "validation_metrics": {
+      "rmse": 0.023921191399562707,
+      "mae": 0.018672685205024825,
+      "r2": 0.9801289844453087
+    }
+  },
+  {
+    "label": "ridge",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "Ridge",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(d)",
+      "model_train_big_o": "solver-dependent (not claimed)",
+      "predict_total_big_o_per_sample": "O(d) + O(d)",
+      "auxiliary_space_big_o": "O(d)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "nonzero_coefficients": 1,
+      "assumptions": "Dense dot product over d transformed features; sparse coefficients could help.",
+      "operation_estimate": 1,
+      "operation_unit": "dense multiply-accumulates; excludes activation and transforms"
+    },
+    "configuration": "{\"alpha\": \"1.0\", \"max_iter\": \"None\", \"random_state\": \"None\"}",
+    "latency": {
+      "single_p50_ms": 0.114264,
+      "single_p95_ms": 0.22873099999999996,
+      "batch_p50_ms": 0.094957,
+      "batch_p95_ms": 0.19865899999999997,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.001483703125
+    },
+    "validation_metrics": {
+      "rmse": 0.3388082589049473,
+      "mae": 0.3212165088833283,
+      "r2": -2.9862306853830805
+    }
+  },
+  {
+    "label": "polynomial_deg2",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "Ridge",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 2,
+      "feature_time_big_o": "O(d^2) for degree 2",
+      "feature_assumptions": "Polynomial feature expansion; p = degree.",
+      "model_predict_big_o_per_sample": "O(d)",
+      "model_train_big_o": "solver-dependent (not claimed)",
+      "predict_total_big_o_per_sample": "O(d^2) for degree 2 + O(d)",
+      "auxiliary_space_big_o": "O(d)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "polynomial_features": 2,
+      "nonzero_coefficients": 2,
+      "assumptions": "Dense dot product over d transformed features; sparse coefficients could help.",
+      "operation_estimate": 2,
+      "operation_unit": "dense multiply-accumulates; excludes activation and transforms"
+    },
+    "configuration": "{\"alpha\": \"0.001\", \"max_iter\": \"None\", \"random_state\": \"None\"}",
+    "latency": {
+      "single_p50_ms": 0.373126,
+      "single_p95_ms": 0.49546840000000003,
+      "batch_p50_ms": 0.27831,
+      "batch_p95_ms": 0.5978456,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.00434859375
+    },
+    "validation_metrics": {
+      "rmse": 1.0976454357179288,
+      "mae": 0.9290070717473203,
+      "r2": -40.8387405804294
+    }
+  },
+  {
+    "label": "decision_tree",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "DecisionTreeRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(H)",
+      "model_train_big_o": "implementation-dependent; commonly ~O(n d log n)",
+      "predict_total_big_o_per_sample": "O(d) + O(H)",
+      "auxiliary_space_big_o": "O(1) per sample (excluding stored tree)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 1,
+      "tree_nodes": 99,
+      "max_depth": 7,
+      "assumptions": "H is traversed tree depth; unbalanced trees can have H=O(n).",
+      "operation_estimate": 7,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"min_samples_leaf\": \"3\", \"max_depth\": \"7\", \"random_state\": \"121\"}",
+    "latency": {
+      "single_p50_ms": 0.132107,
+      "single_p95_ms": 0.48276339999999984,
+      "batch_p50_ms": 0.168665,
+      "batch_p95_ms": 1.5519611999999994,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.002635390625
+    },
+    "validation_metrics": {
+      "rmse": 0.31055904361761827,
+      "mae": 0.26120306804593585,
+      "r2": -2.349213341877945
+    }
+  },
+  {
+    "label": "extra_trees",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "ExtraTreesRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(T \u00b7 H)",
+      "model_train_big_o": "~O(T \u00b7 n \u00b7 d \u00b7 log n) (implementation-dependent)",
+      "predict_total_big_o_per_sample": "O(d) + O(T \u00b7 H)",
+      "auxiliary_space_big_o": "O(T \u00b7 H) upper bound if paths allocated; usually less",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 70,
+      "total_tree_nodes": 9268,
+      "max_depth": 20,
+      "assumptions": "T trees; H traversal depth; training estimate assumes near-balanced trees.",
+      "operation_estimate": 856,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"n_estimators\": \"70\", \"min_samples_leaf\": \"2\", \"max_depth\": \"None\", \"random_state\": \"121\"}",
+    "latency": {
+      "single_p50_ms": 6.312724,
+      "single_p95_ms": 8.3052022,
+      "batch_p50_ms": 7.155387,
+      "batch_p95_ms": 10.1956892,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.111802921875
+    },
+    "validation_metrics": {
+      "rmse": 0.31217696986047694,
+      "mae": 0.26301698950857905,
+      "r2": -2.384201183572932
+    }
+  },
+  {
+    "label": "random_forest",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "RandomForestRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(T \u00b7 H)",
+      "model_train_big_o": "~O(T \u00b7 n \u00b7 d \u00b7 log n) (implementation-dependent)",
+      "predict_total_big_o_per_sample": "O(d) + O(T \u00b7 H)",
+      "auxiliary_space_big_o": "O(T \u00b7 H) upper bound if paths allocated; usually less",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 70,
+      "total_tree_nodes": 11490,
+      "max_depth": 16,
+      "assumptions": "T trees; H traversal depth; training estimate assumes near-balanced trees.",
+      "operation_estimate": 915,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"n_estimators\": \"70\", \"min_samples_leaf\": \"2\", \"max_depth\": \"None\", \"random_state\": \"121\"}",
+    "latency": {
+      "single_p50_ms": 6.999436,
+      "single_p95_ms": 23.566400799999997,
+      "batch_p50_ms": 7.903463,
+      "batch_p95_ms": 9.7061548,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.123491609375
+    },
+    "validation_metrics": {
+      "rmse": 0.3161939840780254,
+      "mae": 0.267503775578167,
+      "r2": -2.4718556240858662
+    }
+  },
+  {
+    "label": "small_mlp",
+    "backend": "sklearn",
+    "view": "raw",
+    "complexity": {
+      "model_type": "MLPRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(W)",
+      "model_train_big_o": "O(E \u00b7 n \u00b7 W) approximate for dense SGD-style epochs",
+      "predict_total_big_o_per_sample": "O(d) + O(W)",
+      "auxiliary_space_big_o": "O(W) including parameters; activations add layer-dependent memory",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "layer_shapes": [
+        [
+          1,
+          16
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "trainable_parameters": 177,
+      "assumptions": "W = number of dense layer multiply-accumulates/parameters; E = epochs. Optimizer and batch size change actual cost.",
+      "operation_estimate": 152,
+      "operation_unit": "dense multiply-accumulates; excludes activations and transforms"
+    },
+    "configuration": "{\"alpha\": \"0.01\", \"hidden_layer_sizes\": \"(16, 8)\", \"activation\": \"'relu'\", \"max_iter\": \"200\", \"random_state\": \"121\"}",
+    "latency": {
+      "single_p50_ms": 0.392693,
+      "single_p95_ms": 2.2521229999999997,
+      "batch_p50_ms": 0.429461,
+      "batch_p95_ms": 1.4042858,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.006710328125
+    },
+    "validation_metrics": {
+      "rmse": 0.5169981757713442,
+      "mae": 0.4422110173392712,
+      "r2": -8.281805696364028
+    }
+  },
+  {
+    "label": "tuned:hist_gradient_boosting",
+    "backend": "adaptive",
+    "view": "raw",
+    "complexity": {
+      "model_type": "Pipeline",
+      "predict_total_big_o_per_sample": "unknown",
+      "caveat": "Complexity introspection failed: 'HistGradientBoostingRegressor' object has no attribute 'tree_'"
+    },
+    "configuration": "{\"min_samples_leaf\": \"2\", \"max_depth\": \"None\", \"max_iter\": \"200\", \"random_state\": \"127\"}",
+    "latency": {
+      "single_p50_ms": 2.439309,
+      "single_p95_ms": 6.496345799999999,
+      "batch_p50_ms": 2.383174,
+      "batch_p95_ms": 3.5833617999999996,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.03723709375
+    },
+    "validation_metrics": {
+      "rmse": 0.31656942061562604,
+      "mae": 0.26792192309453655,
+      "r2": -2.4801052136426076
+    }
+  },
+  {
+    "label": "tuned:decision_tree",
+    "backend": "adaptive",
+    "view": "raw",
+    "complexity": {
+      "model_type": "DecisionTreeRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(H)",
+      "model_train_big_o": "implementation-dependent; commonly ~O(n d log n)",
+      "predict_total_big_o_per_sample": "O(d) + O(H)",
+      "auxiliary_space_big_o": "O(1) per sample (excluding stored tree)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 1,
+      "tree_nodes": 517,
+      "max_depth": 12,
+      "assumptions": "H is traversed tree depth; unbalanced trees can have H=O(n).",
+      "operation_estimate": 12,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"min_samples_leaf\": \"1\", \"max_depth\": \"12\", \"random_state\": \"124\"}",
+    "latency": {
+      "single_p50_ms": 0.82771,
+      "single_p95_ms": 1.0718276,
+      "batch_p50_ms": 1.13709,
+      "batch_p95_ms": 1.7241616,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.01776703125
+    },
+    "validation_metrics": {
+      "rmse": 0.30631547686085914,
+      "mae": 0.25650390144213203,
+      "r2": -2.258309482393316
+    }
+  },
+  {
+    "label": "tuned:gradient_boosting",
+    "backend": "adaptive",
+    "view": "raw",
+    "complexity": {
+      "model_type": "Pipeline",
+      "predict_total_big_o_per_sample": "unknown",
+      "caveat": "Complexity introspection failed: 'numpy.ndarray' object has no attribute 'tree_'"
+    },
+    "configuration": "{\"alpha\": \"0.9\", \"n_estimators\": \"100\", \"min_samples_leaf\": \"1\", \"max_depth\": \"3\", \"random_state\": \"128\"}",
+    "latency": {
+      "single_p50_ms": 1.155474,
+      "single_p95_ms": 2.2191141999999995,
+      "batch_p50_ms": 1.013428,
+      "batch_p95_ms": 2.2202063999999995,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.0158348125
+    },
+    "validation_metrics": {
+      "rmse": 0.3198598698106801,
+      "mae": 0.27157826044018557,
+      "r2": -2.5528262065538123
+    }
+  },
+  {
+    "label": "tuned:random_forest",
+    "backend": "adaptive",
+    "view": "raw",
+    "complexity": {
+      "model_type": "RandomForestRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(T \u00b7 H)",
+      "model_train_big_o": "~O(T \u00b7 n \u00b7 d \u00b7 log n) (implementation-dependent)",
+      "predict_total_big_o_per_sample": "O(d) + O(T \u00b7 H)",
+      "auxiliary_space_big_o": "O(T \u00b7 H) upper bound if paths allocated; usually less",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 320,
+      "total_tree_nodes": 4158,
+      "max_depth": 3,
+      "assumptions": "T trees; H traversal depth; training estimate assumes near-balanced trees.",
+      "operation_estimate": 960,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"n_estimators\": \"320\", \"min_samples_leaf\": \"16\", \"max_depth\": \"3\", \"random_state\": \"125\"}",
+    "latency": {
+      "single_p50_ms": 42.747956,
+      "single_p95_ms": 84.937322,
+      "batch_p50_ms": 46.433659,
+      "batch_p95_ms": 83.6602592,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.725525921875
+    },
+    "validation_metrics": {
+      "rmse": 0.31938361370864726,
+      "mae": 0.27104997132722813,
+      "r2": -2.542254105298422
+    }
+  },
+  {
+    "label": "tuned:extra_trees",
+    "backend": "adaptive",
+    "view": "raw",
+    "complexity": {
+      "model_type": "ExtraTreesRegressor",
+      "n_train": 300,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(T \u00b7 H)",
+      "model_train_big_o": "~O(T \u00b7 n \u00b7 d \u00b7 log n) (implementation-dependent)",
+      "predict_total_big_o_per_sample": "O(d) + O(T \u00b7 H)",
+      "auxiliary_space_big_o": "O(T \u00b7 H) upper bound if paths allocated; usually less",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "tree_count": 320,
+      "total_tree_nodes": 3280,
+      "max_depth": 8,
+      "assumptions": "T trees; H traversal depth; training estimate assumes near-balanced trees.",
+      "operation_estimate": 1079,
+      "operation_unit": "upper-bound branch comparisons; excludes aggregation and transforms"
+    },
+    "configuration": "{\"n_estimators\": \"320\", \"min_samples_leaf\": \"16\", \"max_depth\": \"None\", \"random_state\": \"126\"}",
+    "latency": {
+      "single_p50_ms": 42.089341,
+      "single_p95_ms": 54.8638486,
+      "batch_p50_ms": 47.362504,
+      "batch_p95_ms": 83.19097079999999,
+      "batch_size": 64,
+      "batch_per_row_ms": 0.740039125
+    },
+    "validation_metrics": {
+      "rmse": 0.24737236081924108,
+      "mae": 0.19909727980382277,
+      "r2": -1.1249895515241533
+    }
+  }
+]

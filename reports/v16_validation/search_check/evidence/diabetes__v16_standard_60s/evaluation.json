@@ -1,0 +1,91 @@
+{
+  "job": {
+    "id": "diabetes__v16_standard_60s",
+    "dataset": "diabetes",
+    "variant": "v16_standard_60s",
+    "source": "current",
+    "depth": "standard",
+    "budget_s": 60,
+    "trial_timeout_s": 20,
+    "max_trials": 80,
+    "breadth": {
+      "shortlist_size": 32,
+      "anchor_count": 8,
+      "finalists": 5
+    }
+  },
+  "status": "complete",
+  "metric": "rmse",
+  "test_score": 54.55878932643379,
+  "selected": {
+    "trial": 74,
+    "pipeline_id": "regression.tabular.pca.ridge",
+    "name": "Principal components \u2192 Ridge regression",
+    "family": "ridge",
+    "representation": "pca",
+    "backend": "sklearn",
+    "params": {
+      "scaler": "robust",
+      "pca_variance": 0.9,
+      "alpha": 0.16791891356492192
+    },
+    "seed": 42,
+    "id": "regression.tabular.pca.ridge"
+  },
+  "cv_score": 56.039128037512576,
+  "search": {
+    "elapsed_s": 11.764904313999978,
+    "budget_s": 60,
+    "n_trials": 79,
+    "n_completed": 79,
+    "n_failed": 0,
+    "n_screened": 0,
+    "optuna_trials": 58,
+    "worker_starts": 1,
+    "peak_worker_tree_rss_mb": 153.05859375,
+    "memory_limit_mb": 2048,
+    "policy": "coverage_first",
+    "stop_reason": "trial_limit",
+    "depth": "standard",
+    "coverage_waves": 2,
+    "duplicate_proposals_reused": 12,
+    "stages": {
+      "baseline": {
+        "attempted": 1,
+        "completed": 1,
+        "elapsed_s": 1.5073712929997782
+      },
+      "anchor": {
+        "attempted": 8,
+        "completed": 8,
+        "elapsed_s": 1.7407408170001872
+      },
+      "challenge": {
+        "attempted": 24,
+        "completed": 24,
+        "elapsed_s": 5.794694242998048
+      },
+      "tune": {
+        "attempted": 46,
+        "completed": 46,
+        "elapsed_s": 2.527850653000314
+      }
+    },
+    "unused_budget_s": 48.23509568600002,
+    "max_trials": 80,
+    "n_distinct_full_cv": 33,
+    "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+    "cleanup_and_reporting_seconds_included": false,
+    "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+  },
+  "training_wall_s": 13.181661061999876,
+  "started_at": "2026-11-30T12:05:07.185831+00:00",
+  "model_refitted": false,
+  "winner_changed": false,
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+  "fit_sha256": "42074f736546a47bdecdca792dffe80ed4a8f171d99700b668c1d96be9bd3196",
+  "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+  "predictions_sha256": "4b32276799b5b9f7eba3faa59dd15fd168f618a3ba90708c61401bcdeed8b2f3",
+  "evaluated_at": "2026-11-30T12:05:08.387077+00:00"
+}

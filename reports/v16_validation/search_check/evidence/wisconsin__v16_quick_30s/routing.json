@@ -1,0 +1,578 @@
+[
+  {
+    "id": "classification.tabular.raw.extra_trees",
+    "score": 1.291221333509788,
+    "prior_score": 1.291221333509788,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "extra_trees",
+    "representation": "raw",
+    "cost": 0.8,
+    "exploration_key": 0.6138511730755639,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.hist_gradient_boosting",
+    "score": 1.291221333509788,
+    "prior_score": 1.291221333509788,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "hist_gradient_boosting",
+    "representation": "raw",
+    "cost": 0.8,
+    "exploration_key": 0.6532589472336273,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.extra_trees",
+    "score": 1.2827055526757574,
+    "prior_score": 1.2827055526757574,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "extra_trees",
+    "representation": "pca",
+    "cost": 0.96,
+    "exploration_key": 0.49793641829062063,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.hist_gradient_boosting",
+    "score": 1.2827055526757574,
+    "prior_score": 1.2827055526757574,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "hist_gradient_boosting",
+    "representation": "pca",
+    "cost": 0.96,
+    "exploration_key": 0.3805257085706421,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.random_forest",
+    "score": 1.271154263963573,
+    "prior_score": 1.271154263963573,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "random_forest",
+    "representation": "raw",
+    "cost": 1.2,
+    "exploration_key": 0.8111520599873112,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.logistic",
+    "score": 1.2617678443206044,
+    "prior_score": 1.2617678443206044,
+    "history_score": null,
+    "reasons": [
+      "Inexpensive regularized baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "logistic",
+    "representation": "raw",
+    "cost": 0.2,
+    "exploration_key": 0.5785035226621007,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.random_forest",
+    "score": 1.2608001960694888,
+    "prior_score": 1.2608001960694888,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "random_forest",
+    "representation": "pca",
+    "cost": 1.44,
+    "exploration_key": 0.7422386509346502,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.logistic",
+    "score": 1.2584888620383055,
+    "prior_score": 1.2584888620383055,
+    "history_score": null,
+    "reasons": [
+      "Inexpensive regularized baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "logistic",
+    "representation": "pca",
+    "cost": 0.24,
+    "exploration_key": 0.30506943384662605,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.gradient_boosting",
+    "score": 1.2583709268125844,
+    "prior_score": 1.2583709268125844,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "gradient_boosting",
+    "representation": "raw",
+    "cost": 1.5,
+    "exploration_key": 0.1195592176351618,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.linear_svm",
+    "score": 1.257685644868579,
+    "prior_score": 1.257685644868579,
+    "history_score": null,
+    "reasons": [
+      "Inexpensive regularized baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "linear_svm",
+    "representation": "raw",
+    "cost": 0.25,
+    "exploration_key": 0.008624821012956465,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.linear_svm",
+    "score": 1.2537635735532509,
+    "prior_score": 1.2537635735532509,
+    "history_score": null,
+    "reasons": [
+      "Inexpensive regularized baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "linear_svm",
+    "representation": "pca",
+    "cost": 0.3,
+    "exploration_key": 0.30129739336498645,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.gradient_boosting",
+    "score": 1.247038058281884,
+    "prior_score": 1.247038058281884,
+    "history_score": null,
+    "reasons": [
+      "Broad nonlinear baseline."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "gradient_boosting",
+    "representation": "pca",
+    "cost": 1.7999999999999998,
+    "exploration_key": 0.18426695402432355,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.random_features",
+    "score": 1.1329996370754265,
+    "prior_score": 1.1329996370754265,
+    "history_score": null,
+    "reasons": [
+      "Tests nonlinear kernel-like effects with a bounded random-feature map."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "random_features",
+    "representation": "raw",
+    "cost": 0.6,
+    "exploration_key": 0.19474604184092156,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.adaboost",
+    "score": 1.1269371748937829,
+    "prior_score": 1.1269371748937829,
+    "history_score": null,
+    "reasons": [
+      "Tests a complementary ensemble of shallow decision trees."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "adaboost",
+    "representation": "raw",
+    "cost": 0.7,
+    "exploration_key": 0.6935679022102835,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.random_features",
+    "score": 1.125767570917464,
+    "prior_score": 1.125767570917464,
+    "history_score": null,
+    "reasons": [
+      "Tests nonlinear kernel-like effects with a bounded random-feature map."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "random_features",
+    "representation": "pca",
+    "cost": 0.72,
+    "exploration_key": 0.9092826085769578,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.adaboost",
+    "score": 1.1190234428379107,
+    "prior_score": 1.1190234428379107,
+    "history_score": null,
+    "reasons": [
+      "Tests a complementary ensemble of shallow decision trees."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "adaboost",
+    "representation": "pca",
+    "cost": 0.84,
+    "exploration_key": 0.3261304613076944,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.decision_tree",
+    "score": 1.1060238057624843,
+    "prior_score": 1.1060238057624843,
+    "history_score": null,
+    "reasons": [
+      "Tests compact threshold rules; depth and pruning are tunable."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "decision_tree",
+    "representation": "raw",
+    "cost": 0.15,
+    "exploration_key": 0.560424633602962,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.decision_tree",
+    "score": 1.1034485561522427,
+    "prior_score": 1.1034485561522427,
+    "history_score": null,
+    "reasons": [
+      "Tests compact threshold rules; depth and pruning are tunable."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "decision_tree",
+    "representation": "pca",
+    "cost": 0.18,
+    "exploration_key": 0.8940481038064205,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.qda",
+    "score": 1.0794534891891836,
+    "prior_score": 1.0794534891891836,
+    "history_score": null,
+    "reasons": [
+      "Tests regularized class-specific covariance shapes; enough examples per feature matter."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "qda",
+    "representation": "raw",
+    "cost": 0.5,
+    "exploration_key": 0.7711707489587555,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.qda",
+    "score": 1.0729996370754264,
+    "prior_score": 1.0729996370754264,
+    "history_score": null,
+    "reasons": [
+      "Tests regularized class-specific covariance shapes; enough examples per feature matter."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "qda",
+    "representation": "pca",
+    "cost": 0.6,
+    "exploration_key": 0.5075623368350531,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.gaussian_nb",
+    "score": 0.9904689820195676,
+    "prior_score": 0.9904689820195676,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "gaussian_nb",
+    "representation": "raw",
+    "cost": 0.1,
+    "exploration_key": 0.955879297035689,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.gaussian_nb",
+    "score": 0.9886671314692996,
+    "prior_score": 0.9886671314692996,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "gaussian_nb",
+    "representation": "pca",
+    "cost": 0.12,
+    "exploration_key": 0.1723078402176368,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.sgd",
+    "score": 0.9817678443206045,
+    "prior_score": 0.9817678443206045,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "sgd",
+    "representation": "raw",
+    "cost": 0.2,
+    "exploration_key": 0.2959058815281036,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.sgd",
+    "score": 0.9784888620383054,
+    "prior_score": 0.9784888620383054,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "sgd",
+    "representation": "pca",
+    "cost": 0.24,
+    "exploration_key": 0.12280399543314169,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.knn",
+    "score": 0.9699895407549662,
+    "prior_score": 0.9699895407549662,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "knn",
+    "representation": "raw",
+    "cost": 0.35,
+    "exploration_key": 0.9929564079327917,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.lda",
+    "score": 0.9663527763378787,
+    "prior_score": 0.9663527763378787,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "lda",
+    "representation": "raw",
+    "cost": 0.4,
+    "exploration_key": 0.03036584666764057,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.knn",
+    "score": 0.964934312838683,
+    "prior_score": 0.964934312838683,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "knn",
+    "representation": "pca",
+    "cost": 0.42,
+    "exploration_key": 0.7084321248184771,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.lda",
+    "score": 0.9607957912223977,
+    "prior_score": 0.9607957912223977,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "lda",
+    "representation": "pca",
+    "cost": 0.48,
+    "exploration_key": 0.9891115319947011,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.rbf_svm",
+    "score": 0.9306852819440055,
+    "prior_score": 0.9306852819440055,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "rbf_svm",
+    "representation": "raw",
+    "cost": 1.0,
+    "exploration_key": 0.050082159750782895,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.rbf_svm",
+    "score": 0.921154263963573,
+    "prior_score": 0.921154263963573,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "rbf_svm",
+    "representation": "pca",
+    "cost": 1.2,
+    "exploration_key": 0.5908917660579538,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.raw.mlp",
+    "score": 0.8901387711331891,
+    "prior_score": 0.8901387711331891,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "mlp",
+    "representation": "raw",
+    "cost": 2.0,
+    "exploration_key": 0.8140966766365606,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  },
+  {
+    "id": "classification.tabular.pca.mlp",
+    "score": 0.8776224568377884,
+    "prior_score": 0.8776224568377884,
+    "history_score": null,
+    "reasons": [
+      "Compatible alternative retained for exploration."
+    ],
+    "source": "heuristic_cold_start",
+    "history_datasets": 0,
+    "compatible_history_datasets": 0,
+    "family": "mlp",
+    "representation": "pca",
+    "cost": 2.4,
+    "exploration_key": 0.07625759377249308,
+    "exploration_fraction": 0.2,
+    "history_warnings": []
+  }
+]

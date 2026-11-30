@@ -1,0 +1,708 @@
+{
+  "kind": "posthoc_frozen_prediction_error_analysis",
+  "registered_runs": 8,
+  "models_fitted_or_loaded": false,
+  "winner_replaced": false,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261130,
+  "scope": [
+    "Only predictions saved by the original sealed eight-fit study are analyzed.",
+    "All eight outcomes, including ordinary failures, remain in the study denominator.",
+    "Error descriptions are exploratory and were not prespecified endpoints.",
+    "Paired bootstrap intervals are conditional on the fitted models and this single held-out sample.",
+    "Intervals do not include training/search variability or establish universal superiority or noninferiority.",
+    "No model is reselected or retuned from these diagnostics."
+  ],
+  "summary_sha256": "553dda6a0aa0bc7814c64f70febc16ef471ecc0d8b5e0d46b6abc880be9a493b",
+  "rows": [
+    {
+      "id": "wisconsin__v15_30s",
+      "status": "complete",
+      "n": 143,
+      "metric": "accuracy",
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.raw.mlp",
+            "classification.tabular.pca.logistic"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "test_score": 0.9790209790209791,
+      "search_elapsed_s": 18.90257509700041,
+      "training_wall_s": 20.31364177100022,
+      "budget_s": 30,
+      "unused_budget_s": 11.097424902999592,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 40,
+      "distinct_full_cv_pipeline_ids": 24,
+      "prediction_file_sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "labels": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          51,
+          2
+        ],
+        [
+          1,
+          89
+        ]
+      ],
+      "error_count": 3,
+      "per_class_recall": {
+        "0": 0.9622641509433962,
+        "1": 0.9888888888888889
+      },
+      "prediction_disagreements_with_v15": 0,
+      "shared_wrong_rows_with_v15": 3,
+      "wrong_heldout_row_indices_zero_based": [
+        36,
+        55,
+        83
+      ]
+    },
+    {
+      "id": "wisconsin__v16_quick_30s",
+      "status": "complete",
+      "n": 143,
+      "metric": "accuracy",
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.pca.logistic",
+            "classification.tabular.raw.logistic",
+            "classification.tabular.raw.extra_trees"
+          ],
+          "weights": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "weight_configurations_evaluated": 10
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "test_score": 0.9790209790209791,
+      "search_elapsed_s": 11.05542792200049,
+      "training_wall_s": 12.414970002999326,
+      "budget_s": 30,
+      "unused_budget_s": 18.94457207799951,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 40,
+      "distinct_full_cv_pipeline_ids": 18,
+      "prediction_file_sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "labels": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          51,
+          2
+        ],
+        [
+          1,
+          89
+        ]
+      ],
+      "error_count": 3,
+      "per_class_recall": {
+        "0": 0.9622641509433962,
+        "1": 0.9888888888888889
+      },
+      "prediction_disagreements_with_v15": 2,
+      "shared_wrong_rows_with_v15": 2,
+      "wrong_heldout_row_indices_zero_based": [
+        36,
+        83,
+        103
+      ]
+    },
+    {
+      "id": "wisconsin__v16_standard_60s",
+      "status": "complete",
+      "n": 143,
+      "metric": "accuracy",
+      "selected": {
+        "trial": 79,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.raw.mlp",
+            "classification.tabular.pca.logistic"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "test_score": 0.9790209790209791,
+      "search_elapsed_s": 24.711709311999584,
+      "training_wall_s": 25.92977267599963,
+      "budget_s": 60,
+      "unused_budget_s": 35.288290688000416,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 80,
+      "distinct_full_cv_pipeline_ids": 34,
+      "prediction_file_sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "labels": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          51,
+          2
+        ],
+        [
+          1,
+          89
+        ]
+      ],
+      "error_count": 3,
+      "per_class_recall": {
+        "0": 0.9622641509433962,
+        "1": 0.9888888888888889
+      },
+      "prediction_disagreements_with_v15": 0,
+      "shared_wrong_rows_with_v15": 3,
+      "wrong_heldout_row_indices_zero_based": [
+        36,
+        55,
+        83
+      ]
+    },
+    {
+      "id": "wisconsin__v16_deep_120s",
+      "status": "complete",
+      "n": 143,
+      "metric": "accuracy",
+      "selected": {
+        "trial": 79,
+        "pipeline_id": "classification.tabular.raw.mlp",
+        "name": "Original inputs \u2192 Neural network",
+        "family": "mlp",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "width": 32,
+          "depth": 1,
+          "alpha": 0.00031235791132932616,
+          "learning_rate_init": 0.0005155905774244559,
+          "max_iter": 250
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.mlp"
+      },
+      "cv_score": 0.9812206572769954,
+      "test_score": 0.9790209790209791,
+      "search_elapsed_s": 77.67429703900052,
+      "training_wall_s": 79.01658135499929,
+      "budget_s": 120,
+      "unused_budget_s": 42.32570296099948,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 159,
+      "distinct_full_cv_pipeline_ids": 33,
+      "prediction_file_sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "labels": [
+        0.0,
+        1.0
+      ],
+      "confusion_matrix_actual_rows_predicted_columns": [
+        [
+          51,
+          2
+        ],
+        [
+          1,
+          89
+        ]
+      ],
+      "error_count": 3,
+      "per_class_recall": {
+        "0": 0.9622641509433962,
+        "1": 0.9888888888888889
+      },
+      "prediction_disagreements_with_v15": 2,
+      "shared_wrong_rows_with_v15": 2,
+      "wrong_heldout_row_indices_zero_based": [
+        36,
+        83,
+        103
+      ]
+    },
+    {
+      "id": "diabetes__v15_30s",
+      "status": "complete",
+      "n": 111,
+      "metric": "rmse",
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.pca.huber",
+            "regression.tabular.pca.ridge"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 56.01214396162997,
+      "test_score": 54.40796030777949,
+      "search_elapsed_s": 7.699686595999992,
+      "training_wall_s": 9.125580118000471,
+      "budget_s": 30,
+      "unused_budget_s": 22.300313404000008,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 40,
+      "distinct_full_cv_pipeline_ids": 24,
+      "prediction_file_sha256": "ac08da0e8fe83e721977d13dd15312b528477c5719d2afbb25e13974256d82a9",
+      "rmse": 54.40796030777949,
+      "mae": 43.896554762801806,
+      "mean_prediction_minus_actual": -17.881515527154182,
+      "median_absolute_error": 37.165995533776396,
+      "p95_absolute_error": 105.6989252541365,
+      "top_10_rows_share_of_squared_error": 0.3891577133370437,
+      "rmse_delta_from_v15": 0.0,
+      "rmse_relative_change_percent_from_v15": 0.0,
+      "paired_rmse_delta_bootstrap_percentile_95": [
+        0.0,
+        0.0
+      ],
+      "worst_10": [
+        {
+          "heldout_row_index_zero_based": 15,
+          "actual": 311.0,
+          "prediction": 168.473553363152,
+          "absolute_error": 142.526446636848
+        },
+        {
+          "heldout_row_index_zero_based": 99,
+          "actual": 253.0,
+          "prediction": 128.3447394740856,
+          "absolute_error": 124.6552605259144
+        },
+        {
+          "heldout_row_index_zero_based": 23,
+          "actual": 332.0,
+          "prediction": 212.26105360123904,
+          "absolute_error": 119.73894639876096
+        },
+        {
+          "heldout_row_index_zero_based": 19,
+          "actual": 200.0,
+          "prediction": 83.83174080952813,
+          "absolute_error": 116.16825919047187
+        },
+        {
+          "heldout_row_index_zero_based": 8,
+          "actual": 283.0,
+          "prediction": 167.23788671983073,
+          "absolute_error": 115.76211328016927
+        },
+        {
+          "heldout_row_index_zero_based": 36,
+          "actual": 310.0,
+          "prediction": 202.21891249729111,
+          "absolute_error": 107.78108750270889
+        },
+        {
+          "heldout_row_index_zero_based": 7,
+          "actual": 277.0,
+          "prediction": 173.3832369944359,
+          "absolute_error": 103.61676300556411
+        },
+        {
+          "heldout_row_index_zero_based": 65,
+          "actual": 283.0,
+          "prediction": 180.6698631620522,
+          "absolute_error": 102.3301368379478
+        },
+        {
+          "heldout_row_index_zero_based": 44,
+          "actual": 336.0,
+          "prediction": 241.17551964231524,
+          "absolute_error": 94.82448035768476
+        },
+        {
+          "heldout_row_index_zero_based": 3,
+          "actual": 201.0,
+          "prediction": 106.29507396482003,
+          "absolute_error": 94.70492603517997
+        }
+      ]
+    },
+    {
+      "id": "diabetes__v16_quick_30s",
+      "status": "complete",
+      "n": 111,
+      "metric": "rmse",
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.pca.ridge",
+            "regression.tabular.raw.elastic_net"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 10
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 56.02785711626044,
+      "test_score": 54.60783332189827,
+      "search_elapsed_s": 5.606810868000139,
+      "training_wall_s": 6.784466225999495,
+      "budget_s": 30,
+      "unused_budget_s": 24.39318913199986,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 40,
+      "distinct_full_cv_pipeline_ids": 18,
+      "prediction_file_sha256": "151507c3017ceab2406e4f3255a3dc7f144d8eafb498e88e6a257c2bf500506a",
+      "rmse": 54.60783332189827,
+      "mae": 44.142427330107715,
+      "mean_prediction_minus_actual": -17.81419458039642,
+      "median_absolute_error": 38.59965468625072,
+      "p95_absolute_error": 107.50684858811834,
+      "top_10_rows_share_of_squared_error": 0.38927836008031835,
+      "rmse_delta_from_v15": 0.19987301411877922,
+      "rmse_relative_change_percent_from_v15": 0.36735987342315646,
+      "paired_rmse_delta_bootstrap_percentile_95": [
+        -0.21976986981657215,
+        0.6099217071298364
+      ],
+      "worst_10": [
+        {
+          "heldout_row_index_zero_based": 15,
+          "actual": 311.0,
+          "prediction": 167.2744346020612,
+          "absolute_error": 143.7255653979388
+        },
+        {
+          "heldout_row_index_zero_based": 99,
+          "actual": 253.0,
+          "prediction": 130.67574041560815,
+          "absolute_error": 122.32425958439185
+        },
+        {
+          "heldout_row_index_zero_based": 23,
+          "actual": 332.0,
+          "prediction": 211.66778897395955,
+          "absolute_error": 120.33221102604045
+        },
+        {
+          "heldout_row_index_zero_based": 19,
+          "actual": 200.0,
+          "prediction": 81.36405369132129,
+          "absolute_error": 118.63594630867871
+        },
+        {
+          "heldout_row_index_zero_based": 8,
+          "actual": 283.0,
+          "prediction": 167.81443219036598,
+          "absolute_error": 115.18556780963402
+        },
+        {
+          "heldout_row_index_zero_based": 36,
+          "actual": 310.0,
+          "prediction": 201.89879082894467,
+          "absolute_error": 108.10120917105533
+        },
+        {
+          "heldout_row_index_zero_based": 7,
+          "actual": 277.0,
+          "prediction": 170.08751199481864,
+          "absolute_error": 106.91248800518136
+        },
+        {
+          "heldout_row_index_zero_based": 65,
+          "actual": 283.0,
+          "prediction": 184.71680685838788,
+          "absolute_error": 98.28319314161212
+        },
+        {
+          "heldout_row_index_zero_based": 44,
+          "actual": 336.0,
+          "prediction": 239.3714871310561,
+          "absolute_error": 96.62851286894389
+        },
+        {
+          "heldout_row_index_zero_based": 3,
+          "actual": 201.0,
+          "prediction": 104.57660930213045,
+          "absolute_error": 96.42339069786955
+        }
+      ]
+    },
+    {
+      "id": "diabetes__v16_standard_60s",
+      "status": "complete",
+      "n": 111,
+      "metric": "rmse",
+      "selected": {
+        "trial": 74,
+        "pipeline_id": "regression.tabular.pca.ridge",
+        "name": "Principal components \u2192 Ridge regression",
+        "family": "ridge",
+        "representation": "pca",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "pca_variance": 0.9,
+          "alpha": 0.16791891356492192
+        },
+        "seed": 42,
+        "id": "regression.tabular.pca.ridge"
+      },
+      "cv_score": 56.039128037512576,
+      "test_score": 54.55878932643379,
+      "search_elapsed_s": 11.764904313999978,
+      "training_wall_s": 13.181661061999876,
+      "budget_s": 60,
+      "unused_budget_s": 48.23509568600002,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 79,
+      "distinct_full_cv_pipeline_ids": 33,
+      "prediction_file_sha256": "4b32276799b5b9f7eba3faa59dd15fd168f618a3ba90708c61401bcdeed8b2f3",
+      "rmse": 54.55878932643379,
+      "mae": 44.008703335647844,
+      "mean_prediction_minus_actual": -17.945549840571932,
+      "median_absolute_error": 38.479236079459525,
+      "p95_absolute_error": 107.1983789172109,
+      "top_10_rows_share_of_squared_error": 0.3900401654958576,
+      "rmse_delta_from_v15": 0.15082901865429932,
+      "rmse_relative_change_percent_from_v15": 0.2772186602862492,
+      "paired_rmse_delta_bootstrap_percentile_95": [
+        -0.15302582707932294,
+        0.44304937472134875
+      ],
+      "worst_10": [
+        {
+          "heldout_row_index_zero_based": 15,
+          "actual": 311.0,
+          "prediction": 167.3283260517185,
+          "absolute_error": 143.6716739482815
+        },
+        {
+          "heldout_row_index_zero_based": 99,
+          "actual": 253.0,
+          "prediction": 130.83124134022182,
+          "absolute_error": 122.16875865977818
+        },
+        {
+          "heldout_row_index_zero_based": 23,
+          "actual": 332.0,
+          "prediction": 211.0308466556062,
+          "absolute_error": 120.96915334439379
+        },
+        {
+          "heldout_row_index_zero_based": 19,
+          "actual": 200.0,
+          "prediction": 82.17731944852608,
+          "absolute_error": 117.82268055147392
+        },
+        {
+          "heldout_row_index_zero_based": 8,
+          "actual": 283.0,
+          "prediction": 166.155263271986,
+          "absolute_error": 116.844736728014
+        },
+        {
+          "heldout_row_index_zero_based": 36,
+          "actual": 310.0,
+          "prediction": 201.89549347095527,
+          "absolute_error": 108.10450652904473
+        },
+        {
+          "heldout_row_index_zero_based": 7,
+          "actual": 277.0,
+          "prediction": 170.70774869462292,
+          "absolute_error": 106.29225130537708
+        },
+        {
+          "heldout_row_index_zero_based": 65,
+          "actual": 283.0,
+          "prediction": 183.63228361449916,
+          "absolute_error": 99.36771638550084
+        },
+        {
+          "heldout_row_index_zero_based": 44,
+          "actual": 336.0,
+          "prediction": 239.64115668730506,
+          "absolute_error": 96.35884331269494
+        },
+        {
+          "heldout_row_index_zero_based": 3,
+          "actual": 201.0,
+          "prediction": 106.16233757215261,
+          "absolute_error": 94.83766242784739
+        }
+      ]
+    },
+    {
+      "id": "diabetes__v16_deep_120s",
+      "status": "complete",
+      "n": 111,
+      "metric": "rmse",
+      "selected": {
+        "trial": 159,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.raw.spline_ridge",
+            "regression.tabular.pca.ridge"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 55.05650476632466,
+      "test_score": 54.94698439760579,
+      "search_elapsed_s": 32.45793450600013,
+      "training_wall_s": 34.05112452399953,
+      "budget_s": 120,
+      "unused_budget_s": 87.54206549399987,
+      "stop_reason": "trial_limit",
+      "completed_configurations": 160,
+      "distinct_full_cv_pipeline_ids": 40,
+      "prediction_file_sha256": "1a39a43b8d80bff310e40bcdaa9ee02bd792f9e662afc845f46baf73ec152a05",
+      "rmse": 54.94698439760579,
+      "mae": 44.49547069897641,
+      "mean_prediction_minus_actual": -18.178777818199933,
+      "median_absolute_error": 38.01454039499188,
+      "p95_absolute_error": 110.36258667270249,
+      "top_10_rows_share_of_squared_error": 0.4046945384317937,
+      "rmse_delta_from_v15": 0.5390240898262988,
+      "rmse_relative_change_percent_from_v15": 0.9907081367820147,
+      "paired_rmse_delta_bootstrap_percentile_95": [
+        -1.131220593894888,
+        2.192386832604707
+      ],
+      "worst_10": [
+        {
+          "heldout_row_index_zero_based": 99,
+          "actual": 253.0,
+          "prediction": 107.61111137639574,
+          "absolute_error": 145.38888862360426
+        },
+        {
+          "heldout_row_index_zero_based": 15,
+          "actual": 311.0,
+          "prediction": 169.395425130724,
+          "absolute_error": 141.604574869276
+        },
+        {
+          "heldout_row_index_zero_based": 36,
+          "actual": 310.0,
+          "prediction": 191.61588170054353,
+          "absolute_error": 118.38411829945647
+        },
+        {
+          "heldout_row_index_zero_based": 23,
+          "actual": 332.0,
+          "prediction": 213.69557792537938,
+          "absolute_error": 118.30442207462062
+        },
+        {
+          "heldout_row_index_zero_based": 19,
+          "actual": 200.0,
+          "prediction": 87.79392124482227,
+          "absolute_error": 112.20607875517773
+        },
+        {
+          "heldout_row_index_zero_based": 8,
+          "actual": 283.0,
+          "prediction": 171.4324824521603,
+          "absolute_error": 111.56751754783971
+        },
+        {
+          "heldout_row_index_zero_based": 7,
+          "actual": 277.0,
+          "prediction": 167.84234420243473,
+          "absolute_error": 109.15765579756527
+        },
+        {
+          "heldout_row_index_zero_based": 77,
+          "actual": 230.0,
+          "prediction": 127.3635615231268,
+          "absolute_error": 102.6364384768732
+        },
+        {
+          "heldout_row_index_zero_based": 68,
+          "actual": 281.0,
+          "prediction": 182.26258869222536,
+          "absolute_error": 98.73741130777464
+        },
+        {
+          "heldout_row_index_zero_based": 3,
+          "actual": 201.0,
+          "prediction": 105.14738540944217,
+          "absolute_error": 95.85261459055783
+        }
+      ]
+    }
+  ]
+}

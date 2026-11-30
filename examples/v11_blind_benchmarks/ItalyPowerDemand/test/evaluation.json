@@ -1,0 +1,51 @@
+{
+  "accuracy": 0.9484936831875608,
+  "balanced_accuracy": 0.9484620789700349,
+  "f1_macro": 0.9484841471881509,
+  "n": 1029,
+  "correct": 976,
+  "labels": [
+    "1",
+    "2"
+  ],
+  "confusion_matrix": [
+    [
+      481,
+      32
+    ],
+    [
+      21,
+      495
+    ]
+  ],
+  "classification_report": {
+    "1": {
+      "precision": 0.9581673306772909,
+      "recall": 0.9376218323586745,
+      "f1-score": 0.9477832512315271,
+      "support": 513.0
+    },
+    "2": {
+      "precision": 0.9392789373814042,
+      "recall": 0.9593023255813954,
+      "f1-score": 0.9491850431447747,
+      "support": 516.0
+    },
+    "accuracy": 0.9484936831875608,
+    "macro avg": {
+      "precision": 0.9487231340293476,
+      "recall": 0.9484620789700349,
+      "f1-score": 0.9484841471881509,
+      "support": 1029.0
+    },
+    "weighted avg": {
+      "precision": 0.9486955999283332,
+      "recall": 0.9484936831875608,
+      "f1-score": 0.9484861906165959,
+      "support": 1029.0
+    }
+  },
+  "test_sha256": "26122451f87dd0387ef90b18bc8a86c041371b8a1c068004922b939971247144",
+  "train_sha256": "341269cb7e6cef96846b30e774580beec79addb93848ba360145219115a74b7c",
+  "note": "One fixed-model test evaluation; identical-file and provided-group checks do not prove independence."
+}

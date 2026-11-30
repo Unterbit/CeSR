@@ -1,0 +1,58 @@
+# Local environments, caches, and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+node_modules/
+.wrangler/
+coverage/
+
+# Credentials and operator-controlled configuration
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+credentials.json
+nexus/wrangler.production.jsonc
+
+# Local experience, research outputs, and ephemeral service state
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pkl
+*.pickle
+*.joblib
+*.log
+*.checkpoints/
+workspaces/
+workspace/
+outbox/
+exports/
+local_data/
+fresh-*-demo/
+
+# Individual predictions and copied benchmark data are not needed in Git.
+reports/**/data/**/*.csv
+reports/**/*predictions.csv
+examples/**/*predictions.csv
+
+# Archives and system files
+*.zip
+*.7z
+*.tar.gz
+.DS_Store
+Thumbs.db

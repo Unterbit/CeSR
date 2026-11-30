@@ -1,0 +1,11 @@
+{
+  "studies": [
+    "primary",
+    "diagnostics",
+    "wind_budget"
+  ],
+  "max_concurrent_runs": 2,
+  "driver_sha256": "b6886c4820c4c4fff201a04396c823ef642dcefd3cef1e262f3685fe9b28ace6",
+  "test_rule": "Every study must seal before any study evaluates.",
+  "order_seed": 2411
+}

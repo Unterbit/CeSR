@@ -1,0 +1,94 @@
+{
+  "job": {
+    "id": "wisconsin__v16_deep_120s",
+    "dataset": "wisconsin",
+    "variant": "v16_deep_120s",
+    "source": "current",
+    "depth": "deep",
+    "budget_s": 120,
+    "trial_timeout_s": 40,
+    "max_trials": 160,
+    "breadth": {
+      "shortlist_size": 64,
+      "anchor_count": 12,
+      "finalists": 8
+    }
+  },
+  "status": "complete",
+  "metric": "accuracy",
+  "test_score": 0.9790209790209791,
+  "selected": {
+    "trial": 79,
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "name": "Original inputs \u2192 Neural network",
+    "family": "mlp",
+    "representation": "raw",
+    "backend": "sklearn",
+    "params": {
+      "scaler": "standard",
+      "width": 32,
+      "depth": 1,
+      "alpha": 0.00031235791132932616,
+      "learning_rate_init": 0.0005155905774244559,
+      "max_iter": 250
+    },
+    "seed": 42,
+    "id": "classification.tabular.raw.mlp"
+  },
+  "cv_score": 0.9812206572769954,
+  "search": {
+    "elapsed_s": 77.67429703900052,
+    "budget_s": 120,
+    "n_trials": 159,
+    "n_completed": 159,
+    "n_failed": 0,
+    "n_screened": 0,
+    "optuna_trials": 140,
+    "worker_starts": 1,
+    "peak_worker_tree_rss_mb": 141.109375,
+    "memory_limit_mb": 2048,
+    "policy": "coverage_first",
+    "stop_reason": "trial_limit",
+    "depth": "deep",
+    "coverage_waves": 1,
+    "duplicate_proposals_reused": 14,
+    "stages": {
+      "baseline": {
+        "attempted": 1,
+        "completed": 1,
+        "elapsed_s": 1.5362062859994694
+      },
+      "anchor": {
+        "attempted": 12,
+        "completed": 12,
+        "elapsed_s": 10.139025095999386
+      },
+      "challenge": {
+        "attempted": 20,
+        "completed": 20,
+        "elapsed_s": 11.60579093600063
+      },
+      "tune": {
+        "attempted": 126,
+        "completed": 126,
+        "elapsed_s": 53.91882720399917
+      }
+    },
+    "unused_budget_s": 42.32570296099948,
+    "max_trials": 160,
+    "n_distinct_full_cv": 33,
+    "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+    "cleanup_and_reporting_seconds_included": false,
+    "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+  },
+  "training_wall_s": 79.01658135499929,
+  "started_at": "2026-11-30T12:05:02.645197+00:00",
+  "model_refitted": false,
+  "winner_changed": false,
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+  "fit_sha256": "65b156d8ce9d4678b394e8ca91d228693a10fbf3360b76f6da9fda15709a7212",
+  "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+  "predictions_sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+  "evaluated_at": "2026-11-30T12:05:03.746604+00:00"
+}

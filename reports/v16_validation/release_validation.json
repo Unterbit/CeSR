@@ -1,0 +1,176 @@
+{
+  "version": "0.16.0",
+  "scope": "Software and delivery verification plus a two-dataset frozen development comparison; not published-reference reproduction.",
+  "tests": [
+    {
+      "receipt": "backend_final.xml",
+      "tests": 156,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 155,
+      "sha256": "ef16a7247a6d111c79ed87796161c4f194bf332cc6efce1a1bfcda00b0d81d7a"
+    },
+    {
+      "receipt": "studio_pandas2.xml",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 24,
+      "sha256": "673e83e3893699370fd976b23a3704fcefe6445e2da15fb95aa7853363aa360c"
+    },
+    {
+      "receipt": "studio_pandas3.xml",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 24,
+      "sha256": "a1ca0afc4112951bd9ca91b70721dac5f5f8655ffd1ddd0a7cd879f2977b4011"
+    },
+    {
+      "receipt": "update_tests.xml",
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33,
+      "sha256": "a8ec3a47f619a0e8de0f9c57c9de4a8b087b845b366002c55d3d1c44b1f6d0c7"
+    },
+    {
+      "receipt": "search_protocol_tests.xml",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 13,
+      "sha256": "444fdc8fbf5d25de0050ce8823783ddb9781aed9bc40d5c544054e977adfd1a7"
+    }
+  ],
+  "counts_are_not_summed": true,
+  "frontend": {
+    "checks": 44,
+    "runtime_errors": 0,
+    "real_v16_api_receipts": true,
+    "live_browser_verified": false,
+    "static_layout_only": true
+  },
+  "native_windows_verified": false,
+  "native_macos_verified": false,
+  "source_update": {
+    "status": "passed",
+    "source_files_in_qa_snapshot": 44,
+    "environment_unchanged": true,
+    "idempotent_reapply": true,
+    "preserved_sentinels": 5,
+    "first_failure": "QA harness requested styles.css instead of style.css; no product change required."
+  },
+  "core_catalogue": {
+    "total_templates": 525,
+    "core_templates": 432,
+    "optional_templates": 93,
+    "templates_added": 126,
+    "new_task_model_combinations": 9,
+    "new_family_names": 6,
+    "independent_algorithm_count_claimed": false
+  },
+  "generated_preference_example": {
+    "selected": "Original inputs \u2192 Elastic net",
+    "selected_cv_rmse": 18942.818305705063,
+    "best_cv_rmse": 18818.19627619199,
+    "cv_relative_degradation_percent": 0.662242160109372,
+    "selected_latency_ms_per_row": 0.04474789062669515,
+    "best_cv_candidate_latency_ms_per_row": 0.1012581249995037,
+    "latency_reduction_percent": 55.80809873092705,
+    "selected_estimator_bytes": 5078.0,
+    "best_cv_candidate_estimator_bytes": 8819.0,
+    "size_reduction_percent": 42.41977548474883,
+    "weights": {
+      "accuracy": 0.4,
+      "latency": 0.4,
+      "size": 0.2
+    },
+    "guardrail": {
+      "value": 0.05,
+      "kind": "relative_loss_increase",
+      "display_unit": "relative_percent",
+      "absolute_loss_allowance": 940.9098138095995,
+      "best_cv_score": 18818.19627619199,
+      "score_limit": 19759.106090001587,
+      "direction": "at_most"
+    },
+    "published_data": false
+  },
+  "study": {
+    "registered_runs": 8,
+    "successful_fits": 8,
+    "successful_evaluations": 8,
+    "datasets": 2,
+    "splits_per_dataset": 1,
+    "fit_seeds": 1,
+    "classification_result": "All versions and depths tied at 140/143 correct.",
+    "regression_result": "All new depths were 0.277% to 0.991% worse in held-out RMSE than v0.15.",
+    "published_reference_parity_established": false,
+    "universal_nonregression_established": false,
+    "models_reselected_after_test": false,
+    "stopping_constraint": "configuration cap in all eight runs",
+    "source_identity_recheck": {
+      "baseline": {
+        "files_checked": 66,
+        "mismatches": []
+      },
+      "current": {
+        "files_checked": 68,
+        "mismatches": []
+      }
+    },
+    "frozen_driver_unchanged": true
+  },
+  "evidence": [
+    {
+      "path": "api_workflow/receipt.json",
+      "sha256": "d235c2c0570a3063022352351fdf73031c2ff45ef2d41b8a4c7e48d659a0bc36"
+    },
+    {
+      "path": "api_workflow/run.json",
+      "sha256": "2f280f3c59276a66888bfa7c15fd04dec1dadb20fa8114d8bff1bb48ef718357"
+    },
+    {
+      "path": "frontend_dom_v16_receipts.json",
+      "sha256": "4698b918e2d6cd27191244b60c8a3ceeb9fd1875e5ff8c34c7939c279e432d96"
+    },
+    {
+      "path": "frontend_static_layout.json",
+      "sha256": "86f538871df13782695fbb9b364f3eb037a3f4ab56b801a7b1229a87931abe98"
+    },
+    {
+      "path": "update_integration.json",
+      "sha256": "e16406e20383e63469fb027ee79591c54fb34e72d21882841e6f3271449245ae"
+    },
+    {
+      "path": "runtime_preflight.json",
+      "sha256": "4a7251ba193739a1cb86d406d65babd32d977dd4c0c6c3c2d4d1a9ff1a17534f"
+    },
+    {
+      "path": "search_check/protocol.json",
+      "sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89"
+    },
+    {
+      "path": "search_check/seal.json",
+      "sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1"
+    },
+    {
+      "path": "search_check/summary.json",
+      "sha256": "553dda6a0aa0bc7814c64f70febc16ef471ecc0d8b5e0d46b6abc880be9a493b"
+    },
+    {
+      "path": "search_check/error_analysis.json",
+      "sha256": "d8b43c6a5fdec5eec50988d00b2813d784514d5ec5f19ad5a56698c398c66884"
+    },
+    {
+      "path": "search_check/evidence_manifest.json",
+      "sha256": "df2fb24801dbb89b55e240057d24714e49f6b4e5c6941f340ba8921997de1e67"
+    }
+  ]
+}

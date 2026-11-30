@@ -1,0 +1,1289 @@
+{
+  "format": "cesr-frozen-audit-1",
+  "name": "Three-task policy, portfolio and reference architecture audit",
+  "completed_at": "2026-11-24T18:46:00.393076+00:00",
+  "plan_sha256": "0c46a4942cd7fd505156eed445614d129e965a428b3f80cc3171f23c9328e5d7",
+  "evidence_classes": [
+    "development_re_evaluation"
+  ],
+  "registered_runs": 12,
+  "completed_outcomes": 12,
+  "variants": [
+    {
+      "variant": "legacy_120s",
+      "role": "blind_search",
+      "registered_runs": 3,
+      "evaluated_runs": 3,
+      "successful_models": 3,
+      "delivered_models": 3,
+      "reference_completed_runs": null,
+      "reference_denominator": 3,
+      "reference_reached": 0,
+      "strict_match_or_beat_rate": 0.0,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 298.2226978609997,
+      "mean_selector_regret": null
+    },
+    {
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "registered_runs": 3,
+      "evaluated_runs": 3,
+      "successful_models": 3,
+      "delivered_models": 3,
+      "reference_completed_runs": null,
+      "reference_denominator": 3,
+      "reference_reached": 1,
+      "strict_match_or_beat_rate": 0.3333333333333333,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 357.67514045999997,
+      "mean_selector_regret": null
+    },
+    {
+      "variant": "portfolio_360s",
+      "role": "fixed_portfolio",
+      "registered_runs": 3,
+      "evaluated_runs": 3,
+      "successful_models": 3,
+      "delivered_models": 3,
+      "reference_completed_runs": null,
+      "reference_denominator": 3,
+      "reference_reached": 1,
+      "strict_match_or_beat_rate": 0.3333333333333333,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 840.5839459070012,
+      "mean_selector_regret": null
+    },
+    {
+      "variant": "reference_architecture_360s",
+      "role": "reference_reproduction",
+      "registered_runs": 3,
+      "evaluated_runs": 3,
+      "successful_models": 1,
+      "delivered_models": 3,
+      "reference_completed_runs": 1,
+      "reference_denominator": 3,
+      "reference_reached": 0,
+      "strict_match_or_beat_rate": 0.0,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 717.1181243320007,
+      "mean_selector_regret": null
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "CricketX__legacy_120s__s42",
+      "dataset": "CricketX",
+      "variant": "legacy_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.8128205128205128,
+      "metric": "accuracy",
+      "selection_score": 0.8256410256410257,
+      "training_wall_s": 120.44443984799909,
+      "selected_pipeline": {
+        "trial": 21,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "evaluated_pipeline": {
+        "trial": 21,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "delivered_pipeline": {
+        "trial": 21,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.8128205128205128,
+        "reference_score": 0.8487179487179487,
+        "metric": "accuracy",
+        "loss_gap": 0.03589743589743588,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 5,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 5,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "WindTurbinePower__portfolio_360s__s42",
+      "dataset": "WindTurbinePower",
+      "variant": "portfolio_360s",
+      "role": "fixed_portfolio",
+      "seed": 42,
+      "status": "complete",
+      "score": 41.70665005343434,
+      "metric": "rmse",
+      "selection_score": 40.00063818226352,
+      "training_wall_s": 364.4627404929997,
+      "selected_pipeline": {
+        "trial": 3,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "evaluated_pipeline": {
+        "trial": 3,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "delivered_pipeline": {
+        "trial": 3,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 41.70665005343434,
+        "reference_score": 44.72410256838194,
+        "metric": "rmse",
+        "loss_gap": -3.0174525149475997,
+        "reference_met": true,
+        "status": "reached",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 41.70665005343434,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 11,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 41.70665005343434,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 11,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "CricketX__portfolio_360s__s42",
+      "dataset": "CricketX",
+      "variant": "portfolio_360s",
+      "role": "fixed_portfolio",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.8051282051282052,
+      "metric": "accuracy",
+      "selection_score": 0.8282051282051283,
+      "training_wall_s": 363.91005372700056,
+      "selected_pipeline": {
+        "trial": 8,
+        "pipeline_id": "classification.signal_window.raw.mr_hydra",
+        "name": "Original inputs \u2192 MultiRocket\u2013Hydra",
+        "family": "mr_hydra",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_kernels": 8,
+          "n_groups": 64,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.mr_hydra"
+      },
+      "evaluated_pipeline": {
+        "trial": 8,
+        "pipeline_id": "classification.signal_window.raw.mr_hydra",
+        "name": "Original inputs \u2192 MultiRocket\u2013Hydra",
+        "family": "mr_hydra",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_kernels": 8,
+          "n_groups": 64,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.mr_hydra"
+      },
+      "delivered_pipeline": {
+        "trial": 8,
+        "pipeline_id": "classification.signal_window.raw.mr_hydra",
+        "name": "Original inputs \u2192 MultiRocket\u2013Hydra",
+        "family": "mr_hydra",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_kernels": 8,
+          "n_groups": 64,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.mr_hydra"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.8051282051282052,
+        "reference_score": 0.8487179487179487,
+        "metric": "accuracy",
+        "loss_gap": 0.043589743589743546,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.007692307692307665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "trial-5",
+        "evaluated_candidates": 11,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.007692307692307665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "trial-5",
+        "evaluated_candidates": 11,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "CricketX__reference_architecture_360s__s42",
+      "dataset": "CricketX",
+      "variant": "reference_architecture_360s",
+      "role": "reference_reproduction",
+      "seed": 42,
+      "status": "reference_not_completed",
+      "score": null,
+      "metric": "accuracy",
+      "selection_score": null,
+      "training_wall_s": 353.2348290919999,
+      "selected_pipeline": null,
+      "evaluated_pipeline": null,
+      "delivered_pipeline": {
+        "trial": 0,
+        "pipeline_id": "classification.signal_window.raw.baseline",
+        "name": "Original inputs \u2192 Simple baseline",
+        "family": "baseline",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard"
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.baseline"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": false,
+      "reference_status": "reference_not_completed",
+      "score_source": null,
+      "comparison": {
+        "reference_met": false,
+        "score": null,
+        "reference_score": 0.8487179487179487,
+        "metric": "accuracy",
+        "loss_gap": null,
+        "status": "not_scored"
+      },
+      "selector_regret": null,
+      "feasible_selector_regret": null,
+      "reference_recipe": {
+        "requested_ids": [
+          "classification.signal_window.raw.inceptiontime"
+        ],
+        "completed_ids": [],
+        "published_recipe_reproduced": false,
+        "architecture_candidate_reached_point": false
+      },
+      "error": "No requested reference recipe completed full validation and training; baseline delivery does not count as reference reproduction."
+    },
+    {
+      "run_id": "NaturalGasPricesSentiment__portfolio_360s__s42",
+      "dataset": "NaturalGasPricesSentiment",
+      "variant": "portfolio_360s",
+      "role": "fixed_portfolio",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.049289885779143186,
+      "metric": "rmse",
+      "selection_score": 0.05948910749759656,
+      "training_wall_s": 112.21115168700089,
+      "selected_pipeline": {
+        "trial": 9,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "evaluated_pipeline": {
+        "trial": 9,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "delivered_pipeline": {
+        "trial": 9,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.049289885779143186,
+        "reference_score": 0.0468146191302293,
+        "metric": "rmse",
+        "loss_gap": 0.0024752666489138847,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.049289885779143186,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 12,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.049289885779143186,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 12,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "WindTurbinePower__legacy_120s__s42",
+      "dataset": "WindTurbinePower",
+      "variant": "legacy_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 89.69838272695903,
+      "metric": "rmse",
+      "selection_score": 99.85584705805114,
+      "training_wall_s": 120.5205582489998,
+      "selected_pipeline": {
+        "trial": 21,
+        "pipeline_id": "regression.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.minirocket"
+      },
+      "evaluated_pipeline": {
+        "trial": 21,
+        "pipeline_id": "regression.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.minirocket"
+      },
+      "delivered_pipeline": {
+        "trial": 21,
+        "pipeline_id": "regression.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.minirocket"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 89.69838272695903,
+        "reference_score": 44.72410256838194,
+        "metric": "rmse",
+        "loss_gap": 44.97428015857709,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 89.69838272695903,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 4,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 89.69838272695903,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 4,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "WindTurbinePower__reference_architecture_360s__s42",
+      "dataset": "WindTurbinePower",
+      "variant": "reference_architecture_360s",
+      "role": "reference_reproduction",
+      "seed": 42,
+      "status": "reference_not_completed",
+      "score": null,
+      "metric": "rmse",
+      "selection_score": null,
+      "training_wall_s": 353.1650922740009,
+      "selected_pipeline": null,
+      "evaluated_pipeline": null,
+      "delivered_pipeline": {
+        "trial": 0,
+        "pipeline_id": "regression.signal_window.raw.baseline",
+        "name": "Original inputs \u2192 Simple baseline",
+        "family": "baseline",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard"
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.baseline"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": false,
+      "reference_status": "reference_not_completed",
+      "score_source": null,
+      "comparison": {
+        "reference_met": false,
+        "score": null,
+        "reference_score": 44.72410256838194,
+        "metric": "rmse",
+        "loss_gap": null,
+        "status": "not_scored"
+      },
+      "selector_regret": null,
+      "feasible_selector_regret": null,
+      "reference_recipe": {
+        "requested_ids": [
+          "regression.signal_window.raw.freshprince"
+        ],
+        "completed_ids": [],
+        "published_recipe_reproduced": false,
+        "architecture_candidate_reached_point": false
+      },
+      "error": "No requested reference recipe completed full validation and training; baseline delivery does not count as reference reproduction."
+    },
+    {
+      "run_id": "NaturalGasPricesSentiment__reference_architecture_360s__s42",
+      "dataset": "NaturalGasPricesSentiment",
+      "variant": "reference_architecture_360s",
+      "role": "reference_reproduction",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.049289885779143186,
+      "metric": "rmse",
+      "selection_score": 0.05948910749759656,
+      "training_wall_s": 10.718202965999808,
+      "selected_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "evaluated_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42
+      },
+      "delivered_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": true,
+      "reference_status": "evaluated",
+      "score_source": "frozen_requested_reference_candidate",
+      "comparison": {
+        "score": 0.049289885779143186,
+        "reference_score": 0.0468146191302293,
+        "metric": "rmse",
+        "loss_gap": 0.0024752666489138847,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.049289885779143186,
+        "best_audit_candidate": "reference_selected",
+        "evaluated_candidates": 2,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "requested_reference_recipes"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.049289885779143186,
+        "best_audit_candidate": "reference_selected",
+        "evaluated_candidates": 2,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": {
+        "requested_ids": [
+          "regression.signal_window.raw.tsf"
+        ],
+        "completed_ids": [
+          "regression.signal_window.raw.tsf"
+        ],
+        "configured_fidelity": [
+          "reference_architecture_defaults"
+        ],
+        "published_recipe_reproduced": false,
+        "architecture_candidate_reached_point": false,
+        "note": "A completed matching architecture or matching point does not verify every original publication training detail."
+      },
+      "error": null
+    },
+    {
+      "run_id": "NaturalGasPricesSentiment__coverage_first_120s__s42",
+      "dataset": "NaturalGasPricesSentiment",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.049289885779143186,
+      "metric": "rmse",
+      "selection_score": 0.05948910749759656,
+      "training_wall_s": 118.97937676399852,
+      "selected_pipeline": {
+        "trial": 5,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "evaluated_pipeline": {
+        "trial": 5,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "delivered_pipeline": {
+        "trial": 5,
+        "pipeline_id": "regression.signal_window.raw.tsf",
+        "name": "Original inputs \u2192 Time Series Forest",
+        "family": "tsf",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 200,
+          "n_intervals": "sqrt",
+          "min_interval_length": 3
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.tsf"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.049289885779143186,
+        "reference_score": 0.0468146191302293,
+        "metric": "rmse",
+        "loss_gap": 0.0024752666489138847,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.001173601541090287,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.0481162842380529,
+        "best_audit_candidate": "trial-26",
+        "evaluated_candidates": 33,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.001173601541090287,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.0481162842380529,
+        "best_audit_candidate": "trial-26",
+        "evaluated_candidates": 33,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "NaturalGasPricesSentiment__legacy_120s__s42",
+      "dataset": "NaturalGasPricesSentiment",
+      "variant": "legacy_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.05448990262190131,
+      "metric": "rmse",
+      "selection_score": 0.06742430631295192,
+      "training_wall_s": 57.25769976400079,
+      "selected_pipeline": {
+        "trial": 22,
+        "pipeline_id": "regression.signal_window.raw.drcif",
+        "name": "Original inputs \u2192 drcif",
+        "family": "drcif",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.drcif"
+      },
+      "evaluated_pipeline": {
+        "trial": 22,
+        "pipeline_id": "regression.signal_window.raw.drcif",
+        "name": "Original inputs \u2192 drcif",
+        "family": "drcif",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.drcif"
+      },
+      "delivered_pipeline": {
+        "trial": 22,
+        "pipeline_id": "regression.signal_window.raw.drcif",
+        "name": "Original inputs \u2192 drcif",
+        "family": "drcif",
+        "representation": "raw",
+        "backend": "aeon",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.raw.drcif"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.05448990262190131,
+        "reference_score": 0.0468146191302293,
+        "metric": "rmse",
+        "loss_gap": 0.007675283491672007,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.05448990262190131,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 16,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.05448990262190131,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 16,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "WindTurbinePower__coverage_first_120s__s42",
+      "dataset": "WindTurbinePower",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 41.70665005343434,
+      "metric": "rmse",
+      "selection_score": 40.00063818226352,
+      "training_wall_s": 118.70180090900067,
+      "selected_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "evaluated_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "delivered_pipeline": {
+        "trial": 1,
+        "pipeline_id": "regression.signal_window.stats.extra_trees",
+        "name": "Signal summaries \u2192 Extra trees",
+        "family": "extra_trees",
+        "representation": "stats",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "n_estimators": 128,
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "seed": 42,
+        "id": "regression.signal_window.stats.extra_trees"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 41.70665005343434,
+        "reference_score": 44.72410256838194,
+        "metric": "rmse",
+        "loss_gap": -3.0174525149475997,
+        "reference_met": true,
+        "status": "reached",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 41.70665005343434,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 6,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "rmse",
+        "status": "measured_retrospectively",
+        "best_audit_score": 41.70665005343434,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 6,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "CricketX__coverage_first_120s__s42",
+      "dataset": "CricketX",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.8128205128205128,
+      "metric": "accuracy",
+      "selection_score": 0.8256410256410257,
+      "training_wall_s": 119.99396278700078,
+      "selected_pipeline": {
+        "trial": 4,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "evaluated_pipeline": {
+        "trial": 4,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "delivered_pipeline": {
+        "trial": 4,
+        "pipeline_id": "classification.signal_window.raw.minirocket",
+        "name": "Original inputs \u2192 minirocket",
+        "family": "minirocket",
+        "representation": "raw",
+        "backend": "sktime",
+        "params": {
+          "scaler": "standard",
+          "num_kernels": 10000,
+          "alpha": 1.0
+        },
+        "seed": 42,
+        "id": "classification.signal_window.raw.minirocket"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "score": 0.8128205128205128,
+        "reference_score": 0.8487179487179487,
+        "metric": "accuracy",
+        "loss_gap": 0.03589743589743588,
+        "reference_met": false,
+        "status": "below_reference",
+        "comparison": "strict_point_score",
+        "roundoff_tolerance": 1e-12,
+        "statistical_equivalence_established": false
+      },
+      "selector_regret": {
+        "value": 0.0,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 7,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.0,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.8128205128205128,
+        "best_audit_candidate": "selected",
+        "evaluated_candidates": 7,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    }
+  ],
+  "diagnoses": [
+    {
+      "dataset": "CricketX",
+      "seed": 42,
+      "variant": "legacy_120s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.8128205128205128,
+      "best_audited_variant": "legacy_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "CricketX",
+      "seed": 42,
+      "variant": "portfolio_360s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.8128205128205128,
+      "best_audited_variant": "legacy_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "CricketX",
+      "seed": 42,
+      "variant": "coverage_first_120s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.8128205128205128,
+      "best_audited_variant": "legacy_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "WindTurbinePower",
+      "seed": 42,
+      "variant": "portfolio_360s",
+      "finding": "selected_model_reached_reference",
+      "best_audited_score": 41.70665005343434,
+      "best_audited_variant": "portfolio_360s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "WindTurbinePower",
+      "seed": 42,
+      "variant": "legacy_120s",
+      "finding": "competitive_candidate_found_in_other_registered_run",
+      "best_audited_score": 41.70665005343434,
+      "best_audited_variant": "portfolio_360s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "WindTurbinePower",
+      "seed": 42,
+      "variant": "coverage_first_120s",
+      "finding": "selected_model_reached_reference",
+      "best_audited_score": 41.70665005343434,
+      "best_audited_variant": "portfolio_360s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "NaturalGasPricesSentiment",
+      "seed": 42,
+      "variant": "portfolio_360s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.0481162842380529,
+      "best_audited_variant": "coverage_first_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "NaturalGasPricesSentiment",
+      "seed": 42,
+      "variant": "coverage_first_120s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.0481162842380529,
+      "best_audited_variant": "coverage_first_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "NaturalGasPricesSentiment",
+      "seed": 42,
+      "variant": "legacy_120s",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.0481162842380529,
+      "best_audited_variant": "coverage_first_120s",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "dataset": "NaturalGasPricesSentiment",
+      "seed": 42,
+      "variant_a": "coverage_first_120s",
+      "variant_b": "legacy_120s",
+      "interval": {
+        "available": false,
+        "reason": "Independent evaluation rows were not declared; a suitable group/block resampling design is required."
+      }
+    },
+    {
+      "dataset": "WindTurbinePower",
+      "seed": 42,
+      "variant_a": "coverage_first_120s",
+      "variant_b": "legacy_120s",
+      "interval": {
+        "available": false,
+        "reason": "Independent evaluation rows were not declared; a suitable group/block resampling design is required."
+      }
+    },
+    {
+      "dataset": "CricketX",
+      "seed": 42,
+      "variant_a": "coverage_first_120s",
+      "variant_b": "legacy_120s",
+      "interval": {
+        "available": false,
+        "reason": "Independent evaluation rows were not declared; a suitable group/block resampling design is required."
+      }
+    }
+  ],
+  "limitations": [
+    "Published targets are scalar point references; no equivalence or significance against them is established.",
+    "The best audited candidate is retrospective diagnostic evidence, never the deployed selection.",
+    "Reference reproduction variants are reference-informed and excluded from blind-search claims. Their score comes from a TRAIN-CV-frozen requested reference candidate; successful baseline delivery never counts as reference completion.",
+    "RMSE magnitudes are not averaged across datasets with different target units.",
+    "Single-seed development re-evaluations do not establish consistency on unseen dataset families.",
+    "Backend caches are not reset between runs; compilation and process startup contribute to the measured budgets."
+  ]
+}

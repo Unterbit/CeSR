@@ -1,0 +1,102 @@
+{
+  "job": {
+    "id": "diabetes__v16_deep_120s",
+    "dataset": "diabetes",
+    "variant": "v16_deep_120s",
+    "source": "current",
+    "depth": "deep",
+    "budget_s": 120,
+    "trial_timeout_s": 40,
+    "max_trials": 160,
+    "breadth": {
+      "shortlist_size": 64,
+      "anchor_count": 12,
+      "finalists": 8
+    }
+  },
+  "status": "complete",
+  "metric": "rmse",
+  "test_score": 54.94698439760579,
+  "selected": {
+    "trial": 159,
+    "pipeline_id": "ensemble.convex_oof",
+    "name": "Complementary model ensemble",
+    "family": "ensemble",
+    "representation": "combined",
+    "backend": "sklearn",
+    "params": {
+      "members": [
+        "regression.tabular.raw.spline_ridge",
+        "regression.tabular.pca.ridge"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "weight_configurations_evaluated": 19
+    },
+    "seed": 42,
+    "id": "ensemble.convex_oof"
+  },
+  "cv_score": 55.05650476632466,
+  "search": {
+    "elapsed_s": 32.45793450600013,
+    "budget_s": 120,
+    "n_trials": 160,
+    "n_completed": 160,
+    "n_failed": 0,
+    "n_screened": 0,
+    "optuna_trials": 148,
+    "worker_starts": 1,
+    "peak_worker_tree_rss_mb": 171.140625,
+    "memory_limit_mb": 2048,
+    "policy": "coverage_first",
+    "stop_reason": "trial_limit",
+    "depth": "deep",
+    "coverage_waves": 2,
+    "duplicate_proposals_reused": 28,
+    "stages": {
+      "baseline": {
+        "attempted": 1,
+        "completed": 1,
+        "elapsed_s": 1.596262852000109
+      },
+      "anchor": {
+        "attempted": 12,
+        "completed": 12,
+        "elapsed_s": 4.329390496000087
+      },
+      "challenge": {
+        "attempted": 26,
+        "completed": 26,
+        "elapsed_s": 8.422640853998928
+      },
+      "tune": {
+        "attempted": 120,
+        "completed": 120,
+        "elapsed_s": 17.655509663003613
+      },
+      "ensemble": {
+        "attempted": 1,
+        "completed": 1,
+        "elapsed_s": 0.04500171899962879
+      }
+    },
+    "unused_budget_s": 87.54206549399987,
+    "max_trials": 160,
+    "n_distinct_full_cv": 40,
+    "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+    "cleanup_and_reporting_seconds_included": false,
+    "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+  },
+  "training_wall_s": 34.05112452399953,
+  "started_at": "2026-11-30T12:05:08.883559+00:00",
+  "model_refitted": false,
+  "winner_changed": false,
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+  "fit_sha256": "e5f3f0d49192077e83f9a0454bbaca99f7f2b949a1f909fa35c9e2cf86f71d08",
+  "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+  "predictions_sha256": "1a39a43b8d80bff310e40bcdaa9ee02bd792f9e662afc845f46baf73ec152a05",
+  "evaluated_at": "2026-11-30T12:05:09.813219+00:00"
+}

@@ -1,0 +1,9 @@
+{
+  "backend": "pysr",
+  "view": "raw",
+  "validation_error": 0.00534118992018417,
+  "selected_overall": true,
+  "feasible": true,
+  "notes": "",
+  "notice": "Ranked by validation error; no separate test evaluation. Input coordinates are FeatureView output."
+}

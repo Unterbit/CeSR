@@ -1,0 +1,22 @@
+{
+  "group": {
+    "status": "passed",
+    "issues": [],
+    "folds_checked": 2,
+    "validation_rows": 120,
+    "split_sha256": "f278e1deee7cd5bb5853dc0ea55afa8f79c84cfb349c497ffa50cb644d8e508c",
+    "group_values_checked": true,
+    "time_values_checked": false,
+    "scope": "Recorded index boundaries and supplied metadata; this does not prove all examples are independent."
+  },
+  "time": {
+    "status": "passed",
+    "issues": [],
+    "folds_checked": 2,
+    "validation_rows": 80,
+    "split_sha256": "b1cdf77833d3245b290e6d7793b036a701fb2b51d322a5469f167cae314a8a13",
+    "group_values_checked": false,
+    "time_values_checked": true,
+    "scope": "Recorded index boundaries and supplied metadata; this does not prove all examples are independent."
+  }
+}

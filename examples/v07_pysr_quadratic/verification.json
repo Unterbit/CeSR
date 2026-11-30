@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "backend": "pysr",
+  "validation_rmse": 0.00534118992018417,
+  "test_rmse": 0.00481375952379359,
+  "equation": "((sin(x0 * 0.2108553) + -0.49498817) * (x0 / 0.41194516)) + 1.995857",
+  "candidate_count": 8,
+  "note": "A successful integration run does not guarantee exact recovery; increase budgets for harder problems."
+}

@@ -1,0 +1,351 @@
+{
+  "ready": true,
+  "dataset": {
+    "name": "cesr_example_homes.csv",
+    "rows": 180,
+    "columns": [
+      {
+        "name": "area_sqft",
+        "type": "float64",
+        "missing": 0,
+        "unique": 176
+      },
+      {
+        "name": "age_years",
+        "type": "int64",
+        "missing": 0,
+        "unique": 64
+      },
+      {
+        "name": "bedrooms",
+        "type": "int64",
+        "missing": 0,
+        "unique": 6
+      },
+      {
+        "name": "neighbourhood",
+        "type": "object",
+        "missing": 0,
+        "unique": 3
+      },
+      {
+        "name": "sale_price",
+        "type": "float64",
+        "missing": 0,
+        "unique": 180
+      }
+    ],
+    "preview": {
+      "columns": [
+        "area_sqft",
+        "age_years",
+        "bedrooms",
+        "neighbourhood",
+        "sale_price"
+      ],
+      "rows": [
+        [
+          3676.0,
+          25,
+          6,
+          "Central",
+          672615.0
+        ],
+        [
+          3684.0,
+          14,
+          6,
+          "North",
+          662315.0
+        ],
+        [
+          1046.0,
+          52,
+          1,
+          "Riverside",
+          211301.0
+        ],
+        [
+          1734.0,
+          60,
+          3,
+          "Riverside",
+          325337.0
+        ],
+        [
+          2461.0,
+          38,
+          4,
+          "Riverside",
+          435415.0
+        ],
+        [
+          2995.0,
+          26,
+          5,
+          "Central",
+          560535.0
+        ]
+      ]
+    },
+    "input_kind": "tabular",
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "features": [
+      "area_sqft",
+      "age_years",
+      "bedrooms",
+      "neighbourhood"
+    ],
+    "excluded_columns": [
+      "sale_price"
+    ],
+    "target_distribution": [],
+    "target_summary": {
+      "min": 135551.0,
+      "max": 716786.0,
+      "mean": 424277.3611111111
+    },
+    "generated_sample": true
+  },
+  "interpretation": {
+    "goal": "Predict the sale price of a home from its size, age, bedrooms, and neighbourhood.",
+    "task": "regression",
+    "input_kind": "tabular",
+    "target": "sale_price",
+    "features": [
+      "area_sqft",
+      "age_years",
+      "bedrooms",
+      "neighbourhood"
+    ],
+    "group_column": null,
+    "time_column": null,
+    "split": "iid",
+    "metric": "rmse",
+    "positive_label": null,
+    "sampling_rate": null,
+    "gap": 0,
+    "prefer_equation": false,
+    "max_latency_ms": null,
+    "max_model_mb": null,
+    "parser": "rules",
+    "assumptions": [
+      "The numerical target is interpreted as a continuous prediction."
+    ],
+    "warnings": [],
+    "questions": [],
+    "summary": "Predict sale_price as a number from 4 inputs, and validate on held-out examples. Optimize prediction error (rmse).",
+    "evidence": [
+      {
+        "field": "target",
+        "value": "sale_price",
+        "source": "Goal and data checks",
+        "explanation": "This column supplies the known answers and is excluded from predictors."
+      },
+      {
+        "field": "task",
+        "value": "regression",
+        "source": "Goal and data checks",
+        "explanation": "Category predictions and numerical predictions use different objectives."
+      },
+      {
+        "field": "input_kind",
+        "value": "tabular",
+        "source": "Goal and data checks",
+        "explanation": "Signal windows treat ordered columns as samples; tables treat columns as distinct attributes."
+      },
+      {
+        "field": "metric",
+        "value": "rmse",
+        "source": "Goal and data checks",
+        "explanation": "This is the objective used to compare complete validation results."
+      },
+      {
+        "field": "split",
+        "value": "iid",
+        "source": "Goal and data checks",
+        "explanation": "This boundary determines which examples can be used to validate each fit."
+      }
+    ]
+  },
+  "profile": {
+    "fingerprint": "b7f8d8fc9e80fc7018dcafbd8c016e91ff528a6c8ad9dc0bc5213333cb6a9bd4",
+    "n_rows": 180,
+    "n_samples": 180,
+    "n_features": 4,
+    "n_numeric": 3,
+    "n_categorical": 1,
+    "numeric_feature_names": [
+      "area_sqft",
+      "age_years",
+      "bedrooms"
+    ],
+    "categorical_feature_names": [
+      "neighbourhood"
+    ],
+    "numeric_fraction": 0.75,
+    "missing_fraction": 0.0,
+    "task": "regression",
+    "input_kind": "tabular",
+    "feature_sample_ratio": 0.022222222222222223,
+    "constant_feature_fraction": 0.0,
+    "n_classes": null,
+    "class_imbalance": 1.0,
+    "minority_fraction": null,
+    "mean_lag1_correlation": null,
+    "spectral_peak_ratio": null,
+    "target_std": 149960.3954285473,
+    "meta_features_source": "training_data_only"
+  },
+  "plan": {
+    "preset": "quick",
+    "budget_s": 30,
+    "max_trials": 14,
+    "trial_timeout_s": 8,
+    "folds": 3,
+    "candidate_count": 42,
+    "available_count": 39,
+    "families": [
+      "adaboost",
+      "baseline",
+      "bayesian_ridge",
+      "decision_tree",
+      "elastic_net",
+      "extra_trees",
+      "gaussian_process",
+      "gradient_boosting",
+      "hist_gradient_boosting",
+      "huber",
+      "kernel_ridge",
+      "knn",
+      "linear_svr",
+      "mlp",
+      "pls",
+      "random_features",
+      "random_forest",
+      "rbf_svr",
+      "ridge",
+      "spline_ridge"
+    ],
+    "unavailable": [
+      {
+        "name": "Original inputs \u2192 Sparse equation dictionary",
+        "id": "regression.tabular.raw.sparse_equation",
+        "reason": "Equation search is disabled for this run."
+      },
+      {
+        "name": "Original inputs \u2192 Equation network (EQL-style)",
+        "id": "regression.tabular.raw.equation_network",
+        "reason": "Equation search is disabled for this run."
+      },
+      {
+        "name": "Original inputs \u2192 PySR symbolic search",
+        "id": "regression.tabular.raw.pysr",
+        "reason": "Optional package not installed: pysr"
+      }
+    ],
+    "metric_label": "Prediction error (RMSE)",
+    "validation_label": "Separate examples across folds",
+    "quality_policy": "Choose using your priorities: 40% predictive performance, 40% prediction speed, and 20% compactness. Allow at most 5% more prediction error (rmse) than the best completed validation result.",
+    "priorities": {
+      "mode": "preferences",
+      "summary": "Choose using your priorities: 40% predictive performance, 40% prediction speed, and 20% compactness. Allow at most 5% more prediction error (rmse) than the best completed validation result.",
+      "weights_requested": {
+        "accuracy": 40,
+        "latency": 40,
+        "size": 20
+      },
+      "weights_normalized": {
+        "accuracy": 0.4,
+        "latency": 0.4,
+        "size": 0.2
+      },
+      "accuracy_guardrail": 0.05,
+      "guardrail_unit": "relative_percent",
+      "guardrail_description": "at most 5% more prediction error (rmse) than the best completed validation result",
+      "guardrail_active": true,
+      "size_measure": "Saved estimator size, a compactness proxy; not mathematical complexity or interpretability.",
+      "latency_measure": "Measured prediction time on the training computer; deployment hardware can differ.",
+      "training_time": "The search budget is separate from prediction-speed importance."
+    },
+    "search_depth": "quick",
+    "search_strategy": {
+      "anchor_cap": 4,
+      "breadth_target": 6,
+      "breadth_fraction": 0.4,
+      "wave_size": 12,
+      "tunes_per_challenge": 2,
+      "tuning_families": 3,
+      "candidate_fraction": 0.2,
+      "tpe_startup_trials": 3,
+      "depth": "quick",
+      "anchor_target": 4,
+      "shortlist_limit": 16,
+      "stage_order": [
+        "baseline",
+        "protected coverage",
+        "broader comparisons",
+        "parameter tuning",
+        "complementary ensemble"
+      ],
+      "fidelity": "Every selectable candidate completes all declared folds and a verified full-data refit.",
+      "limitation": "Stages share the declared budget; a deeper plan does not guarantee every candidate will finish."
+    },
+    "settings": {
+      "time_budget_s": 30,
+      "max_trials": 14,
+      "shortlist_size": 16,
+      "finalists": 3,
+      "folds": 3,
+      "seed": 42,
+      "trial_timeout_s": 8,
+      "memory_limit_mb": 2048,
+      "threads_per_trial": 1,
+      "exploration_fraction": 0.2,
+      "selection_tolerance": 0.0,
+      "selection_mode": "preferences",
+      "objective_weights": {
+        "accuracy": 40,
+        "latency": 40,
+        "size": 20
+      },
+      "accuracy_guardrail": 0.05,
+      "search_depth": "quick",
+      "ensemble": true,
+      "symbolic": "off",
+      "signal_backends": true,
+      "history_path": null,
+      "routing": "adaptive",
+      "cache_features": true,
+      "holdout_fraction": 0.0,
+      "search_policy": "coverage_first",
+      "anchor_count": 4,
+      "candidate_ids": null,
+      "candidate_parameters": null,
+      "retain_candidates": false
+    },
+    "steps": [
+      {
+        "title": "Establish a baseline",
+        "description": "Measure a simple predictor using the same validation splits."
+      },
+      {
+        "title": "Compare strong starting methods",
+        "description": "Give diverse model families and representations full validation opportunities."
+      },
+      {
+        "title": "Challenge and tune",
+        "description": "Try alternatives and adjust promising models within your shared search budget."
+      },
+      {
+        "title": "Verify and package",
+        "description": "Refit the selected pipeline, check saved predictions, and export its search audit."
+      }
+    ]
+  },
+  "warnings": [],
+  "questions": [],
+  "dataset_id": "72de129ea00f42a3b6012011c98891cb",
+  "plan_token": "f6aced1b30a72a63830c300a9717df64cd56abb3afd6231f2e072232e7331ddc"
+}

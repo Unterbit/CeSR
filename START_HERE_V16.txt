@@ -1,0 +1,11 @@
+CeSR v0.16
+
+Already have CeSR v0.15? Use the separate Quick Update ZIP.
+It updates your existing folder and reuses its Python environment.
+
+First installation: install_windows.bat core, then START_CESR_WINDOWS.bat.
+Linux/macOS: bash setup_unix.sh core, then bash launch_unix.sh.
+
+Read README.md and docs/INSTALLATION_V16.md for priorities, search levels,
+optional methods, verification scope, and source-only updates.
+Historical v0.15 benchmark results are not evidence for v0.16 predictive quality.

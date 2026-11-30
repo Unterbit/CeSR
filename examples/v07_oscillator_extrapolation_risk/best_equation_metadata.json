@@ -1,0 +1,9 @@
+{
+  "backend": "pysr",
+  "view": "raw",
+  "validation_error": 0.026499167035477292,
+  "selected_overall": true,
+  "feasible": true,
+  "notes": "Expression warnings: [\"Variable-dependent denominator may approach zero, causing a pole or numerical instability.\", \"Exponential may overflow or change rapidly outside the training range.\"]",
+  "notice": "Ranked by validation error; no separate test evaluation. Input coordinates are FeatureView output."
+}

@@ -1,0 +1,16 @@
+{
+  "sealed_at": "2026-11-30T12:04:58.182229+00:00",
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "fit_receipts": {
+    "wisconsin__v15_30s": "d838801e85dbad34a567b49385fee320cf1193abf8ac2ac4f42b69f8a6eb93ff",
+    "wisconsin__v16_quick_30s": "fecdc5e83787ce9d61de3516b8912e51438734aa8da89abddeba8768f60e712e",
+    "wisconsin__v16_standard_60s": "c287cc29862f8f9128686edcd7c025da22ac868be528ec247cee8a273faf953e",
+    "wisconsin__v16_deep_120s": "65b156d8ce9d4678b394e8ca91d228693a10fbf3360b76f6da9fda15709a7212",
+    "diabetes__v15_30s": "183838e338a14ceca603307d29d2dded639559805d3588363b689012ae0f5fda",
+    "diabetes__v16_quick_30s": "8934e6f079fca03ac9bdffe6fd223d5aa82a261dfea3881305bc543a01df0130",
+    "diabetes__v16_standard_60s": "42074f736546a47bdecdca792dffe80ed4a8f171d99700b668c1d96be9bd3196",
+    "diabetes__v16_deep_120s": "e5f3f0d49192077e83f9a0454bbaca99f7f2b949a1f909fa35c9e2cf86f71d08"
+  },
+  "registered_fits": 8,
+  "test_scored_before_seal": false
+}

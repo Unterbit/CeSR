@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cesr-workbench"
+version = "0.17.1"
+description = "CeSR: task-aware, budgeted model discovery for tables, signals and equations"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<2.4", "pandas>=2.2", "scikit-learn>=1.7,<1.8", "scipy>=1.11", "matplotlib>=3.8", "joblib>=1.3", "sympy>=1.12", "psutil>=5.9", "streamlit>=1.40", "optuna>=4,<5", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18", "Pillow>=10"]
+
+[project.optional-dependencies]
+symbolic = ["pysr==2.7.2"]
+signal = ["sktime==0.39.0", "aeon==1.6.0", "numba>=0.60,<0.63", "PyWavelets"]
+reference = ["aeon==1.6.0", "tsfresh>=0.21,<0.22"]
+hydra = ["aeon==1.6.0", "torch>=2.5,<3"]
+deep = ["aeon==1.6.0", "tensorflow>=2.19,<3"]
+full = ["flaml[automl]>=2.3", "pysr==2.7.2", "PyWavelets", "tslearn", "wfdb>=4.2,<5"]
+test = ["pytest>=8", "httpx>=0.27"]
+blind_signal = ["sktime==0.39.0", "aeon==1.6.0", "numba>=0.60,<0.63", "PyWavelets", "pycatch22==0.6.0"]
+signal_extra = ["pycatch22==0.6.0"]
+analysis = ["reportlab>=4", "requests>=2.31", "Pillow>=10"]
+collective = ["cryptography==50.0.0"]
+
+[tool.setuptools]
+py-modules = ["rank_metrics"]
+
+[tool.setuptools.package-data]
+"paretosignal.collective" = ["public_catalogue_v1.json"]
+
+[tool.setuptools.packages.find]
+include = ["paretosignal*", "forge*"]
+
+[tool.pytest.ini_options]
+markers = ["slow: slower integration tests", "requires_pysr: needs working PySR and Julia", "requires_flaml: needs FLAML"]
+addopts = "-m 'not slow and not requires_pysr and not requires_flaml'"

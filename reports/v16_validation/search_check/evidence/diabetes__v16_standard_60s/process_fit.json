@@ -1,0 +1,9 @@
+{
+  "command": "fit",
+  "started_at": "2026-11-30T12:04:09.546225+00:00",
+  "finished_at": "2026-11-30T12:04:23.398848+00:00",
+  "wall_s": 13.852629424000042,
+  "returncode": 0,
+  "timed_out": false,
+  "error": null
+}

@@ -1,0 +1,359 @@
+{
+  "name": "Seven-task v0.15 development evaluation",
+  "datasets": [
+    {
+      "name": "ECGFiveDays",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/ECGFiveDays/ECGFiveDays_TRAIN.ts",
+        "sha256": "8e480605d6308ede53bf1f80694ec36f2b36e34ffc44e2090f5c182f44417d0f"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/ECGFiveDays/ECGFiveDays_TEST.ts",
+        "sha256": "8740d881e1992ba27e84848cac5aab2d68f5c41595a51895e4a7e25257cf07e7"
+      },
+      "reference": {
+        "score": 1.0,
+        "metric": "accuracy",
+        "methods": [
+          "Arsenal",
+          "BOSS",
+          "FreshPRINCE",
+          "H-InceptionTime",
+          "HC1",
+          "HC2",
+          "Hydra",
+          "InceptionTime",
+          "MR",
+          "MR-Hydra",
+          "MiniROCKET",
+          "MrSQM",
+          "RISE",
+          "RIST",
+          "ROCKET",
+          "STC",
+          "TDE",
+          "TS-CHIEF",
+          "cBOSS"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.freshprince",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.inceptiontime",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.multirocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.mr_hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.minirocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.rocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.stc",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "SwedishLeaf",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/SwedishLeaf/SwedishLeaf_TRAIN.ts",
+        "sha256": "e99bb629e14a421bfbc1882b98cae2c44f7e941c32e547e97c612b480d0bf5be"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/SwedishLeaf/SwedishLeaf_TEST.ts",
+        "sha256": "f9227efdfdaf8583c279c056e33fbbab7660dce4f17628b7f62c3e767ed3c58c"
+      },
+      "reference": {
+        "score": 0.9792,
+        "metric": "accuracy",
+        "methods": [
+          "Hydra",
+          "MR-Hydra",
+          "WEASEL-2"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.mr_hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.weasel2",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "CricketX",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/CricketX/CricketX_TRAIN.ts",
+        "sha256": "e5b170e5c591b90e982fa3292344f26bfa40f5ff2d785af3e02582b0b6d87eb7"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/CricketX/CricketX_TEST.ts",
+        "sha256": "27de3f355366ce93cb36c2c3a64eabe94011e94011e261403040d8751db6063b"
+      },
+      "reference": {
+        "score": 0.8487179487179487,
+        "metric": "accuracy",
+        "methods": [
+          "InceptionTime"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.inceptiontime",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "SonyAIBORobotSurface2",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/SonyAIBORobotSurface2/SonyAIBORobotSurface2_TRAIN.ts",
+        "sha256": "c34a4ebc0d5267cd8a402ae2d497a705541ce89eb6f4f8df1897cd1eb03f5cd0"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/SonyAIBORobotSurface2/SonyAIBORobotSurface2_TEST.ts",
+        "sha256": "d26fa3dba6dbef0f726c7387385ad236d928aedd94c5722b5d83b8a7334add9d"
+      },
+      "reference": {
+        "score": 0.9737670514165792,
+        "metric": "accuracy",
+        "methods": [
+          "ResNet"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.resnet",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "Meat",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/Meat/Meat_TRAIN.ts",
+        "sha256": "869616b76404b0e4b56098647e3ffbf84c20e25b8a3e24baff8939bed77e889a"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/Meat/Meat_TEST.ts",
+        "sha256": "06fe6af71bd6ac5ecd137d32df58a021e373237ebbc9e33b8d5faad9aa81b350"
+      },
+      "reference": {
+        "score": 1.0,
+        "metric": "accuracy",
+        "methods": [
+          "ResNet"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.resnet",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "WindTurbinePower",
+      "task": "regression",
+      "metric": "rmse",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/WindTurbinePower/WindTurbinePower_TRAIN.ts",
+        "sha256": "1cbc5a5e486a5faabd6bd3ebb7734a75f81a2b196a4a739d4c2cac3e7007f8f0"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/WindTurbinePower/WindTurbinePower_TEST.ts",
+        "sha256": "be1d18525f316907f1526c42d825815d393ec94102598bcd62a166ca39314e4c"
+      },
+      "reference": {
+        "score": 44.72410256838194,
+        "metric": "rmse",
+        "methods": [
+          "FreshPRINCE"
+        ],
+        "source": "doi:10.1007/s10618-024-01027-w",
+        "recipes": [
+          {
+            "pipeline_id": "regression.signal_window.raw.freshprince",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01027-w",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "NaturalGasPricesSentiment",
+      "task": "regression",
+      "metric": "rmse",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/NaturalGasPricesSentiment/NaturalGasPricesSentiment_TRAIN.ts",
+        "sha256": "d87082ecba77425584ed65b6f2c53af184d995783df7284e88464c3593f31341"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/NaturalGasPricesSentiment/NaturalGasPricesSentiment_TEST.ts",
+        "sha256": "6e0af6cbb0543dfca91374fdf9913e2edf0ca72842a567b30ba6f25c3470f95e"
+      },
+      "reference": {
+        "score": 0.0468146191302293,
+        "metric": "rmse",
+        "methods": [
+          "TSF"
+        ],
+        "source": "doi:10.1007/s10618-024-01027-w",
+        "recipes": [
+          {
+            "pipeline_id": "regression.signal_window.raw.tsf",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01027-w",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "trial_timeout_s": 60.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "folds": 3,
+        "finalists": 4,
+        "selection_tolerance": 0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "symbolic": "off",
+        "signal_backends": true,
+        "search_policy": "coverage_first",
+        "routing": "adaptive"
+      }
+    }
+  ],
+  "seeds": [
+    42
+  ],
+  "order_seed": 2026,
+  "max_concurrent_runs": 2
+}

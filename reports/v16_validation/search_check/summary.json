@@ -1,0 +1,765 @@
+{
+  "completed_at": "2026-11-30T12:05:10.244291+00:00",
+  "registered_runs": 8,
+  "successful_fits": 8,
+  "successful_evaluations": 8,
+  "failed_evaluations": 0,
+  "scope": [
+    "Two public tabular datasets; one train/test split and one fit seed.",
+    "TRAIN only for all routing, feature fitting, tuning and model selection.",
+    "Raw diabetes features: preprocessing fitted within training folds, not global dataset scaling.",
+    "All eight fits sealed before any held-out scoring. No winner replacement using TEST.",
+    "Strict accuracy mode, no symbolic or optional signal backends; one thread per worker, at most two concurrent fits.",
+    "Shortened budgets of 30/60/120 seconds exercise depth profiles; they do not benchmark default 120/600/1800-second UI presets.",
+    "Current-version shortlist/anchor/finalist breadth: quick 16/4/3, standard 32/8/5, deep 64/12/8; baseline retains v0.15 defaults.",
+    "Baseline is the actual v0.15 source. This is not reproduction of any published score.",
+    "Different budgets/depths and implementation changes preclude attribution to one isolated change.",
+    "Ordinary development comparison; no universal superiority or clinical-use claim.",
+    "Ordinary training, process and prediction failures remain in the eight-run denominator. Integrity mismatches halt the study."
+  ],
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+  "evaluation_sha256": {
+    "wisconsin__v15_30s": "285e1aae1bb3cb6bf530b7deda65bf639851a5b3564e23fa407a911d96a9291b",
+    "wisconsin__v16_quick_30s": "7bc74d8b697eda326eb4992474cf260a7d547e36e3056e1298a299e8b23dcf31",
+    "wisconsin__v16_standard_60s": "ae82c71e18931a78a67ba0750fbcc225e1fc83a29d8de88149179358e4f6eca2",
+    "wisconsin__v16_deep_120s": "3109763b43bd9679cc647dca1af9cde16a054063f1c7e032974209b147a9e32c",
+    "diabetes__v15_30s": "ec0c6cc4e1e7c8a0ba1497a5eccae0fd17d786bf9ee2779e8c3fb5d4d90c9fc7",
+    "diabetes__v16_quick_30s": "dc2ebe564251dacb8bd9df51564b40ecc56ba467b8e460b21a23e28354f52ddf",
+    "diabetes__v16_standard_60s": "ecab888bc1910f5c0217db9008058d12b4aa0101f56ad6c334e54bc27a058103",
+    "diabetes__v16_deep_120s": "8e058b055b3c52312234d7a220ad0d819bf4ab5c0af881c9bc5086f8c09889a3"
+  },
+  "rows": [
+    {
+      "job": {
+        "id": "wisconsin__v15_30s",
+        "dataset": "wisconsin",
+        "variant": "v15_30s",
+        "source": "baseline",
+        "depth": null,
+        "budget_s": 30,
+        "trial_timeout_s": 10,
+        "max_trials": 40,
+        "breadth": null
+      },
+      "status": "complete",
+      "metric": "accuracy",
+      "test_score": 0.9790209790209791,
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.raw.mlp",
+            "classification.tabular.pca.logistic"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "search": {
+        "elapsed_s": 18.90257509700041,
+        "budget_s": 30,
+        "n_trials": 40,
+        "n_completed": 40,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 16,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 139.33203125,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "unused_budget_s": 11.097424902999592,
+        "max_trials": 40,
+        "n_distinct_full_cv": 24,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 20.31364177100022,
+      "started_at": "2026-11-30T12:04:58.345234+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "d838801e85dbad34a567b49385fee320cf1193abf8ac2ac4f42b69f8a6eb93ff",
+      "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+      "predictions_sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "evaluated_at": "2026-11-30T12:04:59.267751+00:00"
+    },
+    {
+      "job": {
+        "id": "wisconsin__v16_quick_30s",
+        "dataset": "wisconsin",
+        "variant": "v16_quick_30s",
+        "source": "current",
+        "depth": "quick",
+        "budget_s": 30,
+        "trial_timeout_s": 10,
+        "max_trials": 40,
+        "breadth": {
+          "shortlist_size": 16,
+          "anchor_count": 4,
+          "finalists": 3
+        }
+      },
+      "status": "complete",
+      "metric": "accuracy",
+      "test_score": 0.9790209790209791,
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.pca.logistic",
+            "classification.tabular.raw.logistic",
+            "classification.tabular.raw.extra_trees"
+          ],
+          "weights": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "weight_configurations_evaluated": 10
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "search": {
+        "elapsed_s": 11.05542792200049,
+        "budget_s": 30,
+        "n_trials": 40,
+        "n_completed": 40,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 26,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 138.90625,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "quick",
+        "coverage_waves": 1,
+        "duplicate_proposals_reused": 4,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.4049456849998023
+          },
+          "anchor": {
+            "attempted": 4,
+            "completed": 4,
+            "elapsed_s": 1.0737757139995665
+          },
+          "challenge": {
+            "attempted": 12,
+            "completed": 12,
+            "elapsed_s": 4.146843057999831
+          },
+          "tune": {
+            "attempted": 22,
+            "completed": 22,
+            "elapsed_s": 4.156692600996394
+          },
+          "ensemble": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 0.13415734999944107
+          }
+        },
+        "unused_budget_s": 18.94457207799951,
+        "max_trials": 40,
+        "n_distinct_full_cv": 18,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 12.414970002999326,
+      "started_at": "2026-11-30T12:04:59.716501+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "fecdc5e83787ce9d61de3516b8912e51438734aa8da89abddeba8768f60e712e",
+      "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+      "predictions_sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "evaluated_at": "2026-11-30T12:05:00.669476+00:00"
+    },
+    {
+      "job": {
+        "id": "wisconsin__v16_standard_60s",
+        "dataset": "wisconsin",
+        "variant": "v16_standard_60s",
+        "source": "current",
+        "depth": "standard",
+        "budget_s": 60,
+        "trial_timeout_s": 20,
+        "max_trials": 80,
+        "breadth": {
+          "shortlist_size": 32,
+          "anchor_count": 8,
+          "finalists": 5
+        }
+      },
+      "status": "complete",
+      "metric": "accuracy",
+      "test_score": 0.9790209790209791,
+      "selected": {
+        "trial": 79,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "classification.tabular.raw.mlp",
+            "classification.tabular.pca.logistic"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 0.983568075117371,
+      "search": {
+        "elapsed_s": 24.711709311999584,
+        "budget_s": 60,
+        "n_trials": 80,
+        "n_completed": 80,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 51,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 140.390625,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "standard",
+        "coverage_waves": 2,
+        "duplicate_proposals_reused": 5,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.6289137019994087
+          },
+          "anchor": {
+            "attempted": 8,
+            "completed": 8,
+            "elapsed_s": 3.753993835000074
+          },
+          "challenge": {
+            "attempted": 24,
+            "completed": 24,
+            "elapsed_s": 9.62177258200245
+          },
+          "tune": {
+            "attempted": 46,
+            "completed": 46,
+            "elapsed_s": 9.341172378996816
+          },
+          "ensemble": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 0.07104072899983294
+          }
+        },
+        "unused_budget_s": 35.288290688000416,
+        "max_trials": 80,
+        "n_distinct_full_cv": 34,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 25.92977267599963,
+      "started_at": "2026-11-30T12:05:01.055339+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "c287cc29862f8f9128686edcd7c025da22ac868be528ec247cee8a273faf953e",
+      "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+      "predictions_sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "evaluated_at": "2026-11-30T12:05:02.232581+00:00"
+    },
+    {
+      "job": {
+        "id": "wisconsin__v16_deep_120s",
+        "dataset": "wisconsin",
+        "variant": "v16_deep_120s",
+        "source": "current",
+        "depth": "deep",
+        "budget_s": 120,
+        "trial_timeout_s": 40,
+        "max_trials": 160,
+        "breadth": {
+          "shortlist_size": 64,
+          "anchor_count": 12,
+          "finalists": 8
+        }
+      },
+      "status": "complete",
+      "metric": "accuracy",
+      "test_score": 0.9790209790209791,
+      "selected": {
+        "trial": 79,
+        "pipeline_id": "classification.tabular.raw.mlp",
+        "name": "Original inputs \u2192 Neural network",
+        "family": "mlp",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "standard",
+          "width": 32,
+          "depth": 1,
+          "alpha": 0.00031235791132932616,
+          "learning_rate_init": 0.0005155905774244559,
+          "max_iter": 250
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.mlp"
+      },
+      "cv_score": 0.9812206572769954,
+      "search": {
+        "elapsed_s": 77.67429703900052,
+        "budget_s": 120,
+        "n_trials": 159,
+        "n_completed": 159,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 140,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 141.109375,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "deep",
+        "coverage_waves": 1,
+        "duplicate_proposals_reused": 14,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.5362062859994694
+          },
+          "anchor": {
+            "attempted": 12,
+            "completed": 12,
+            "elapsed_s": 10.139025095999386
+          },
+          "challenge": {
+            "attempted": 20,
+            "completed": 20,
+            "elapsed_s": 11.60579093600063
+          },
+          "tune": {
+            "attempted": 126,
+            "completed": 126,
+            "elapsed_s": 53.91882720399917
+          }
+        },
+        "unused_budget_s": 42.32570296099948,
+        "max_trials": 160,
+        "n_distinct_full_cv": 33,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 79.01658135499929,
+      "started_at": "2026-11-30T12:05:02.645197+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "65b156d8ce9d4678b394e8ca91d228693a10fbf3360b76f6da9fda15709a7212",
+      "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+      "predictions_sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "evaluated_at": "2026-11-30T12:05:03.746604+00:00"
+    },
+    {
+      "job": {
+        "id": "diabetes__v15_30s",
+        "dataset": "diabetes",
+        "variant": "v15_30s",
+        "source": "baseline",
+        "depth": null,
+        "budget_s": 30,
+        "trial_timeout_s": 10,
+        "max_trials": 40,
+        "breadth": null
+      },
+      "status": "complete",
+      "metric": "rmse",
+      "test_score": 54.40796030777949,
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.pca.huber",
+            "regression.tabular.pca.ridge"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 56.01214396162997,
+      "search": {
+        "elapsed_s": 7.699686595999992,
+        "budget_s": 30,
+        "n_trials": 40,
+        "n_completed": 40,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 16,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 151.7265625,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "unused_budget_s": 22.300313404000008,
+        "max_trials": 40,
+        "n_distinct_full_cv": 24,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 9.125580118000471,
+      "started_at": "2026-11-30T12:05:04.153061+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "183838e338a14ceca603307d29d2dded639559805d3588363b689012ae0f5fda",
+      "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+      "predictions_sha256": "ac08da0e8fe83e721977d13dd15312b528477c5719d2afbb25e13974256d82a9",
+      "evaluated_at": "2026-11-30T12:05:05.217570+00:00"
+    },
+    {
+      "job": {
+        "id": "diabetes__v16_quick_30s",
+        "dataset": "diabetes",
+        "variant": "v16_quick_30s",
+        "source": "current",
+        "depth": "quick",
+        "budget_s": 30,
+        "trial_timeout_s": 10,
+        "max_trials": 40,
+        "breadth": {
+          "shortlist_size": 16,
+          "anchor_count": 4,
+          "finalists": 3
+        }
+      },
+      "status": "complete",
+      "metric": "rmse",
+      "test_score": 54.60783332189827,
+      "selected": {
+        "trial": 39,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.pca.ridge",
+            "regression.tabular.raw.elastic_net"
+          ],
+          "weights": [
+            0.75,
+            0.25
+          ],
+          "weight_configurations_evaluated": 10
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 56.02785711626044,
+      "search": {
+        "elapsed_s": 5.606810868000139,
+        "budget_s": 30,
+        "n_trials": 40,
+        "n_completed": 40,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 34,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 138.67578125,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "quick",
+        "coverage_waves": 1,
+        "duplicate_proposals_reused": 12,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.2023388759998852
+          },
+          "anchor": {
+            "attempted": 4,
+            "completed": 4,
+            "elapsed_s": 0.7675640530005694
+          },
+          "challenge": {
+            "attempted": 12,
+            "completed": 12,
+            "elapsed_s": 2.376752157003466
+          },
+          "tune": {
+            "attempted": 22,
+            "completed": 22,
+            "elapsed_s": 1.113353749997259
+          },
+          "ensemble": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 0.056741217999842775
+          }
+        },
+        "unused_budget_s": 24.39318913199986,
+        "max_trials": 40,
+        "n_distinct_full_cv": 18,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 6.784466225999495,
+      "started_at": "2026-11-30T12:05:05.651366+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "8934e6f079fca03ac9bdffe6fd223d5aa82a261dfea3881305bc543a01df0130",
+      "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+      "predictions_sha256": "151507c3017ceab2406e4f3255a3dc7f144d8eafb498e88e6a257c2bf500506a",
+      "evaluated_at": "2026-11-30T12:05:06.761270+00:00"
+    },
+    {
+      "job": {
+        "id": "diabetes__v16_standard_60s",
+        "dataset": "diabetes",
+        "variant": "v16_standard_60s",
+        "source": "current",
+        "depth": "standard",
+        "budget_s": 60,
+        "trial_timeout_s": 20,
+        "max_trials": 80,
+        "breadth": {
+          "shortlist_size": 32,
+          "anchor_count": 8,
+          "finalists": 5
+        }
+      },
+      "status": "complete",
+      "metric": "rmse",
+      "test_score": 54.55878932643379,
+      "selected": {
+        "trial": 74,
+        "pipeline_id": "regression.tabular.pca.ridge",
+        "name": "Principal components \u2192 Ridge regression",
+        "family": "ridge",
+        "representation": "pca",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "pca_variance": 0.9,
+          "alpha": 0.16791891356492192
+        },
+        "seed": 42,
+        "id": "regression.tabular.pca.ridge"
+      },
+      "cv_score": 56.039128037512576,
+      "search": {
+        "elapsed_s": 11.764904313999978,
+        "budget_s": 60,
+        "n_trials": 79,
+        "n_completed": 79,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 58,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 153.05859375,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "standard",
+        "coverage_waves": 2,
+        "duplicate_proposals_reused": 12,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.5073712929997782
+          },
+          "anchor": {
+            "attempted": 8,
+            "completed": 8,
+            "elapsed_s": 1.7407408170001872
+          },
+          "challenge": {
+            "attempted": 24,
+            "completed": 24,
+            "elapsed_s": 5.794694242998048
+          },
+          "tune": {
+            "attempted": 46,
+            "completed": 46,
+            "elapsed_s": 2.527850653000314
+          }
+        },
+        "unused_budget_s": 48.23509568600002,
+        "max_trials": 80,
+        "n_distinct_full_cv": 33,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 13.181661061999876,
+      "started_at": "2026-11-30T12:05:07.185831+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "42074f736546a47bdecdca792dffe80ed4a8f171d99700b668c1d96be9bd3196",
+      "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+      "predictions_sha256": "4b32276799b5b9f7eba3faa59dd15fd168f618a3ba90708c61401bcdeed8b2f3",
+      "evaluated_at": "2026-11-30T12:05:08.387077+00:00"
+    },
+    {
+      "job": {
+        "id": "diabetes__v16_deep_120s",
+        "dataset": "diabetes",
+        "variant": "v16_deep_120s",
+        "source": "current",
+        "depth": "deep",
+        "budget_s": 120,
+        "trial_timeout_s": 40,
+        "max_trials": 160,
+        "breadth": {
+          "shortlist_size": 64,
+          "anchor_count": 12,
+          "finalists": 8
+        }
+      },
+      "status": "complete",
+      "metric": "rmse",
+      "test_score": 54.94698439760579,
+      "selected": {
+        "trial": 159,
+        "pipeline_id": "ensemble.convex_oof",
+        "name": "Complementary model ensemble",
+        "family": "ensemble",
+        "representation": "combined",
+        "backend": "sklearn",
+        "params": {
+          "members": [
+            "regression.tabular.raw.spline_ridge",
+            "regression.tabular.pca.ridge"
+          ],
+          "weights": [
+            0.5,
+            0.5
+          ],
+          "weight_configurations_evaluated": 19
+        },
+        "seed": 42,
+        "id": "ensemble.convex_oof"
+      },
+      "cv_score": 55.05650476632466,
+      "search": {
+        "elapsed_s": 32.45793450600013,
+        "budget_s": 120,
+        "n_trials": 160,
+        "n_completed": 160,
+        "n_failed": 0,
+        "n_screened": 0,
+        "optuna_trials": 148,
+        "worker_starts": 1,
+        "peak_worker_tree_rss_mb": 171.140625,
+        "memory_limit_mb": 2048,
+        "policy": "coverage_first",
+        "stop_reason": "trial_limit",
+        "depth": "deep",
+        "coverage_waves": 2,
+        "duplicate_proposals_reused": 28,
+        "stages": {
+          "baseline": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 1.596262852000109
+          },
+          "anchor": {
+            "attempted": 12,
+            "completed": 12,
+            "elapsed_s": 4.329390496000087
+          },
+          "challenge": {
+            "attempted": 26,
+            "completed": 26,
+            "elapsed_s": 8.422640853998928
+          },
+          "tune": {
+            "attempted": 120,
+            "completed": 120,
+            "elapsed_s": 17.655509663003613
+          },
+          "ensemble": {
+            "attempted": 1,
+            "completed": 1,
+            "elapsed_s": 0.04500171899962879
+          }
+        },
+        "unused_budget_s": 87.54206549399987,
+        "max_trials": 160,
+        "n_distinct_full_cv": 40,
+        "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+        "cleanup_and_reporting_seconds_included": false,
+        "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+      },
+      "training_wall_s": 34.05112452399953,
+      "started_at": "2026-11-30T12:05:08.883559+00:00",
+      "model_refitted": false,
+      "winner_changed": false,
+      "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+      "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+      "fit_sha256": "e5f3f0d49192077e83f9a0454bbaca99f7f2b949a1f909fa35c9e2cf86f71d08",
+      "test_sha256": "0f8806a6eb3761daec3a41c611198b14b08229ac8ab9aeb6bf53bede1c950905",
+      "predictions_sha256": "1a39a43b8d80bff310e40bcdaa9ee02bd792f9e662afc845f46baf73ec152a05",
+      "evaluated_at": "2026-11-30T12:05:09.813219+00:00"
+    }
+  ]
+}

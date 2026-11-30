@@ -1,0 +1,44 @@
+{
+  "dataset": "UCR/UEA ECG200",
+  "data_source": "https://doi.org/10.5281/zenodo.11186675",
+  "protocol": "Search and selection used only official 100 training series; official 100 test series evaluated once on selected model.",
+  "train_size": 100,
+  "test_size": 100,
+  "train_classes": {
+    "-1": 31,
+    "1": 69
+  },
+  "selected": "decision_tree",
+  "backend": "sklearn",
+  "view": "timefreq",
+  "validation_error": 0.15476190476190477,
+  "selection_status": "FEASIBLE_MODEL_SELECTED",
+  "test_metrics": {
+    "accuracy": 0.65,
+    "balanced_accuracy": 0.6171875,
+    "precision_macro": 0.6186813186813187,
+    "recall_macro": 0.6171875,
+    "f1_macro": 0.6178622120318812
+  },
+  "confusion_labels": [
+    "-1",
+    "1"
+  ],
+  "test_confusion_matrix": [
+    [
+      18,
+      18
+    ],
+    [
+      17,
+      47
+    ]
+  ],
+  "limitation": "The archive provides no patient identifiers here; this is not evidence of independent patients, external clinical validation, or clinically safe performance. This public test set can be overused.",
+  "training_majority_label": "1",
+  "majority_baseline_test_metrics": {
+    "accuracy": 0.64,
+    "balanced_accuracy": 0.5
+  },
+  "baseline_timing_note": "The simple majority baseline was added after the selected model test result was inspected; it was not used to choose the model."
+}

@@ -1,0 +1,130 @@
+{
+  "selected": "PySR ((x0 * -0.19999999) + (((x0 * x0) * 0.5) - x0)) + 2.0",
+  "backend": "pysr",
+  "view": "raw",
+  "selected_equation": "((x0 * -0.19999999) + (((x0 * x0) * 0.5) - x0)) + 2.0",
+  "validation_error": 1.136520964075768e-08,
+  "test_error": 1.2304645888845583e-08,
+  "test_secondary": 1.0819016586320156e-08,
+  "missing_values": {
+    "method": "reject",
+    "imputation_enabled": false,
+    "test_rows_with_missing_fraction": 0.0,
+    "range_comparison": "Only observed values are compared with training ranges."
+  },
+  "training_input_min": [
+    -1.996320843556537
+  ],
+  "training_input_max": [
+    1.955444102476077
+  ],
+  "test_outside_training_range_fraction": 0.06666666666666667,
+  "metric": "RMSE (lower better)",
+  "test_secondary_metric": "MAE",
+  "latency_ms_per_sample_batched": 0.0013592333333333334,
+  "serialized_model_kb": 0.7158203125,
+  "complexity_proxy": 13.0,
+  "n_candidates": 12,
+  "n_pareto": 6,
+  "n_test": 30,
+  "errors_and_skips": [],
+  "auto_view_analysis": {
+    "reason": "Representations explicitly provided",
+    "input_kind": "auto"
+  },
+  "effective_views": [
+    "raw"
+  ],
+  "adaptive_runs": [],
+  "symbolic_runs": [
+    {
+      "view": "raw",
+      "seed": 42,
+      "status": "COMPLETED",
+      "operator_preset": "polynomial",
+      "maxsize": 15,
+      "n_candidates": 6,
+      "best_validation_error": 7.31763679313383e-08,
+      "best_equation": "((((x0 * 0.50000006) + -0.2) * x0) + 1.9999999) - x0",
+      "search_and_profile_s": 12.429073673999937
+    },
+    {
+      "view": "raw",
+      "seed": 10015,
+      "status": "COMPLETED",
+      "operator_preset": "polynomial",
+      "maxsize": 15,
+      "n_candidates": 6,
+      "best_validation_error": 1.136520964075768e-08,
+      "best_equation": "((x0 * -0.19999999) + (((x0 * x0) * 0.5) - x0)) + 2.0",
+      "search_and_profile_s": 0.3941240760000255
+    }
+  ],
+  "selection_status": "FEASIBLE_MODEL_SELECTED",
+  "selected_violations": [],
+  "selection_policy": "best_accuracy",
+  "n_feasible": 12,
+  "accuracy_slack_relative": 0.05,
+  "requirements": {
+    "max_validation_error": null,
+    "min_balanced_accuracy": null,
+    "min_accuracy": null,
+    "min_sensitivity": null,
+    "min_specificity": null,
+    "max_latency_ms": null,
+    "max_model_kb": null,
+    "max_training_seconds": null
+  },
+  "test_metrics": {
+    "rmse": 1.2304645888845583e-08,
+    "mae": 1.0819016586320156e-08,
+    "r2": 0.9999999999999999
+  },
+  "test_confidence_intervals": {
+    "status": "not applicable"
+  },
+  "splits": {
+    "train_rows": 90,
+    "validation_rows": 30,
+    "test_rows": 30,
+    "group_independent": false,
+    "seed": 42,
+    "split_strategy": "random",
+    "embargo_rows": 0,
+    "scoring_unit": "row (not patient aggregate)",
+    "group_warning": "No groups supplied; independent rows assumed."
+  },
+  "ground_truth_formula": null,
+  "selected_complexity": {
+    "model_type": "SympyEquation",
+    "n_train": 90,
+    "n_raw_features": 1,
+    "estimated_transformed_features": 1,
+    "feature_time_big_o": "O(d)",
+    "feature_assumptions": "Pass through d input values; no frequency transform.",
+    "model_predict_big_o_per_sample": "O(e)",
+    "model_train_big_o": "heuristic / budget-dependent",
+    "predict_total_big_o_per_sample": "O(d) + O(e)",
+    "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+    "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+    "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+    "expression": "-x0 + x0*(-0.19999999) + x0*x0*0.5 + 2.0",
+    "symbolic_ops": 6,
+    "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+    "operation_estimate": 6,
+    "operation_unit": "symbolic operations (unequal cost)"
+  },
+  "selected_latency": {
+    "single_p50_ms": 0.043352,
+    "single_p95_ms": 0.09138179999999999,
+    "batch_p50_ms": 0.040777,
+    "batch_p95_ms": 0.0431792,
+    "batch_size": 30,
+    "batch_per_row_ms": 0.0013592333333333334
+  },
+  "selected_configuration": "SympyEquation(expression=-x0 + x0*(-0.19999999) + x0*x0*0.5 + 2.0, n_features=1)",
+  "best_validation_error": 1.136520964075768e-08,
+  "candidate_failures_and_skips": [],
+  "test_goal_met": null,
+  "test_requirement_results": {}
+}

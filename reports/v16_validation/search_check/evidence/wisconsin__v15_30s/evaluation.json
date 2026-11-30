@@ -1,0 +1,68 @@
+{
+  "job": {
+    "id": "wisconsin__v15_30s",
+    "dataset": "wisconsin",
+    "variant": "v15_30s",
+    "source": "baseline",
+    "depth": null,
+    "budget_s": 30,
+    "trial_timeout_s": 10,
+    "max_trials": 40,
+    "breadth": null
+  },
+  "status": "complete",
+  "metric": "accuracy",
+  "test_score": 0.9790209790209791,
+  "selected": {
+    "trial": 39,
+    "pipeline_id": "ensemble.convex_oof",
+    "name": "Complementary model ensemble",
+    "family": "ensemble",
+    "representation": "combined",
+    "backend": "sklearn",
+    "params": {
+      "members": [
+        "classification.tabular.raw.mlp",
+        "classification.tabular.pca.logistic"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ],
+      "weight_configurations_evaluated": 19
+    },
+    "seed": 42,
+    "id": "ensemble.convex_oof"
+  },
+  "cv_score": 0.983568075117371,
+  "search": {
+    "elapsed_s": 18.90257509700041,
+    "budget_s": 30,
+    "n_trials": 40,
+    "n_completed": 40,
+    "n_failed": 0,
+    "n_screened": 0,
+    "optuna_trials": 16,
+    "worker_starts": 1,
+    "peak_worker_tree_rss_mb": 139.33203125,
+    "memory_limit_mb": 2048,
+    "policy": "coverage_first",
+    "stop_reason": "trial_limit",
+    "unused_budget_s": 11.097424902999592,
+    "max_trials": 40,
+    "n_distinct_full_cv": 24,
+    "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+    "cleanup_and_reporting_seconds_included": false,
+    "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+  },
+  "training_wall_s": 20.31364177100022,
+  "started_at": "2026-11-30T12:04:58.345234+00:00",
+  "model_refitted": false,
+  "winner_changed": false,
+  "protocol_sha256": "b1de986ae6403415532c66e1f4c67f967aa29ad3a5288062bf05a72d933fef89",
+  "seal_sha256": "e09900215a3d632e077d7aab86a9961a8b5fcc12ac30c95b347b425701939ba1",
+  "fit_sha256": "d838801e85dbad34a567b49385fee320cf1193abf8ac2ac4f42b69f8a6eb93ff",
+  "test_sha256": "c565cfabe66624f3764f7e63995e7010017fd88b27409aebcfd3288cd0942e9d",
+  "predictions_sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+  "evaluated_at": "2026-11-30T12:04:59.267751+00:00"
+}

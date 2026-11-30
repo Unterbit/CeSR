@@ -1,0 +1,21 @@
+[
+  {
+    "view": "raw",
+    "search_wall_s": 1.5036064230002921,
+    "requested_trials": 10,
+    "completed_trials": 10,
+    "families_available": [
+      "ridge",
+      "elastic_net",
+      "polynomial_ridge",
+      "decision_tree",
+      "random_forest",
+      "extra_trees",
+      "hist_gradient_boosting",
+      "gradient_boosting",
+      "knn",
+      "svr",
+      "mlp"
+    ]
+  }
+]

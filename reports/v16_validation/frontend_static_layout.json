@@ -1,0 +1,154 @@
+{
+  "kind": "static_layout_review",
+  "browser_verified": false,
+  "renderer": "WeasyPrint 70",
+  "adaptations": [
+    "Media-width rules flattened at declared width",
+    "Page-height analogue for viewport units",
+    "Closed details use browser-equivalent visibility",
+    "Toasts suppressed to inspect persistent layout",
+    "Inline chart SVG carries matching CSS explicitly"
+  ],
+  "limitations": [
+    "No live browser or layout-engine verification",
+    "No animation, hover, touch, scrolling or focus-ring rendering verified",
+    "Paged output does not reproduce fixed or sticky browser positioning",
+    "Glows and gradient-clipped text use renderer fallbacks",
+    "Native form controls, range thumbs, flex layout and viewport dimensions can differ from a browser."
+  ],
+  "views": [
+    {
+      "view": "initial",
+      "width": 1440,
+      "static_page_height": 1180,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "priorities",
+      "width": 1440,
+      "static_page_height": 2100,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "training_preferences",
+      "width": 1440,
+      "static_page_height": 1450,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "completed_result",
+      "width": 1440,
+      "static_page_height": 2500,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "search_audit",
+      "width": 1440,
+      "static_page_height": 2400,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "training_details",
+      "width": 1440,
+      "static_page_height": 1800,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "evaluation",
+      "width": 1440,
+      "static_page_height": 2200,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "predictions",
+      "width": 1440,
+      "static_page_height": 1200,
+      "pdf_pages": 4,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "experiments",
+      "width": 1440,
+      "static_page_height": 1000,
+      "pdf_pages": 1,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "public_studies",
+      "width": 1440,
+      "static_page_height": 2500,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "guide",
+      "width": 1440,
+      "static_page_height": 1300,
+      "pdf_pages": 1,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "initial",
+      "width": 390,
+      "static_page_height": 1750,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "priorities",
+      "width": 390,
+      "static_page_height": 3300,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    },
+    {
+      "view": "completed_result",
+      "width": 390,
+      "static_page_height": 3200,
+      "pdf_pages": 2,
+      "scope": "Static HTML/CSS layout approximation. No live browser, JavaScript, hover, or animation claim.",
+      "visually_inspected": true,
+      "inspection_scope": "First static page, with larger views also inspected as reduced previews or contact-sheet panels; no browser or animation verification."
+    }
+  ],
+  "scope": "Internal static HTML/CSS layout inspection of serialized DOM states at desktop and phone widths. Not a live-browser, animation or touch test. Private renders are not shipped.",
+  "source_sha256": {
+    "static/index.html": "ca7b00577b20865ba0a123eb43ea288e6e758e2ee530e0bae1e10dda54389583",
+    "static/style.css": "b50980430e03a228f0a8c371d211b5f7c7fb7ef273857c0e35a87b926aa930e4",
+    "static/app.js": "06218ec9cd1628701f2bdf069ecff4dadb7c82f91fea69716b9bbbebf9e2b047",
+    "static/mark.svg": "7e379a50ad0fcc0fe3829309bba81ce624dbe84312568e097480877e8de6354f"
+  }
+}

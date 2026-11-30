@@ -1,0 +1,13 @@
+# CeSR v0.9 validation
+
+Environment: Linux, Python 3.12, scikit-learn 1.8, Optuna 4.9, PySR 2.7.2, Julia 1.13.4 and Streamlit 1.67. Windows installation and batch files have not been run here.
+
+- Full default test suite: **63 passed, 3 deselected** before the final missing-target/group and infinite-label validation tests were added. The final focused v0.9 suite passed all 7 tests. The broader workbench, scientific-integrity, GUI and prior CeSR subset passed 35 tests. These counts overlap and are not additive.
+- Ranking tests checked validation-error direction, stable ties, duplicate names distinguished by ID, unavailable measurements excluded only from their own ranking, and feasibility flags. Rankings use validation error and contain no test metrics. The original user-supplied ranking source and README remain in the package.
+- Imputation tests checked that medians derive from training data, that inner folds cannot use their validation rows to fit medians, saved predictions match the trained model, all-missing training features fail, and signal-window imputation is rejected. A separate test confirmed missing targets and group IDs fail clearly.
+- A real PySR/Julia quadratic search passed and exported a working model. A separate real PySR run with missing numeric features completed five candidates and the loaded model reproduced its in-memory test predictions. Symbolic baseline's inner holdout fits its own imputation before final training; FLAML is skipped for missing training values because it cannot safely fit the imputer inside its internal split.
+- The Streamlit dashboard ran a candidate search and showed the independent ranking expander with no app errors in an automated interface check. The source upload identity also includes a content hash, so a changed CSV with the same name, dimensions and columns invalidates the previous dashboard result.
+- A synthetic missing-data goal run produced a fitted model and prediction CSV. The requested 80% validation accuracy was not achieved; CeSR marked `NO_FEASIBLE_MODEL` and rankings labeled the diagnostic model as infeasible. Its data and report are in `examples/v09_missing_demo`. This is a functionality check, not evidence of real-world or clinical performance.
+- Python editable installation completed with the standalone `rank_metrics` module included.
+
+Median imputation is opt-in, tabular and raw-feature only. Rankings do not use test scores and do not create a combined recommendation. Model sizes are joblib pipeline KiB, not peak RAM or operations. Search budgets, hardware timing, distribution shift, and uncertainty still limit what can be concluded from any model comparison.

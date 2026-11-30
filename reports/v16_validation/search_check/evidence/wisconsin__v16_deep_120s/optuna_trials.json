@@ -1,0 +1,2522 @@
+[
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 1.0,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.8,
+      "classification.tabular.pca.logistic:C": 97.69008350819996,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.0013356325699924957,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.9,
+      "classification.tabular.pca.logistic:C": 41.52957530239108,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.38482796059234814,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 117.5521765700851,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.99,
+      "classification.tabular.pca.logistic:C": 0.272553760841381,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.954225352112676,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.99,
+      "classification.tabular.pca.logistic:C": 0.30306694491578406,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.954225352112676,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.8,
+      "classification.tabular.pca.logistic:C": 0.0010500493873224531,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.9,
+      "classification.tabular.pca.logistic:C": 4.276453952588966,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 998.0577991386892,
+      "classification.tabular.pca.logistic:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.20272939267955675,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.8708920187793426,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "robust",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 0.019050178969441015,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.8380281690140845,
+      "1": -0.8732394366197183,
+      "2": -0.8708920187793426
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.logistic",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9741784037558685,
+    "params": {
+      "classification.tabular.pca.logistic:scaler": "standard",
+      "classification.tabular.pca.logistic:pca_variance": 0.95,
+      "classification.tabular.pca.logistic:C": 4.601683177135593,
+      "classification.tabular.pca.logistic:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9929577464788732,
+      "1": -0.9823943661971831,
+      "2": -0.9741784037558685
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.001,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.001
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 128,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 5.144600991382079e-06,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00666855296223117
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9683098591549296,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9788732394366196,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.005876177300547613,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0003037323348374349
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9753521126760564,
+      "2": -0.9788732394366196
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 4.695205857457334e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00364829183660522
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.08699937782955834,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00698233502337038
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.008081847406499077,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.001645872601994417
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9366197183098591,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 16,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.6476536783928876,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00021165280223308657
+    },
+    "intermediate_values": {
+      "0": -0.9295774647887324,
+      "1": -0.9401408450704225,
+      "2": -0.9366197183098591
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9389671361502346,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 16,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 1.0172155107140641e-06,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00024142959518860718
+    },
+    "intermediate_values": {
+      "0": -0.9366197183098591,
+      "1": -0.9436619718309859,
+      "2": -0.9389671361502346
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.00030498793532822513,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0006719686982735248
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 128,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.01352366333622355,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0005297366324006571
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.5307964034130754,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0023295674643208316
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9812206572769954,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.00031235791132932616,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0005155905774244559
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9788732394366197,
+      "2": -0.9812206572769954
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.0006454710074289596,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00038451454481092757
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 5.028092307162199e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0003709799106479777
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 14,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.007163197197429182,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0009082961551015258
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 15,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.00013835267180545638,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00037323185140394335
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 16,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 128,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.001741344340068532,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0013357550438775063
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 17,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 16,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.03484662739266246,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0004868847081791762
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 18,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 1.0827599077971304e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0003004047009728467
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 19,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.002962904637345771,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0006869906304675229
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 20,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.04605129903800577,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0002059488207173807
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9507042253521126,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 21,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.0003314144045861506,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0006646750304163061
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 22,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 0.0001715366390771942,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0007888494825922676
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 23,
+    "state": "COMPLETE",
+    "value": -0.9812206572769954,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 2.6100049658687062e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0005268213650233427
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9788732394366197,
+      "2": -0.9812206572769954
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 24,
+    "state": "COMPLETE",
+    "value": -0.9788732394366196,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 32,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 1.1956397922118974e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00044708450362629447
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.9788732394366196
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 25,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "standard",
+      "classification.tabular.raw.mlp:width": 64,
+      "classification.tabular.raw.mlp:depth": 1,
+      "classification.tabular.raw.mlp:alpha": 5.36154293723644e-05,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.0011778871596041733
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.mlp",
+    "number": 26,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.raw.mlp:scaler": "robust",
+      "classification.tabular.raw.mlp:width": 128,
+      "classification.tabular.raw.mlp:depth": 2,
+      "classification.tabular.raw.mlp:alpha": 0.002874363337109242,
+      "classification.tabular.raw.mlp:learning_rate_init": 0.00026300648195488316
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9683098591549296,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 1.0,
+      "classification.tabular.raw.rbf_svm:gamma": 0.02137220246201756,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.971830985915493,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 1.5889055034836956,
+      "classification.tabular.raw.rbf_svm:gamma": 0.006123161161710601,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 712.2661590485785,
+      "classification.tabular.raw.rbf_svm:gamma": 0.05366848610356504,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9577464788732395,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.6338028169014085,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 0.04835110848139258,
+      "classification.tabular.raw.rbf_svm:gamma": 0.1410660783956812,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6338028169014085,
+      "1": -0.6302816901408451,
+      "2": -0.6338028169014085
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.92018779342723,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 103.39756073110759,
+      "classification.tabular.raw.rbf_svm:gamma": 0.1845117167676143,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9225352112676056,
+      "1": -0.9190140845070423,
+      "2": -0.92018779342723
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9647887323943664,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 360.11741205288774,
+      "classification.tabular.raw.rbf_svm:gamma": 0.00033206945707872453,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9647887323943662,
+      "2": -0.9647887323943664
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 0.0017240917895042466,
+      "classification.tabular.raw.rbf_svm:gamma": 9.525495288093797,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 2.6258617506887507,
+      "classification.tabular.raw.rbf_svm:gamma": 1.6366309391594147e-05,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 2.855776607030884,
+      "classification.tabular.raw.rbf_svm:gamma": 4.228985155092497,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.6267605633802817,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 0.02342372208060483,
+      "classification.tabular.raw.rbf_svm:gamma": 0.000985270327084263,
+      "classification.tabular.raw.rbf_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.6267605633802817,
+      "1": -0.6267605633802817,
+      "2": -0.6267605633802817
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9413145539906104,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "standard",
+      "classification.tabular.raw.rbf_svm:C": 25.882482550882642,
+      "classification.tabular.raw.rbf_svm:gamma": 1.1091305009459888e-05,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9295774647887324,
+      "1": -0.9436619718309859,
+      "2": -0.9413145539906104
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 0.6954248452988206,
+      "classification.tabular.raw.rbf_svm:gamma": 0.00843418215824268,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9413145539906104,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 0.1594668661456156,
+      "classification.tabular.raw.rbf_svm:gamma": 0.010928778920401882,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9471830985915493,
+      "2": -0.9413145539906104
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.rbf_svm",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9272300469483569,
+    "params": {
+      "classification.tabular.raw.rbf_svm:scaler": "robust",
+      "classification.tabular.raw.rbf_svm:C": 0.3639249349242325,
+      "classification.tabular.raw.rbf_svm:gamma": 0.0007837002166639352,
+      "classification.tabular.raw.rbf_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9154929577464789,
+      "1": -0.9330985915492958,
+      "2": -0.9272300469483569
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 1.0,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.9,
+      "classification.tabular.pca.linear_svm:C": 19.86365159241401,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.8,
+      "classification.tabular.pca.linear_svm:C": 0.013143234311342646,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9436619718309859,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.99,
+      "classification.tabular.pca.linear_svm:C": 440.14811747525624,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9436619718309859
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.8,
+      "classification.tabular.pca.linear_svm:C": 5.785792498419408,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 31.65869412536411,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9741784037558686,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.010325024145108474,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9741784037558686
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.0014006988370297128,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.99,
+      "classification.tabular.pca.linear_svm:C": 0.10726291669167226,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "standard",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.9,
+      "classification.tabular.pca.linear_svm:C": 710.2065787418736,
+      "classification.tabular.pca.linear_svm:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9765258215962441,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.12837632119252715,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.971830985915493,
+      "2": -0.9765258215962441
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.05353141943943332,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9295774647887324,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.0010613438074823826,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9084507042253521,
+      "1": -0.9190140845070423,
+      "2": -0.9295774647887324
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.linear_svm",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9788732394366196,
+    "params": {
+      "classification.tabular.pca.linear_svm:scaler": "robust",
+      "classification.tabular.pca.linear_svm:pca_variance": 0.95,
+      "classification.tabular.pca.linear_svm:C": 0.3145548107004368,
+      "classification.tabular.pca.linear_svm:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9753521126760564,
+      "2": -0.9788732394366196
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 256,
+      "classification.tabular.raw.extra_trees:max_depth": null,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 1.0,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 256,
+      "classification.tabular.raw.extra_trees:max_depth": 16,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 128,
+      "classification.tabular.raw.extra_trees:max_depth": 16,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 4,
+      "classification.tabular.raw.extra_trees:max_features": 0.5,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 256,
+      "classification.tabular.raw.extra_trees:max_depth": 16,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 128,
+      "classification.tabular.raw.extra_trees:max_depth": 4,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 1,
+      "classification.tabular.raw.extra_trees:max_features": 1.0,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9612676056338028,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 128,
+      "classification.tabular.raw.extra_trees:max_depth": 8,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9647887323943662,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": 8,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9647887323943662,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": 8,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.5,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": 8,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 8,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": null,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9647887323943662,
+      "2": -0.9694835680751174
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": 4,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 8,
+      "classification.tabular.raw.extra_trees:max_features": 0.5,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9612676056338028,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": null,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": null,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.extra_trees",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9694835680751174,
+    "params": {
+      "classification.tabular.raw.extra_trees:n_estimators": 64,
+      "classification.tabular.raw.extra_trees:max_depth": 8,
+      "classification.tabular.raw.extra_trees:min_samples_leaf": 2,
+      "classification.tabular.raw.extra_trees:max_features": 0.75,
+      "classification.tabular.raw.extra_trees:class_weight": "balanced"
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.08,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 5,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 31,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.01,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.954225352112676,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.948356807511737,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.1664528458054729,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 2,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 31,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.022704224175650108,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9366197183098591,
+      "2": -0.948356807511737
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9413145539906104,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.2145674384394427,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 2,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 31,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 3.8098425020331954e-06,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9436619718309859,
+      "2": -0.9413145539906104
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.04818496789130329,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 10,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 15,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.007349852149524775,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.22198739175360332,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 20,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 15,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.11693539392776224,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.031201040657609338,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 20,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 31,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 8.882784523114832e-05,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9507042253521126,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.07346854716550465,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 5,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 80,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 63,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 4.866278549474898,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9577464788732395,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.02027086828461304,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 5,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 7,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.00025635153164057383,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.1000375248888939,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 5,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 7,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 3.0521130063824824,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.955399061032864,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.12248271745351412,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 10,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 80,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 63,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 1.13439586673474e-06,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9507042253521127,
+      "2": -0.955399061032864
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.054027313506356894,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 5,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 31,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.0004936395549055369,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9436619718309859,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.05274676520926924,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 10,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 15,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.0225338227116681,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9471830985915493,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.04130608567650848,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 10,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 160,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 15,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.0036885713065377282,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.954225352112676,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.hist_gradient_boosting",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {
+      "classification.tabular.raw.hist_gradient_boosting:learning_rate": 0.07176197450027479,
+      "classification.tabular.raw.hist_gradient_boosting:min_samples_leaf": 10,
+      "classification.tabular.raw.hist_gradient_boosting:max_iter": 320,
+      "classification.tabular.raw.hist_gradient_boosting:max_leaf_nodes": 15,
+      "classification.tabular.raw.hist_gradient_boosting:l2_regularization": 0.368292185803037,
+      "classification.tabular.raw.hist_gradient_boosting:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9507042253521127,
+      "2": -0.9577464788732395
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.95,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 0.5,
+      "classification.tabular.pca.adaboost:max_depth": 1
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.8,
+      "classification.tabular.pca.adaboost:n_estimators": 128,
+      "classification.tabular.pca.adaboost:learning_rate": 0.5138237005028103,
+      "classification.tabular.pca.adaboost:max_depth": 1
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9248826291079811,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.8,
+      "classification.tabular.pca.adaboost:n_estimators": 64,
+      "classification.tabular.pca.adaboost:learning_rate": 0.03980193135554225,
+      "classification.tabular.pca.adaboost:max_depth": 2
+    },
+    "intermediate_values": {
+      "0": -0.9295774647887324,
+      "1": -0.9225352112676056,
+      "2": -0.9248826291079811
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.99,
+      "classification.tabular.pca.adaboost:n_estimators": 128,
+      "classification.tabular.pca.adaboost:learning_rate": 0.6742732228786379,
+      "classification.tabular.pca.adaboost:max_depth": 1
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9612676056338028,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.903755868544601,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.95,
+      "classification.tabular.pca.adaboost:n_estimators": 128,
+      "classification.tabular.pca.adaboost:learning_rate": 0.029608543458525413,
+      "classification.tabular.pca.adaboost:max_depth": 1
+    },
+    "intermediate_values": {
+      "0": -0.9084507042253521,
+      "1": -0.9014084507042254,
+      "2": -0.903755868544601
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9248826291079811,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.9,
+      "classification.tabular.pca.adaboost:n_estimators": 64,
+      "classification.tabular.pca.adaboost:learning_rate": 0.03262985372523611,
+      "classification.tabular.pca.adaboost:max_depth": 5
+    },
+    "intermediate_values": {
+      "0": -0.9154929577464789,
+      "1": -0.9225352112676056,
+      "2": -0.9248826291079811
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.95,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 0.22786353915516885,
+      "classification.tabular.pca.adaboost:max_depth": 3
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9366197183098591,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.95,
+      "classification.tabular.pca.adaboost:n_estimators": 32,
+      "classification.tabular.pca.adaboost:learning_rate": 0.1456673938400494,
+      "classification.tabular.pca.adaboost:max_depth": 2
+    },
+    "intermediate_values": {
+      "0": -0.9366197183098591,
+      "1": -0.9366197183098591,
+      "2": -0.9366197183098591
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.9,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 1.4558810357656589,
+      "classification.tabular.pca.adaboost:max_depth": 3
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9366197183098591,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.99,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 0.09498792027927193,
+      "classification.tabular.pca.adaboost:max_depth": 1
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9401408450704225,
+      "2": -0.9366197183098591
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9154929577464789,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.95,
+      "classification.tabular.pca.adaboost:n_estimators": 32,
+      "classification.tabular.pca.adaboost:learning_rate": 0.3501956424985012,
+      "classification.tabular.pca.adaboost:max_depth": 5
+    },
+    "intermediate_values": {
+      "0": -0.8873239436619719,
+      "1": -0.9049295774647887,
+      "2": -0.9154929577464789
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9577464788732394,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.9,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 1.173664228976336,
+      "classification.tabular.pca.adaboost:max_depth": 3
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.9577464788732394
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.adaboost",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.adaboost:pca_variance": 0.9,
+      "classification.tabular.pca.adaboost:n_estimators": 256,
+      "classification.tabular.pca.adaboost:learning_rate": 1.4305959639140853,
+      "classification.tabular.pca.adaboost:max_depth": 3
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9507042253521126,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.lda",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {},
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.lda",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {},
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.lda",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {},
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9741784037558685,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 0.0001,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.15,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.9507042253521126,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.9,
+      "classification.tabular.pca.sgd:alpha": 0.00010019201952540016,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.373929443023341,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9507042253521126
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.99,
+      "classification.tabular.pca.sgd:alpha": 0.007191427058491415,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.32408201582218915,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9671361502347416,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.9,
+      "classification.tabular.pca.sgd:alpha": 0.0020247933979130163,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.4968349171667148,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9683098591549295,
+      "2": -0.9671361502347416
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 1.9950619055651518e-06,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.5290501379293585,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.971830985915493,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.8,
+      "classification.tabular.pca.sgd:alpha": 0.00717946229498297,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.3786741074394327,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9647887323943662,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 1.2619384923699398e-06,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.058776373217970634,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.9612676056338028,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.971830985915493,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 7.860004942997872e-05,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.8252895755148234,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -1.0,
+      "1": -0.9823943661971831,
+      "2": -0.971830985915493
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9225352112676056,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.99,
+      "classification.tabular.pca.sgd:alpha": 0.09124086475886745,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.8308475437801637,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.9084507042253521,
+      "1": -0.9154929577464789,
+      "2": -0.9225352112676056
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9530516431924881,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.8,
+      "classification.tabular.pca.sgd:alpha": 3.034763924664534e-05,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.07906672138561016,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.9530516431924881
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9624413145539906,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "robust",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 0.0005208721130618482,
+      "classification.tabular.pca.sgd:penalty": "elasticnet",
+      "classification.tabular.pca.sgd:l1_ratio": 0.6595977196292188,
+      "classification.tabular.pca.sgd:class_weight": "balanced"
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9624413145539906
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9553990610328639,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 2.8182638445390965e-05,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.8952093934522992,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9366197183098591,
+      "1": -0.954225352112676,
+      "2": -0.9553990610328639
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.9647887323943661,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 0.0001308646555261977,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.19867739979014876,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.971830985915493,
+      "1": -0.9683098591549296,
+      "2": -0.9647887323943661
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.pca.sgd",
+    "number": 13,
+    "state": "COMPLETE",
+    "value": -0.9671361502347419,
+    "params": {
+      "classification.tabular.pca.sgd:scaler": "standard",
+      "classification.tabular.pca.sgd:pca_variance": 0.95,
+      "classification.tabular.pca.sgd:alpha": 1.6877581510719695e-05,
+      "classification.tabular.pca.sgd:penalty": "l2",
+      "classification.tabular.pca.sgd:l1_ratio": 0.7027925357124191,
+      "classification.tabular.pca.sgd:class_weight": null
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9753521126760564,
+      "2": -0.9671361502347419
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 0,
+    "state": "COMPLETE",
+    "value": -0.9530516431924881,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.1
+    },
+    "intermediate_values": {},
+    "reused_configuration": true
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 1,
+    "state": "COMPLETE",
+    "value": -0.948356807511737,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "robust",
+      "classification.tabular.raw.qda:reg_param": 0.5140870981774258
+    },
+    "intermediate_values": {
+      "0": -0.9577464788732394,
+      "1": -0.954225352112676,
+      "2": -0.948356807511737
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 2,
+    "state": "COMPLETE",
+    "value": -0.9366197183098591,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "robust",
+      "classification.tabular.raw.qda:reg_param": 0.8831719336230875
+    },
+    "intermediate_values": {
+      "0": -0.9295774647887324,
+      "1": -0.9366197183098591,
+      "2": -0.9366197183098591
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 3,
+    "state": "COMPLETE",
+    "value": -0.9460093896713615,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.86019370550912
+    },
+    "intermediate_values": {
+      "0": -0.9436619718309859,
+      "1": -0.9436619718309859,
+      "2": -0.9460093896713615
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 4,
+    "state": "COMPLETE",
+    "value": -0.9624413145539905,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.46888585063638344
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9683098591549295,
+      "2": -0.9624413145539905
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 5,
+    "state": "COMPLETE",
+    "value": -0.9530516431924881,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.7371668015528806
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.954225352112676,
+      "2": -0.9530516431924881
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 6,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.2198659205739543
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9647887323943662,
+      "2": -0.9577464788732395
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 7,
+    "state": "COMPLETE",
+    "value": -0.9624413145539905,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.4162859377819571
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9683098591549295,
+      "2": -0.9624413145539905
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 8,
+    "state": "COMPLETE",
+    "value": -0.9436619718309859,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "robust",
+      "classification.tabular.raw.qda:reg_param": 0.5602782337425782
+    },
+    "intermediate_values": {
+      "0": -0.9507042253521126,
+      "1": -0.9471830985915493,
+      "2": -0.9436619718309859
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 9,
+    "state": "COMPLETE",
+    "value": -0.9577464788732395,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.3057127321579567
+    },
+    "intermediate_values": {
+      "0": -0.9788732394366197,
+      "1": -0.9647887323943662,
+      "2": -0.9577464788732395
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 10,
+    "state": "COMPLETE",
+    "value": -0.9530516431924884,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "robust",
+      "classification.tabular.raw.qda:reg_param": 0.05517974506571027
+    },
+    "intermediate_values": {
+      "0": -0.9647887323943662,
+      "1": -0.9577464788732395,
+      "2": -0.9530516431924884
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 11,
+    "state": "COMPLETE",
+    "value": -0.9624413145539905,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.449081654815227
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9683098591549295,
+      "2": -0.9624413145539905
+    },
+    "reused_configuration": false
+  },
+  {
+    "pipeline_id": "classification.tabular.raw.qda",
+    "number": 12,
+    "state": "COMPLETE",
+    "value": -0.960093896713615,
+    "params": {
+      "classification.tabular.raw.qda:scaler": "standard",
+      "classification.tabular.raw.qda:reg_param": 0.3687309853747903
+    },
+    "intermediate_values": {
+      "0": -0.9859154929577465,
+      "1": -0.9683098591549295,
+      "2": -0.960093896713615
+    },
+    "reused_configuration": false
+  }
+]

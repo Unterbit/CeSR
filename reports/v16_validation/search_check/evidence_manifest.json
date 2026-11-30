@@ -1,0 +1,437 @@
+{
+  "scope": "Lightweight copies of frozen receipts. Model binaries and embedded model runtimes are excluded from the application release.",
+  "files": [
+    {
+      "path": "evidence/wisconsin__v15_30s/fit.json",
+      "source_path": "runs/wisconsin__v15_30s/fit.json",
+      "sha256": "d838801e85dbad34a567b49385fee320cf1193abf8ac2ac4f42b69f8a6eb93ff",
+      "bytes": 11349
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/evaluation.json",
+      "source_path": "runs/wisconsin__v15_30s/evaluation.json",
+      "sha256": "285e1aae1bb3cb6bf530b7deda65bf639851a5b3564e23fa407a911d96a9291b",
+      "bytes": 2246
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/predictions.csv",
+      "source_path": "runs/wisconsin__v15_30s/predictions.csv",
+      "sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "bytes": 590
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/process_fit.json",
+      "source_path": "runs/wisconsin__v15_30s/process_fit.json",
+      "sha256": "1355fc545588daedea9effec44851d44ae46b430e90dca456b625892b0058f35",
+      "bytes": 218
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/process_evaluate.json",
+      "source_path": "runs/wisconsin__v15_30s/process_evaluate.json",
+      "sha256": "d4ecda4e66458875bc6d89a320aea91c4a4f4a0589729ef89ebc3c3f9983c46c",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/report.json",
+      "source_path": "runs/wisconsin__v15_30s/bundle/report.json",
+      "sha256": "14c1083f03a5a56a74f19080a6eb46cc52550e1e3ab33553fe48ab2304fe8d11",
+      "bytes": 46977
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/routing.json",
+      "source_path": "runs/wisconsin__v15_30s/bundle/routing.json",
+      "sha256": "2d6e7ed77703557895876c499764e52e3934243c487c69ac53672c191d788185",
+      "bytes": 12223
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/search_trace.json",
+      "source_path": "runs/wisconsin__v15_30s/bundle/search_trace.json",
+      "sha256": "894901551e44fb7411e98532cfd77524f9946c84ee031d8e58e449a364b1d085",
+      "bytes": 47427
+    },
+    {
+      "path": "evidence/wisconsin__v15_30s/optuna_trials.json",
+      "source_path": "runs/wisconsin__v15_30s/bundle/optuna_trials.json",
+      "sha256": "0cb7e24eac1690928643047989c03c46600e2721c240da60a90d2cc59c5c9e4f",
+      "bytes": 9323
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/fit.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/fit.json",
+      "sha256": "fecdc5e83787ce9d61de3516b8912e51438734aa8da89abddeba8768f60e712e",
+      "bytes": 41151
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/evaluation.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/evaluation.json",
+      "sha256": "7bc74d8b697eda326eb4992474cf260a7d547e36e3056e1298a299e8b23dcf31",
+      "bytes": 3134
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/predictions.csv",
+      "source_path": "runs/wisconsin__v16_quick_30s/predictions.csv",
+      "sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "bytes": 590
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/process_fit.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/process_fit.json",
+      "sha256": "105aa5a001a4f40300a472348ef619605223545984276638cd1f240f9046c6ff",
+      "bytes": 218
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/process_evaluate.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/process_evaluate.json",
+      "sha256": "2c6a0ca32fb678101aac7e2b11cb3c61e9b72ebb7878e067379a809bf8a4fb3b",
+      "bytes": 221
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/report.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/bundle/report.json",
+      "sha256": "e4f028b01c180d23ead0baa19db7e1eddb9a2dd64938535b0e0e3445e0b6ac14",
+      "bytes": 83018
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/routing.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/bundle/routing.json",
+      "sha256": "71d0094e26977640ce1640128c45bc82385ab1cbcd9798a765e5d0ac62035f17",
+      "bytes": 16547
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/search_trace.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/bundle/search_trace.json",
+      "sha256": "436d6acbe6861792360a1b3c8511e3d1584104f96987a0f3a38e39e787ef1a71",
+      "bytes": 58389
+    },
+    {
+      "path": "evidence/wisconsin__v16_quick_30s/optuna_trials.json",
+      "source_path": "runs/wisconsin__v16_quick_30s/bundle/optuna_trials.json",
+      "sha256": "66ac8abd6459fa068cdf93912c126019e142071227832da60dfb3e45a92d6712",
+      "bytes": 14974
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/fit.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/fit.json",
+      "sha256": "c287cc29862f8f9128686edcd7c025da22ac868be528ec247cee8a273faf953e",
+      "bytes": 68024
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/evaluation.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/evaluation.json",
+      "sha256": "ae82c71e18931a78a67ba0750fbcc225e1fc83a29d8de88149179358e4f6eca2",
+      "bytes": 3035
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/predictions.csv",
+      "source_path": "runs/wisconsin__v16_standard_60s/predictions.csv",
+      "sha256": "865e21cca45cb191474cd8e2e26a9503f30255ad02965d59928bac1d3b78b880",
+      "bytes": 590
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/process_fit.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/process_fit.json",
+      "sha256": "0357d67ac14bc1917ab8620273ab9718f843ead0878a4ca12f594d95f023da52",
+      "bytes": 218
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/process_evaluate.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/process_evaluate.json",
+      "sha256": "5a6562cf25175b77278d33794493227a7ac5782c0c6982aadfc23a6d2279bde0",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/report.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/bundle/report.json",
+      "sha256": "016cabd48ef42c7e094762ba8bb0526a5f33950b191aa98b81e4d644a63146c5",
+      "bytes": 110769
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/routing.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/bundle/routing.json",
+      "sha256": "71d0094e26977640ce1640128c45bc82385ab1cbcd9798a765e5d0ac62035f17",
+      "bytes": 16547
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/search_trace.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/bundle/search_trace.json",
+      "sha256": "c379ad596c5fbc7a3c6b31ac4d7ef1b3dc6b050843fc0f65171cc37088ff4b8f",
+      "bytes": 118593
+    },
+    {
+      "path": "evidence/wisconsin__v16_standard_60s/optuna_trials.json",
+      "source_path": "runs/wisconsin__v16_standard_60s/bundle/optuna_trials.json",
+      "sha256": "a364cfa2ca8846a50034ba3cb85b8a757a13e1c43cbafd7c3a1d1785e8700402",
+      "bytes": 31024
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/fit.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/fit.json",
+      "sha256": "65b156d8ce9d4678b394e8ca91d228693a10fbf3360b76f6da9fda15709a7212",
+      "bytes": 123360
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/evaluation.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/evaluation.json",
+      "sha256": "3109763b43bd9679cc647dca1af9cde16a054063f1c7e032974209b147a9e32c",
+      "bytes": 2900
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/predictions.csv",
+      "source_path": "runs/wisconsin__v16_deep_120s/predictions.csv",
+      "sha256": "54e07aed06920ab1e8c85bb6258053ddee0662bf9a0c68b5b635521594caa445",
+      "bytes": 590
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/process_fit.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/process_fit.json",
+      "sha256": "3a9dd8eca6ee67fab80cba1144710cfb4b0e8a99445c8b31bb0c8bdf32fff00f",
+      "bytes": 217
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/process_evaluate.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/process_evaluate.json",
+      "sha256": "9d7e2e52ff72c855d98ba788086b8dd739e0bb523b5ea2037ef2fa4e52ca60a4",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/report.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/bundle/report.json",
+      "sha256": "8dd69fa21b062a3391fd354eeb793f3d106451b88290bb43f03a7461d43ebb6e",
+      "bytes": 166512
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/routing.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/bundle/routing.json",
+      "sha256": "71d0094e26977640ce1640128c45bc82385ab1cbcd9798a765e5d0ac62035f17",
+      "bytes": 16547
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/search_trace.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/bundle/search_trace.json",
+      "sha256": "d1b554326709b4fe758e15f6c737c2156e8bb6e5a360d5e1febd5ff62cdc6c54",
+      "bytes": 241445
+    },
+    {
+      "path": "evidence/wisconsin__v16_deep_120s/optuna_trials.json",
+      "source_path": "runs/wisconsin__v16_deep_120s/bundle/optuna_trials.json",
+      "sha256": "4b6cc10a2c09abfe3a0a798812c398c45c8f6a331052729349a2e6c13f727054",
+      "bytes": 85984
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/fit.json",
+      "source_path": "runs/diabetes__v15_30s/fit.json",
+      "sha256": "183838e338a14ceca603307d29d2dded639559805d3588363b689012ae0f5fda",
+      "bytes": 11337
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/evaluation.json",
+      "source_path": "runs/diabetes__v15_30s/evaluation.json",
+      "sha256": "ec0c6cc4e1e7c8a0ba1497a5eccae0fd17d786bf9ee2779e8c3fb5d4d90c9fc7",
+      "bytes": 2229
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/predictions.csv",
+      "source_path": "runs/diabetes__v15_30s/predictions.csv",
+      "sha256": "ac08da0e8fe83e721977d13dd15312b528477c5719d2afbb25e13974256d82a9",
+      "bytes": 2719
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/process_fit.json",
+      "source_path": "runs/diabetes__v15_30s/process_fit.json",
+      "sha256": "71dc5605048175fe2307bf79891d64493479133c37e9efa205a169e4bcf7f794",
+      "bytes": 217
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/process_evaluate.json",
+      "source_path": "runs/diabetes__v15_30s/process_evaluate.json",
+      "sha256": "559012ecf19305b2ff658d0a9a0ea54a1d6faabd83bed4511dcd7641387c0869",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/report.json",
+      "source_path": "runs/diabetes__v15_30s/bundle/report.json",
+      "sha256": "2df3d3197cd4b7f417673c294e8a8dd31aea5ee0de75e71519e9fe0878d7f42c",
+      "bytes": 45081
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/routing.json",
+      "source_path": "runs/diabetes__v15_30s/bundle/routing.json",
+      "sha256": "b9e62928155e801e56fa9f13fd8315180d535afdd5ab997737970bdb57f49938",
+      "bytes": 14222
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/search_trace.json",
+      "source_path": "runs/diabetes__v15_30s/bundle/search_trace.json",
+      "sha256": "c8f13181cbcbc833c216dd55f9cf85d80bb5cc8a9ec6db5bc820c5b22f20493a",
+      "bytes": 45316
+    },
+    {
+      "path": "evidence/diabetes__v15_30s/optuna_trials.json",
+      "source_path": "runs/diabetes__v15_30s/bundle/optuna_trials.json",
+      "sha256": "42b12fd03ca5962a18c4b300bef57968a36b8c52509d7c62e8b528a3173b3545",
+      "bytes": 7566
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/fit.json",
+      "source_path": "runs/diabetes__v16_quick_30s/fit.json",
+      "sha256": "8934e6f079fca03ac9bdffe6fd223d5aa82a261dfea3881305bc543a01df0130",
+      "bytes": 40673
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/evaluation.json",
+      "source_path": "runs/diabetes__v16_quick_30s/evaluation.json",
+      "sha256": "dc2ebe564251dacb8bd9df51564b40ecc56ba467b8e460b21a23e28354f52ddf",
+      "bytes": 3017
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/predictions.csv",
+      "source_path": "runs/diabetes__v16_quick_30s/predictions.csv",
+      "sha256": "151507c3017ceab2406e4f3255a3dc7f144d8eafb498e88e6a257c2bf500506a",
+      "bytes": 2722
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/process_fit.json",
+      "source_path": "runs/diabetes__v16_quick_30s/process_fit.json",
+      "sha256": "977b8c865399fb93a940e9fbddc692bad21f4622b391af56372f750362229b2d",
+      "bytes": 217
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/process_evaluate.json",
+      "source_path": "runs/diabetes__v16_quick_30s/process_evaluate.json",
+      "sha256": "029a8a1edff73cd1057afa6a99191a05155a944712f756ef13e37ea45599990d",
+      "bytes": 222
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/report.json",
+      "source_path": "runs/diabetes__v16_quick_30s/bundle/report.json",
+      "sha256": "c8fb822b5f05e1e08194db81a2e423698e10fff546a58c15c917982e44d4bda4",
+      "bytes": 82144
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/routing.json",
+      "source_path": "runs/diabetes__v16_quick_30s/bundle/routing.json",
+      "sha256": "0daaf8edd521fb465825b2258d2d6c77f4d886a21636b8221d17dc57b9e859cc",
+      "bytes": 19578
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/search_trace.json",
+      "source_path": "runs/diabetes__v16_quick_30s/bundle/search_trace.json",
+      "sha256": "e36d6666901b53cae85e79aeb8c3b6629d12cb7dca235d110d67b16021dfec1a",
+      "bytes": 56403
+    },
+    {
+      "path": "evidence/diabetes__v16_quick_30s/optuna_trials.json",
+      "source_path": "runs/diabetes__v16_quick_30s/bundle/optuna_trials.json",
+      "sha256": "41392d45c9776bf32c4aa089c36f251dc145abdc0a2053ba7dc34a1fbff0e6e2",
+      "bytes": 14690
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/fit.json",
+      "source_path": "runs/diabetes__v16_standard_60s/fit.json",
+      "sha256": "42074f736546a47bdecdca792dffe80ed4a8f171d99700b668c1d96be9bd3196",
+      "bytes": 67135
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/evaluation.json",
+      "source_path": "runs/diabetes__v16_standard_60s/evaluation.json",
+      "sha256": "ecab888bc1910f5c0217db9008058d12b4aa0101f56ad6c334e54bc27a058103",
+      "bytes": 2815
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/predictions.csv",
+      "source_path": "runs/diabetes__v16_standard_60s/predictions.csv",
+      "sha256": "4b32276799b5b9f7eba3faa59dd15fd168f618a3ba90708c61401bcdeed8b2f3",
+      "bytes": 2716
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/process_fit.json",
+      "source_path": "runs/diabetes__v16_standard_60s/process_fit.json",
+      "sha256": "fc755fadeaad540f5787111313278f4375ca80bd407f3bb4933f60ce4bce0d0b",
+      "bytes": 218
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/process_evaluate.json",
+      "source_path": "runs/diabetes__v16_standard_60s/process_evaluate.json",
+      "sha256": "847d7d09d14bce4cc5ad6055f6d131be6387cd2525d892eb951a5f8281a45535",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/report.json",
+      "source_path": "runs/diabetes__v16_standard_60s/bundle/report.json",
+      "sha256": "e0268fa1eac786234280940328b1bf37ab7a710461bd40dd5cbb528f5946e4a6",
+      "bytes": 109468
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/routing.json",
+      "source_path": "runs/diabetes__v16_standard_60s/bundle/routing.json",
+      "sha256": "0daaf8edd521fb465825b2258d2d6c77f4d886a21636b8221d17dc57b9e859cc",
+      "bytes": 19578
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/search_trace.json",
+      "source_path": "runs/diabetes__v16_standard_60s/bundle/search_trace.json",
+      "sha256": "367d5c65888066a1362eb28c58cb50efe9734f408d38d555ca4627dc36479fa8",
+      "bytes": 113290
+    },
+    {
+      "path": "evidence/diabetes__v16_standard_60s/optuna_trials.json",
+      "source_path": "runs/diabetes__v16_standard_60s/bundle/optuna_trials.json",
+      "sha256": "9e0f9e2b78ecf7a021f63cb6e1ef8ccf326587517a24878d129075186756e043",
+      "bytes": 27786
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/fit.json",
+      "source_path": "runs/diabetes__v16_deep_120s/fit.json",
+      "sha256": "e5f3f0d49192077e83f9a0454bbaca99f7f2b949a1f909fa35c9e2cf86f71d08",
+      "bytes": 120593
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/evaluation.json",
+      "source_path": "runs/diabetes__v16_deep_120s/evaluation.json",
+      "sha256": "8e058b055b3c52312234d7a220ad0d819bf4ab5c0af881c9bc5086f8c09889a3",
+      "bytes": 3023
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/predictions.csv",
+      "source_path": "runs/diabetes__v16_deep_120s/predictions.csv",
+      "sha256": "1a39a43b8d80bff310e40bcdaa9ee02bd792f9e662afc845f46baf73ec152a05",
+      "bytes": 2724
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/process_fit.json",
+      "source_path": "runs/diabetes__v16_deep_120s/process_fit.json",
+      "sha256": "a638ca67e057b68c750975efb9e3b75565b0738929f7006cda1d6111ca6a972d",
+      "bytes": 217
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/process_evaluate.json",
+      "source_path": "runs/diabetes__v16_deep_120s/process_evaluate.json",
+      "sha256": "40e4087ed88a910ecf10233f2516ac72e57b261dd699e00af3feb51f236e0e36",
+      "bytes": 223
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/report.json",
+      "source_path": "runs/diabetes__v16_deep_120s/bundle/report.json",
+      "sha256": "9f388e25d9efee282aa265ba0ca30e484f436ba3ecde3c3403e128cd82f0ba56",
+      "bytes": 163423
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/routing.json",
+      "source_path": "runs/diabetes__v16_deep_120s/bundle/routing.json",
+      "sha256": "0daaf8edd521fb465825b2258d2d6c77f4d886a21636b8221d17dc57b9e859cc",
+      "bytes": 19578
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/search_trace.json",
+      "source_path": "runs/diabetes__v16_deep_120s/bundle/search_trace.json",
+      "sha256": "f7e949ec01d6330f34d50234b47fe14c2f7f1e03950ef864d036125b76f73321",
+      "bytes": 230347
+    },
+    {
+      "path": "evidence/diabetes__v16_deep_120s/optuna_trials.json",
+      "source_path": "runs/diabetes__v16_deep_120s/bundle/optuna_trials.json",
+      "sha256": "227e183b53a68ab0e162a92f3723a42798596cc0cd4c18ddbe602f847c037505",
+      "bytes": 77589
+    }
+  ]
+}

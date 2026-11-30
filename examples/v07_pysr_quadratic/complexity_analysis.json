@@ -1,0 +1,306 @@
+[
+  {
+    "label": "PySR 2.7437227",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "2.74372270000000",
+      "symbolic_ops": 0,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 0,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=2.74372270000000, n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.024185,
+      "single_p95_ms": 0.0317702,
+      "batch_p50_ms": 0.022072,
+      "batch_p95_ms": 0.0240164,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0006131111111111111
+    },
+    "validation_metrics": {
+      "rmse": 1.4034846564169827,
+      "mae": 1.198926291266175,
+      "r2": -0.021953285069930217
+    }
+  },
+  {
+    "label": "PySR 2.636466 - x0",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "2.636466 - x0",
+      "symbolic_ops": 1,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 1,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=2.636466 - x0, n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.042309,
+      "single_p95_ms": 0.12269699999999999,
+      "batch_p50_ms": 0.033202,
+      "batch_p95_ms": 0.13300399999999998,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0009222777777777778
+    },
+    "validation_metrics": {
+      "rmse": 0.6106710827402209,
+      "mae": 0.5046998463788264,
+      "r2": 0.8065225225951487
+    }
+  },
+  {
+    "label": "PySR exp(exp(x0 * -0.32380548))",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(exp(x0*(-0.32380548)))",
+      "symbolic_ops": 3,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 3,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(exp(x0*(-0.32380548))), n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.030387,
+      "single_p95_ms": 0.14616279999999998,
+      "batch_p50_ms": 0.026941,
+      "batch_p95_ms": 0.0756794,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0007483611111111111
+    },
+    "validation_metrics": {
+      "rmse": 0.5815398869409325,
+      "mae": 0.534466341759161,
+      "r2": 0.8245413751539792
+    }
+  },
+  {
+    "label": "PySR exp(x0 * -0.867697) + 1.0694696",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "exp(x0*(-0.867697)) + 1.0694696",
+      "symbolic_ops": 3,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 3,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=exp(x0*(-0.867697)) + 1.0694696, n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.024886,
+      "single_p95_ms": 0.0285932,
+      "batch_p50_ms": 0.023835,
+      "batch_p95_ms": 0.0271464,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0006620833333333333
+    },
+    "validation_metrics": {
+      "rmse": 0.17129373741736734,
+      "mae": 0.148939948616691,
+      "r2": 0.9847770550676449
+    }
+  },
+  {
+    "label": "PySR (exp(x0 * -0.74487764) - -0.5585754) / 0.7498888",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "(exp(x0*(-0.74487764)) - 1*(-0.5585754))/0.7498888",
+      "symbolic_ops": 4,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 4,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=(exp(x0*(-0.74487764)) - 1*(-0.5585754))/0.7498888,\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.02624,
+      "single_p95_ms": 0.0307014,
+      "batch_p50_ms": 0.025908,
+      "batch_p95_ms": 0.027633599999999998,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0007196666666666666
+    },
+    "validation_metrics": {
+      "rmse": 0.14945251404078233,
+      "mae": 0.11697216066764403,
+      "r2": 0.9884116352639684
+    }
+  },
+  {
+    "label": "PySR (exp((x0 * -0.5585754) / 0.7498888) - -0.5585754) / 0.7498888",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "(exp(x0*(-0.5585754)/0.7498888) - 1*(-0.5585754))/0.7498888",
+      "symbolic_ops": 6,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 6,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=(exp(x0*(-0.5585754)/0.7498888) - 1*(-0.5585754))/0.7498888,\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.03189,
+      "single_p95_ms": 0.20072259999999997,
+      "batch_p50_ms": 0.030266,
+      "batch_p95_ms": 0.048692799999999994,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.0008407222222222223
+    },
+    "validation_metrics": {
+      "rmse": 0.14945251400233953,
+      "mae": 0.11697216048619646,
+      "r2": 0.98841163526993
+    }
+  },
+  {
+    "label": "PySR ((x0 / 0.41194516) * ((x0 * 0.2108553) + -0.49498817)) + 1.995857",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "x0*(x0*0.2108553 - 0.49498817)/0.41194516 + 1.995857",
+      "symbolic_ops": 5,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 5,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=x0*(x0*0.2108553 - 0.49498817)/0.41194516 + 1.995857,\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.03748,
+      "single_p95_ms": 0.0761728,
+      "batch_p50_ms": 0.029745,
+      "batch_p95_ms": 0.10924219999999998,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.00082625
+    },
+    "validation_metrics": {
+      "rmse": 0.016435835188460084,
+      "mae": 0.011469628736203176,
+      "r2": 0.9998598480123758
+    }
+  },
+  {
+    "label": "PySR ((sin(x0 * 0.2108553) + -0.49498817) * (x0 / 0.41194516)) + 1.995857",
+    "backend": "pysr",
+    "view": "raw",
+    "complexity": {
+      "model_type": "SympyEquation",
+      "n_train": 108,
+      "n_raw_features": 1,
+      "estimated_transformed_features": 1,
+      "feature_time_big_o": "O(d)",
+      "feature_assumptions": "Pass through d input values; no frequency transform.",
+      "model_predict_big_o_per_sample": "O(e)",
+      "model_train_big_o": "heuristic / budget-dependent",
+      "predict_total_big_o_per_sample": "O(d) + O(e)",
+      "auxiliary_space_big_o": "O(e) (upper bound for expression evaluation)",
+      "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+      "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching.",
+      "expression": "x0*(sin(x0*0.2108553) - 0.49498817)/0.41194516 + 1.995857",
+      "symbolic_ops": 6,
+      "assumptions": "e = expression operation count; transcendental functions have unequal constant costs.",
+      "operation_estimate": 6,
+      "operation_unit": "symbolic operations (unequal cost)"
+    },
+    "configuration": "SympyEquation(expression=x0*(sin(x0*0.2108553) - 0.49498817)/0.41194516 + 1.995857,\n              n_features=1)",
+    "latency": {
+      "single_p50_ms": 0.028092,
+      "single_p95_ms": 0.030814,
+      "batch_p50_ms": 0.036698,
+      "batch_p95_ms": 0.21724979999999994,
+      "batch_size": 36,
+      "batch_per_row_ms": 0.001019388888888889
+    },
+    "validation_metrics": {
+      "rmse": 0.00534118992018417,
+      "mae": 0.004069975141544311,
+      "r2": 0.9999851989765276
+    }
+  }
+]

@@ -1,0 +1,1620 @@
+{
+  "model": "/workspace/scratch/2770460c848c/supported_runs/regression_baseline/model",
+  "task": {
+    "goal": "predict label",
+    "task": "regression",
+    "input_kind": "tabular",
+    "target": "target",
+    "features": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "category"
+    ],
+    "group_column": null,
+    "time_column": null,
+    "split": "iid",
+    "metric": "rmse",
+    "positive_label": null,
+    "sampling_rate": null,
+    "gap": 0,
+    "prefer_equation": false,
+    "max_latency_ms": null,
+    "max_model_mb": null,
+    "parser": "rules",
+    "assumptions": [
+      "Using 'target' as the target because it is the only conventional label column."
+    ],
+    "warnings": [],
+    "questions": []
+  },
+  "report": {
+    "version": "0.16.0",
+    "status": "trained",
+    "task": {
+      "goal": "predict label",
+      "task": "regression",
+      "input_kind": "tabular",
+      "target": "target",
+      "features": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "category"
+      ],
+      "group_column": null,
+      "time_column": null,
+      "split": "iid",
+      "metric": "rmse",
+      "positive_label": null,
+      "sampling_rate": null,
+      "gap": 0,
+      "prefer_equation": false,
+      "max_latency_ms": null,
+      "max_model_mb": null,
+      "parser": "rules",
+      "assumptions": [
+        "Using 'target' as the target because it is the only conventional label column."
+      ],
+      "warnings": [],
+      "questions": []
+    },
+    "selected_pipeline": {
+      "trial": 1,
+      "pipeline_id": "regression.tabular.raw.ridge",
+      "name": "Original inputs \u2192 Ridge regression",
+      "family": "ridge",
+      "representation": "raw",
+      "backend": "sklearn",
+      "params": {
+        "scaler": "standard",
+        "alpha": 1.0
+      },
+      "seed": 42,
+      "id": "regression.tabular.raw.ridge"
+    },
+    "metric": "rmse",
+    "validation_score": 8.915638612251694,
+    "validation_score_kind": "selection_cv",
+    "validation": {
+      "strategy": "iid",
+      "folds": 2,
+      "gap": 0,
+      "split_sha256": "ae65bee897f1441053f26862fb9b06f62e9a223e2012185d3e0d2d95665cbff4",
+      "membership": [
+        {
+          "fold": 0,
+          "train": [
+            1,
+            2,
+            3,
+            6,
+            8,
+            14,
+            17,
+            20,
+            21,
+            23,
+            24,
+            29,
+            32,
+            36,
+            37,
+            38,
+            41,
+            43,
+            46,
+            48,
+            50,
+            51,
+            52,
+            54,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            63,
+            64,
+            67,
+            68,
+            71,
+            74,
+            75,
+            78,
+            79,
+            82,
+            84,
+            86,
+            87,
+            89,
+            91,
+            92,
+            94,
+            97,
+            98,
+            99
+          ],
+          "validation": [
+            0,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            18,
+            19,
+            22,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33,
+            34,
+            35,
+            39,
+            40,
+            42,
+            44,
+            45,
+            47,
+            49,
+            53,
+            55,
+            62,
+            65,
+            66,
+            69,
+            70,
+            72,
+            73,
+            76,
+            77,
+            80,
+            81,
+            83,
+            85,
+            88,
+            90,
+            93,
+            95,
+            96
+          ]
+        },
+        {
+          "fold": 1,
+          "train": [
+            0,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            18,
+            19,
+            22,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33,
+            34,
+            35,
+            39,
+            40,
+            42,
+            44,
+            45,
+            47,
+            49,
+            53,
+            55,
+            62,
+            65,
+            66,
+            69,
+            70,
+            72,
+            73,
+            76,
+            77,
+            80,
+            81,
+            83,
+            85,
+            88,
+            90,
+            93,
+            95,
+            96
+          ],
+          "validation": [
+            1,
+            2,
+            3,
+            6,
+            8,
+            14,
+            17,
+            20,
+            21,
+            23,
+            24,
+            29,
+            32,
+            36,
+            37,
+            38,
+            41,
+            43,
+            46,
+            48,
+            50,
+            51,
+            52,
+            54,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            63,
+            64,
+            67,
+            68,
+            71,
+            74,
+            75,
+            78,
+            79,
+            82,
+            84,
+            86,
+            87,
+            89,
+            91,
+            92,
+            94,
+            97,
+            98,
+            99
+          ]
+        }
+      ],
+      "warnings": []
+    },
+    "profile": {
+      "fingerprint": "bd72874729c241028a1223e002abe18b782ff5727a60c74618a570ec05e60a76",
+      "n_rows": 100,
+      "n_samples": 100,
+      "n_features": 5,
+      "n_numeric": 4,
+      "n_categorical": 1,
+      "numeric_feature_names": [
+        "x0",
+        "x1",
+        "x2",
+        "x3"
+      ],
+      "categorical_feature_names": [
+        "category"
+      ],
+      "numeric_fraction": 0.8,
+      "missing_fraction": 0.0,
+      "task": "regression",
+      "input_kind": "tabular",
+      "feature_sample_ratio": 0.05,
+      "constant_feature_fraction": 0.0,
+      "n_classes": 0,
+      "class_imbalance": 1.0,
+      "minority_fraction": null,
+      "mean_lag1_correlation": null,
+      "spectral_peak_ratio": null,
+      "target_std": 66.19535332100051,
+      "meta_features_source": "training_data_only",
+      "feature_names": [
+        "x0",
+        "x1",
+        "x2",
+        "x3",
+        "category"
+      ],
+      "split": "iid"
+    },
+    "classes": null,
+    "positive_label": null,
+    "selection": {
+      "tie_tolerance": 0.04457819306125847,
+      "candidate_count": 4,
+      "weights_requested": {
+        "accuracy": 70.0,
+        "latency": 20.0,
+        "size": 10.0
+      },
+      "weights_normalized": {
+        "accuracy": 1.0,
+        "latency": 0.0,
+        "size": 0.0
+      },
+      "guardrail": {
+        "value": 0.005,
+        "kind": "relative_loss_increase",
+        "display_unit": "relative_percent",
+        "absolute_loss_allowance": 0.04457819306125847,
+        "best_cv_score": 8.915638612251694,
+        "score_limit": 8.960216805312953,
+        "direction": "at_most"
+      },
+      "best_cv_score": 8.915638612251694,
+      "best_cv_pipeline_id": "regression.tabular.raw.ridge",
+      "pareto_objectives": [
+        "cv_loss",
+        "latency_ms_per_row",
+        "model_bytes"
+      ],
+      "pareto_scope": "All completed resource-feasible candidates with measured latency and model size; TRAIN-CV only.",
+      "utility_definitions": {
+        "accuracy": "1 minus CV-loss degradation divided by the allowed guardrail, clipped to [0,1]; exact best is 1 when allowance is zero.",
+        "latency": "Fastest measured eligible latency divided by this candidate's measured latency.",
+        "size": "Smallest measured eligible saved-estimator size divided by this candidate's size.",
+        "total": "Sum of normalized slider weights times these components, among candidates inside the accuracy guardrail."
+      },
+      "measurement_note": "Latency is measured on this host; model bytes are a compactness proxy, not mathematical complexity or interpretability.",
+      "candidates": [
+        {
+          "trial": 0,
+          "pipeline_id": "regression.tabular.raw.baseline",
+          "name": "Original inputs \u2192 Simple baseline",
+          "score": 66.56454115605109,
+          "loss": 66.56454115605109,
+          "cv_loss_gap": 57.648902543799394,
+          "latency_ms_per_row": 0.04568418748363001,
+          "model_bytes": 3379.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": true,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": false
+        },
+        {
+          "trial": 1,
+          "pipeline_id": "regression.tabular.raw.ridge",
+          "name": "Original inputs \u2192 Ridge regression",
+          "score": 8.915638612251694,
+          "loss": 8.915638612251694,
+          "cv_loss_gap": 0.0,
+          "latency_ms_per_row": 0.046020796872880965,
+          "model_bytes": 4849.0,
+          "within_accuracy_guardrail": true,
+          "preference_eligible": true,
+          "pareto_optimal": true,
+          "preference_score": 1.0,
+          "preference_components": {
+            "accuracy": 1.0,
+            "latency": 1.0,
+            "size": 1.0
+          },
+          "selected": true,
+          "preference_rank": 1
+        },
+        {
+          "trial": 2,
+          "pipeline_id": "regression.tabular.raw.extra_trees",
+          "name": "Original inputs \u2192 Extra trees",
+          "score": 23.0523536076935,
+          "loss": 23.0523536076935,
+          "cv_loss_gap": 14.136714995441807,
+          "latency_ms_per_row": 0.097956437485891,
+          "model_bytes": 1880524.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.4698088053631952,
+            "size": 0.0025785366206440333
+          },
+          "selected": false
+        },
+        {
+          "trial": 3,
+          "pipeline_id": "regression.tabular.raw.hist_gradient_boosting",
+          "name": "Original inputs \u2192 Histogram gradient boosting",
+          "score": 23.805289063550028,
+          "loss": 23.805289063550028,
+          "cv_loss_gap": 14.889650451298333,
+          "latency_ms_per_row": 0.07257081247757924,
+          "model_bytes": 326811.0,
+          "within_accuracy_guardrail": false,
+          "preference_eligible": false,
+          "pareto_optimal": false,
+          "preference_score": null,
+          "preference_components": {
+            "accuracy": 0.0,
+            "latency": 0.6341502224065508,
+            "size": 0.014837321877170597
+          },
+          "selected": false
+        }
+      ],
+      "test_data_used": false,
+      "mode": "accuracy",
+      "effective_mode": "legacy_tolerance",
+      "rule": "Within the explicitly requested legacy tolerance, prefer a simpler pipeline; no hidden one-observation allowance is added.",
+      "weights_active": false,
+      "selection_policy_satisfied": true,
+      "selected_trial": 1,
+      "selected_pipeline_id": "regression.tabular.raw.ridge",
+      "selected_cv_loss_gap": 0.0,
+      "selected_preference_score": 1.0,
+      "selected_within_guardrail": true,
+      "selected_is_cv_best": true,
+      "eligible_candidate_count": 4,
+      "full_fidelity_only": true
+    },
+    "catalogue": {
+      "total_for_task": 42,
+      "available_compatible": 39,
+      "shortlisted": 4,
+      "shortlist": [
+        "regression.tabular.raw.ridge",
+        "regression.tabular.raw.extra_trees",
+        "regression.tabular.raw.hist_gradient_boosting",
+        "regression.tabular.raw.huber"
+      ],
+      "excluded": [
+        {
+          "id": "regression.tabular.raw.sparse_equation",
+          "reason": "Equation search is disabled for this run."
+        },
+        {
+          "id": "regression.tabular.raw.equation_network",
+          "reason": "Equation search is disabled for this run."
+        },
+        {
+          "id": "regression.tabular.raw.pysr",
+          "reason": "Equation search is disabled for this run."
+        }
+      ]
+    },
+    "coverage": {
+      "distinct_attempted": 4,
+      "distinct_full_cv": 4,
+      "protected_anchors": [
+        "regression.tabular.raw.ridge"
+      ],
+      "protected_completed": [
+        "regression.tabular.raw.ridge"
+      ],
+      "protected_incomplete": [],
+      "shortlisted_not_attempted": [
+        "regression.tabular.raw.huber"
+      ],
+      "status_counts": {
+        "full_cv_complete": 4,
+        "compatible_not_shortlisted": 34,
+        "shortlisted_not_attempted": 1,
+        "unavailable_or_incompatible": 3
+      },
+      "pipelines": [
+        {
+          "pipeline_id": "regression.tabular.raw.baseline",
+          "family": "baseline",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.ridge",
+          "family": "ridge",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": true
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.elastic_net",
+          "family": "elastic_net",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.huber",
+          "family": "huber",
+          "representation": "raw",
+          "status": "shortlisted_not_attempted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.bayesian_ridge",
+          "family": "bayesian_ridge",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.linear_svr",
+          "family": "linear_svr",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.rbf_svr",
+          "family": "rbf_svr",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.knn",
+          "family": "knn",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.random_forest",
+          "family": "random_forest",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.extra_trees",
+          "family": "extra_trees",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.hist_gradient_boosting",
+          "family": "hist_gradient_boosting",
+          "representation": "raw",
+          "status": "full_cv_complete",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.gradient_boosting",
+          "family": "gradient_boosting",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.mlp",
+          "family": "mlp",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.kernel_ridge",
+          "family": "kernel_ridge",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.gaussian_process",
+          "family": "gaussian_process",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.decision_tree",
+          "family": "decision_tree",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.adaboost",
+          "family": "adaboost",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.pls",
+          "family": "pls",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.random_features",
+          "family": "random_features",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.spline_ridge",
+          "family": "spline_ridge",
+          "representation": "raw",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.ridge",
+          "family": "ridge",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.elastic_net",
+          "family": "elastic_net",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.huber",
+          "family": "huber",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.bayesian_ridge",
+          "family": "bayesian_ridge",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.linear_svr",
+          "family": "linear_svr",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.rbf_svr",
+          "family": "rbf_svr",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.knn",
+          "family": "knn",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.random_forest",
+          "family": "random_forest",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.extra_trees",
+          "family": "extra_trees",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.hist_gradient_boosting",
+          "family": "hist_gradient_boosting",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.gradient_boosting",
+          "family": "gradient_boosting",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.mlp",
+          "family": "mlp",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.kernel_ridge",
+          "family": "kernel_ridge",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.gaussian_process",
+          "family": "gaussian_process",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.decision_tree",
+          "family": "decision_tree",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.adaboost",
+          "family": "adaboost",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.pls",
+          "family": "pls",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.random_features",
+          "family": "random_features",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.pca.spline_ridge",
+          "family": "spline_ridge",
+          "representation": "pca",
+          "status": "compatible_not_shortlisted",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.sparse_equation",
+          "family": "sparse_equation",
+          "representation": "raw",
+          "status": "unavailable_or_incompatible",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.equation_network",
+          "family": "equation_network",
+          "representation": "raw",
+          "status": "unavailable_or_incompatible",
+          "protected_anchor": false
+        },
+        {
+          "pipeline_id": "regression.tabular.raw.pysr",
+          "family": "pysr",
+          "representation": "raw",
+          "status": "unavailable_or_incompatible",
+          "protected_anchor": false
+        }
+      ]
+    },
+    "candidate_artifacts": [],
+    "search_plan": {
+      "anchor_cap": 8,
+      "breadth_target": 10,
+      "breadth_fraction": 0.5,
+      "wave_size": 20,
+      "tunes_per_challenge": 1,
+      "tuning_families": 5,
+      "candidate_fraction": 0.3,
+      "tpe_startup_trials": 4,
+      "depth": "standard",
+      "anchor_target": 6,
+      "shortlist_limit": 4,
+      "stage_order": [
+        "baseline",
+        "protected coverage",
+        "broader comparisons",
+        "parameter tuning",
+        "complementary ensemble"
+      ],
+      "fidelity": "Every selectable candidate completes all declared folds and a verified full-data refit.",
+      "limitation": "Stages share the declared budget; a deeper plan does not guarantee every candidate will finish."
+    },
+    "routing": [
+      {
+        "id": "regression.tabular.raw.extra_trees",
+        "score": 1.291221333509788,
+        "prior_score": 1.291221333509788,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "extra_trees",
+        "representation": "raw",
+        "cost": 0.8,
+        "exploration_key": 0.5735066689521203,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.hist_gradient_boosting",
+        "score": 1.291221333509788,
+        "prior_score": 1.291221333509788,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "hist_gradient_boosting",
+        "representation": "raw",
+        "cost": 0.8,
+        "exploration_key": 0.19883204097594134,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.extra_trees",
+        "score": 1.2827055526757574,
+        "prior_score": 1.2827055526757574,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "extra_trees",
+        "representation": "pca",
+        "cost": 0.96,
+        "exploration_key": 0.28628092208337597,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.hist_gradient_boosting",
+        "score": 1.2827055526757574,
+        "prior_score": 1.2827055526757574,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "hist_gradient_boosting",
+        "representation": "pca",
+        "cost": 0.96,
+        "exploration_key": 0.20469749300328996,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.random_forest",
+        "score": 1.271154263963573,
+        "prior_score": 1.271154263963573,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "random_forest",
+        "representation": "raw",
+        "cost": 1.2,
+        "exploration_key": 0.011890347451431027,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.ridge",
+        "score": 1.2660238057624842,
+        "prior_score": 1.2660238057624842,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "ridge",
+        "representation": "raw",
+        "cost": 0.15,
+        "exploration_key": 0.4425652143617838,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.ridge",
+        "score": 1.2634485561522428,
+        "prior_score": 1.2634485561522428,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "ridge",
+        "representation": "pca",
+        "cost": 0.18,
+        "exploration_key": 0.6137898326859695,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.random_forest",
+        "score": 1.2608001960694888,
+        "prior_score": 1.2608001960694888,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "random_forest",
+        "representation": "pca",
+        "cost": 1.44,
+        "exploration_key": 0.3679941612013233,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.gradient_boosting",
+        "score": 1.2583709268125844,
+        "prior_score": 1.2583709268125844,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "gradient_boosting",
+        "representation": "raw",
+        "cost": 1.5,
+        "exploration_key": 0.2801479476424764,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.elastic_net",
+        "score": 1.2537635735532509,
+        "prior_score": 1.2537635735532509,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "elastic_net",
+        "representation": "raw",
+        "cost": 0.3,
+        "exploration_key": 0.12386857672256507,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.elastic_net",
+        "score": 1.2492515300252038,
+        "prior_score": 1.2492515300252038,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "elastic_net",
+        "representation": "pca",
+        "cost": 0.36,
+        "exploration_key": 0.24118320921686984,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.gradient_boosting",
+        "score": 1.247038058281884,
+        "prior_score": 1.247038058281884,
+        "history_score": null,
+        "reasons": [
+          "Broad nonlinear baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "gradient_boosting",
+        "representation": "pca",
+        "cost": 1.7999999999999998,
+        "exploration_key": 0.039041883293277846,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.bayesian_ridge",
+        "score": 1.2463527763378788,
+        "prior_score": 1.2463527763378788,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "bayesian_ridge",
+        "representation": "raw",
+        "cost": 0.4,
+        "exploration_key": 0.019247530763246003,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.linear_svr",
+        "score": 1.2463527763378788,
+        "prior_score": 1.2463527763378788,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "linear_svr",
+        "representation": "raw",
+        "cost": 0.4,
+        "exploration_key": 0.14786993598064468,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.bayesian_ridge",
+        "score": 1.2407957912223977,
+        "prior_score": 1.2407957912223977,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "bayesian_ridge",
+        "representation": "pca",
+        "cost": 0.48,
+        "exploration_key": 0.02556449967475606,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.linear_svr",
+        "score": 1.2407957912223977,
+        "prior_score": 1.2407957912223977,
+        "history_score": null,
+        "reasons": [
+          "Inexpensive regularized baseline."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "linear_svr",
+        "representation": "pca",
+        "cost": 0.48,
+        "exploration_key": 0.2713230918101756,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.spline_ridge",
+        "score": 1.1729996370754265,
+        "prior_score": 1.1729996370754265,
+        "history_score": null,
+        "reasons": [
+          "Tests smooth additive effects while regularizing the fitted coefficients."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "spline_ridge",
+        "representation": "raw",
+        "cost": 0.6,
+        "exploration_key": 0.7608689611733767,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.spline_ridge",
+        "score": 1.165767570917464,
+        "prior_score": 1.165767570917464,
+        "history_score": null,
+        "reasons": [
+          "Tests smooth additive effects while regularizing the fitted coefficients."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "spline_ridge",
+        "representation": "pca",
+        "cost": 0.72,
+        "exploration_key": 0.9507100194791828,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.random_features",
+        "score": 1.1329996370754265,
+        "prior_score": 1.1329996370754265,
+        "history_score": null,
+        "reasons": [
+          "Tests nonlinear kernel-like effects with a bounded random-feature map."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "random_features",
+        "representation": "raw",
+        "cost": 0.6,
+        "exploration_key": 0.7216751431172939,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.adaboost",
+        "score": 1.1269371748937829,
+        "prior_score": 1.1269371748937829,
+        "history_score": null,
+        "reasons": [
+          "Tests a complementary ensemble of shallow decision trees."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "adaboost",
+        "representation": "raw",
+        "cost": 0.7,
+        "exploration_key": 0.5257869201161658,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.random_features",
+        "score": 1.125767570917464,
+        "prior_score": 1.125767570917464,
+        "history_score": null,
+        "reasons": [
+          "Tests nonlinear kernel-like effects with a bounded random-feature map."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "random_features",
+        "representation": "pca",
+        "cost": 0.72,
+        "exploration_key": 0.6228822925418898,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.adaboost",
+        "score": 1.1190234428379107,
+        "prior_score": 1.1190234428379107,
+        "history_score": null,
+        "reasons": [
+          "Tests a complementary ensemble of shallow decision trees."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "adaboost",
+        "representation": "pca",
+        "cost": 0.84,
+        "exploration_key": 0.028496073892381454,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.decision_tree",
+        "score": 1.1060238057624843,
+        "prior_score": 1.1060238057624843,
+        "history_score": null,
+        "reasons": [
+          "Tests compact threshold rules; depth and pruning are tunable."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "decision_tree",
+        "representation": "raw",
+        "cost": 0.15,
+        "exploration_key": 0.9031985690940043,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.decision_tree",
+        "score": 1.1034485561522427,
+        "prior_score": 1.1034485561522427,
+        "history_score": null,
+        "reasons": [
+          "Tests compact threshold rules; depth and pruning are tunable."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "decision_tree",
+        "representation": "pca",
+        "cost": 0.18,
+        "exploration_key": 0.07049144697347497,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.pls",
+        "score": 1.0863527763378786,
+        "prior_score": 1.0863527763378786,
+        "history_score": null,
+        "reasons": [
+          "Tests a supervised low-dimensional projection for correlated predictors."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "pls",
+        "representation": "raw",
+        "cost": 0.4,
+        "exploration_key": 0.20657328184566712,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.pls",
+        "score": 1.0807957912223976,
+        "prior_score": 1.0807957912223976,
+        "history_score": null,
+        "reasons": [
+          "Tests a supervised low-dimensional projection for correlated predictors."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "pls",
+        "representation": "pca",
+        "cost": 0.48,
+        "exploration_key": 0.8789877493437643,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.knn",
+        "score": 0.9699895407549662,
+        "prior_score": 0.9699895407549662,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "knn",
+        "representation": "raw",
+        "cost": 0.35,
+        "exploration_key": 0.0842255935583401,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.knn",
+        "score": 0.964934312838683,
+        "prior_score": 0.964934312838683,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "knn",
+        "representation": "pca",
+        "cost": 0.42,
+        "exploration_key": 0.8294994886221545,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.huber",
+        "score": 0.9594534891891836,
+        "prior_score": 0.9594534891891836,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "huber",
+        "representation": "raw",
+        "cost": 0.5,
+        "exploration_key": 0.5335116845622478,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.huber",
+        "score": 0.9529996370754265,
+        "prior_score": 0.9529996370754265,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "huber",
+        "representation": "pca",
+        "cost": 0.6,
+        "exploration_key": 0.9823522850287048,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.rbf_svr",
+        "score": 0.9306852819440055,
+        "prior_score": 0.9306852819440055,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "rbf_svr",
+        "representation": "raw",
+        "cost": 1.0,
+        "exploration_key": 0.9455152441391864,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.rbf_svr",
+        "score": 0.921154263963573,
+        "prior_score": 0.921154263963573,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "rbf_svr",
+        "representation": "pca",
+        "cost": 1.2,
+        "exploration_key": 0.6738112370687146,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.kernel_ridge",
+        "score": 0.921154263963573,
+        "prior_score": 0.921154263963573,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "kernel_ridge",
+        "representation": "raw",
+        "cost": 1.2,
+        "exploration_key": 0.7058952986679691,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.kernel_ridge",
+        "score": 0.9108001960694889,
+        "prior_score": 0.9108001960694889,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "kernel_ridge",
+        "representation": "pca",
+        "cost": 1.44,
+        "exploration_key": 0.6876177512871325,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.mlp",
+        "score": 0.8901387711331891,
+        "prior_score": 0.8901387711331891,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "mlp",
+        "representation": "raw",
+        "cost": 2.0,
+        "exploration_key": 0.6735080916785833,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.mlp",
+        "score": 0.8776224568377884,
+        "prior_score": 0.8776224568377884,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "mlp",
+        "representation": "pca",
+        "cost": 2.4,
+        "exploration_key": 0.3270353927117568,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.raw.gaussian_process",
+        "score": 0.8613705638880109,
+        "prior_score": 0.8613705638880109,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "gaussian_process",
+        "representation": "raw",
+        "cost": 3.0,
+        "exploration_key": 0.8429602869793305,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      },
+      {
+        "id": "regression.tabular.pca.gaussian_process",
+        "score": 0.8473943696504951,
+        "prior_score": 0.8473943696504951,
+        "history_score": null,
+        "reasons": [
+          "Compatible alternative retained for exploration."
+        ],
+        "source": "heuristic_cold_start",
+        "history_datasets": 0,
+        "compatible_history_datasets": 0,
+        "family": "gaussian_process",
+        "representation": "pca",
+        "cost": 3.5999999999999996,
+        "exploration_key": 0.3404941962400625,
+        "exploration_fraction": 0.2,
+        "history_warnings": []
+      }
+    ],
+    "search": {
+      "elapsed_s": 1.8633588370012149,
+      "budget_s": 20.0,
+      "n_trials": 4,
+      "n_completed": 4,
+      "n_failed": 0,
+      "n_screened": 0,
+      "optuna_trials": 0,
+      "worker_starts": 1,
+      "peak_worker_tree_rss_mb": 136.3828125,
+      "memory_limit_mb": 2048,
+      "policy": "coverage_first",
+      "stop_reason": "trial_limit",
+      "depth": "standard",
+      "coverage_waves": 1,
+      "duplicate_proposals_reused": 0,
+      "stages": {
+        "baseline": {
+          "attempted": 1,
+          "completed": 1,
+          "elapsed_s": 1.2832909469998413
+        },
+        "anchor": {
+          "attempted": 1,
+          "completed": 1,
+          "elapsed_s": 0.049895509000634775
+        },
+        "challenge": {
+          "attempted": 2,
+          "completed": 2,
+          "elapsed_s": 0.509633264000513
+        }
+      },
+      "unused_budget_s": 18.136641162998785,
+      "max_trials": 4,
+      "n_distinct_full_cv": 4,
+      "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+      "cleanup_and_reporting_seconds_included": false,
+      "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."
+    },
+    "settings": {
+      "time_budget_s": 20.0,
+      "max_trials": 4,
+      "shortlist_size": 4,
+      "finalists": 1,
+      "folds": 2,
+      "seed": 42,
+      "trial_timeout_s": 8.0,
+      "memory_limit_mb": 2048,
+      "threads_per_trial": 1,
+      "exploration_fraction": 0.2,
+      "selection_tolerance": 0.005,
+      "selection_mode": "accuracy",
+      "objective_weights": {
+        "accuracy": 70.0,
+        "latency": 20.0,
+        "size": 10.0
+      },
+      "accuracy_guardrail": 0.02,
+      "search_depth": "standard",
+      "ensemble": false,
+      "symbolic": "off",
+      "signal_backends": false,
+      "history_path": null,
+      "routing": "adaptive",
+      "cache_features": true,
+      "holdout_fraction": 0.0,
+      "search_policy": "coverage_first",
+      "anchor_count": 6,
+      "candidate_ids": null,
+      "candidate_parameters": null,
+      "retain_candidates": false
+    },
+    "model_bytes": 4849,
+    "latency_ms_per_row": 0.046020796872880965,
+    "latency_measurement": "Median of three warmed prediction batches on this host; not a deployment latency guarantee.",
+    "equation": null,
+    "equation_details": null,
+    "warnings": [
+      "The trial-count limit stopped search while time remained. Raise max_trials as well as the time budget to search further.",
+      "Validation scores were used to select this pipeline and are optimistic selection evidence. Evaluate on untouched labelled data to measure independent performance."
+    ],
+    "test_data_used_for_selection": false,
+    "validation_metrics": {
+      "rmse": 8.919040572274335,
+      "mae": 7.515386212719732,
+      "r2": 0.981845626345805
+    },
+    "validation_metrics_note": "Pooled OOF diagnostic metrics; the selection objective above is the mean of fold scores.",
+    "model_sha256": "97fc8681dfe57ae63084f34430bfb77b6af9f800859f9d013961073a1ec72a09"
+  }
+}

@@ -1,0 +1,24 @@
+# CeSR 0.14 direct versions exercised on Linux / Python 3.12.14.
+# Includes optional signal, symbolic and test packages. Not a cross-platform lock.
+# Normal core installation uses pyproject.toml; this file records the validation host.
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.7.2
+joblib==1.5.3
+sympy==1.14.0
+psutil==7.2.2
+streamlit==1.67.0
+optuna==4.9.0
+matplotlib==3.10.8
+threadpoolctl==3.6.0
+pytest==9.2.0
+PyWavelets==1.10.0
+aeon==1.6.0
+sktime==0.39.0
+numba==0.62.1
+llvmlite==0.45.1
+pycatch22==0.6.0
+pysr==2.7.2
+juliacall==0.9.36
+juliapkg==0.1.28

@@ -1,0 +1,11 @@
+{
+  "scope": "Generated functional workflow, not published benchmark accuracy",
+  "model_run_id": "912c268a4d284ae0a50c241037568f1e",
+  "train_rows": 180,
+  "evaluation_rows": 96,
+  "prediction_rows": 96,
+  "independent_input_overlap": 0,
+  "preference_policy_satisfied": true,
+  "cancelled": true,
+  "export_bytes": 278927
+}

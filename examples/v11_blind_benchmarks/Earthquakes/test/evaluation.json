@@ -1,0 +1,58 @@
+{
+  "accuracy": 0.7482014388489209,
+  "balanced_accuracy": 0.5,
+  "f1_macro": 0.4279835390946502,
+  "n": 139,
+  "correct": 104,
+  "labels": [
+    "0",
+    "1"
+  ],
+  "confusion_matrix": [
+    [
+      104,
+      0
+    ],
+    [
+      35,
+      0
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.7482014388489209,
+      "recall": 1.0,
+      "f1-score": 0.8559670781893004,
+      "support": 104.0
+    },
+    "1": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 35.0
+    },
+    "accuracy": 0.7482014388489209,
+    "macro avg": {
+      "precision": 0.37410071942446044,
+      "recall": 0.5,
+      "f1-score": 0.4279835390946502,
+      "support": 139.0
+    },
+    "weighted avg": {
+      "precision": 0.5598053930955955,
+      "recall": 0.7482014388489209,
+      "f1-score": 0.6404357995085412,
+      "support": 139.0
+    }
+  },
+  "published_comparison": {
+    "model": "FCN",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13568465/",
+    "published_accuracy": 0.801,
+    "absolute_accuracy_difference": -0.05279856115107917,
+    "note": "Point estimates only; verify matching split, preprocessing and protocol. This does not establish statistical superiority."
+  },
+  "test_sha256": "0a474de00135797087448af3b9f212f80282a15bce676d591d078a5deed704ca",
+  "train_sha256": "87ba4d664dceced7cf7aa55e6d98ab5e6306fd53d578a4366823f71884bc8cb9",
+  "note": "One fixed-model test evaluation; identical-file and provided-group checks do not prove independence."
+}

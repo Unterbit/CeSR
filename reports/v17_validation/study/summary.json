@@ -1,0 +1,277 @@
+{
+  "format": "cesr-frozen-audit-1",
+  "name": "Synthetic development frozen arms",
+  "completed_at": "2026-11-30T15:22:47.032925+00:00",
+  "plan_sha256": "b6c52f802ca39584365f47ab027b0e51636040f71d218b395970b8541311ba70",
+  "evidence_classes": [
+    "synthetic_development"
+  ],
+  "registered_runs": 2,
+  "completed_outcomes": 2,
+  "variants": [
+    {
+      "variant": "cold",
+      "role": "blind_search",
+      "registered_runs": 1,
+      "evaluated_runs": 1,
+      "successful_models": 1,
+      "delivered_models": 1,
+      "reference_completed_runs": null,
+      "reference_denominator": 0,
+      "reference_reached": 0,
+      "strict_match_or_beat_rate": null,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 2.8853800509969005,
+      "mean_selector_regret": 0.06666666666666665
+    },
+    {
+      "variant": "neighbor",
+      "role": "blind_search",
+      "registered_runs": 1,
+      "evaluated_runs": 1,
+      "successful_models": 1,
+      "delivered_models": 1,
+      "reference_completed_runs": null,
+      "reference_denominator": 0,
+      "reference_reached": 0,
+      "strict_match_or_beat_rate": null,
+      "all_registered_outcomes_present": true,
+      "summed_training_wall_s": 3.3168403130002844,
+      "mean_selector_regret": 0.06666666666666665
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "synthetic_125__neighbor__s42",
+      "dataset": "synthetic_125",
+      "variant": "neighbor",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.8333333333333334,
+      "metric": "accuracy",
+      "selection_score": 0.8333333333333333,
+      "training_wall_s": 3.3168403130002844,
+      "selected_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "evaluated_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "delivered_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "reference_met": null,
+        "score": 0.8333333333333334,
+        "reference_score": null,
+        "metric": "accuracy",
+        "loss_gap": null,
+        "status": "not_scored"
+      },
+      "selector_regret": {
+        "value": 0.06666666666666665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.9,
+        "best_audit_candidate": "trial-4",
+        "evaluated_candidates": 9,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.06666666666666665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.9,
+        "best_audit_candidate": "trial-4",
+        "evaluated_candidates": 9,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    },
+    {
+      "run_id": "synthetic_125__cold__s42",
+      "dataset": "synthetic_125",
+      "variant": "cold",
+      "role": "blind_search",
+      "seed": 42,
+      "status": "complete",
+      "score": 0.8333333333333334,
+      "metric": "accuracy",
+      "selection_score": 0.8333333333333333,
+      "training_wall_s": 2.8853800509969005,
+      "selected_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "evaluated_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "delivered_pipeline": {
+        "trial": 7,
+        "pipeline_id": "classification.tabular.raw.logistic",
+        "name": "Original inputs \u2192 Logistic regression",
+        "family": "logistic",
+        "representation": "raw",
+        "backend": "sklearn",
+        "params": {
+          "scaler": "robust",
+          "C": 0.02377493168695172,
+          "class_weight": null
+        },
+        "seed": 42,
+        "id": "classification.tabular.raw.logistic"
+      },
+      "model_delivery_status": "complete",
+      "reference_completed": null,
+      "reference_status": "not_applicable",
+      "score_source": "frozen_delivered_model",
+      "comparison": {
+        "reference_met": null,
+        "score": 0.8333333333333334,
+        "reference_score": null,
+        "metric": "accuracy",
+        "loss_gap": null,
+        "status": "not_scored"
+      },
+      "selector_regret": {
+        "value": 0.06666666666666665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.9,
+        "best_audit_candidate": "trial-4",
+        "evaluated_candidates": 9,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector.",
+        "pool": "retained_completed_candidates"
+      },
+      "feasible_selector_regret": {
+        "value": 0.06666666666666665,
+        "metric": "accuracy",
+        "status": "measured_retrospectively",
+        "best_audit_score": 0.9,
+        "best_audit_candidate": "trial-4",
+        "evaluated_candidates": 9,
+        "use": "diagnostic_only",
+        "limitation": "The best audit-set candidate has a retrospective selection advantage; this is not an unbiased estimate of an achievable deployment selector."
+      },
+      "reference_recipe": null,
+      "error": null
+    }
+  ],
+  "diagnoses": [
+    {
+      "dataset": "synthetic_125",
+      "seed": 42,
+      "variant": "neighbor",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.9,
+      "best_audited_variant": "neighbor",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    },
+    {
+      "dataset": "synthetic_125",
+      "seed": 42,
+      "variant": "cold",
+      "finding": "tested_portfolio_has_not_demonstrated_reference_parity",
+      "best_audited_score": 0.9,
+      "best_audited_variant": "neighbor",
+      "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "dataset": "synthetic_125",
+      "seed": 42,
+      "variant_a": "cold",
+      "variant_b": "neighbor",
+      "interval": {
+        "available": true,
+        "metric": "accuracy",
+        "improvement_a_over_b": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "level": 0.95,
+        "repeats": 1000,
+        "method": "paired IID row percentile bootstrap",
+        "seed": 42,
+        "limitation": "Conditional on these frozen models and independent evaluation rows; not a confidence interval across training samples, tasks, or publication methods."
+      }
+    }
+  ],
+  "limitations": [
+    "Published targets are scalar point references; no equivalence or significance against them is established.",
+    "The best audited candidate is retrospective diagnostic evidence, never the deployed selection.",
+    "Reference reproduction variants are reference-informed and excluded from blind-search claims. Their score comes from a TRAIN-CV-frozen requested reference candidate; successful baseline delivery never counts as reference completion.",
+    "RMSE magnitudes are not averaged across datasets with different target units.",
+    "Single-seed development re-evaluations do not establish consistency on unseen dataset families.",
+    "Backend caches are not reset between runs; compilation and process startup contribute to the measured budgets."
+  ]
+}

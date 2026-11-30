@@ -1,0 +1,694 @@
+{
+  "format": "cesr-frozen-audit-1",
+  "created_at": "2026-11-24T18:03:37.266902+00:00",
+  "name": "Seven-task v0.15 development evaluation",
+  "repo": "/workspace/scratch/9c1319e492b5/cesr_v15",
+  "datasets": [
+    {
+      "name": "ECGFiveDays",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/ECGFiveDays/ECGFiveDays_TRAIN.ts",
+        "sha256": "8e480605d6308ede53bf1f80694ec36f2b36e34ffc44e2090f5c182f44417d0f"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/ECGFiveDays/ECGFiveDays_TEST.ts",
+        "sha256": "8740d881e1992ba27e84848cac5aab2d68f5c41595a51895e4a7e25257cf07e7"
+      },
+      "reference": {
+        "score": 1.0,
+        "metric": "accuracy",
+        "methods": [
+          "Arsenal",
+          "BOSS",
+          "FreshPRINCE",
+          "H-InceptionTime",
+          "HC1",
+          "HC2",
+          "Hydra",
+          "InceptionTime",
+          "MR",
+          "MR-Hydra",
+          "MiniROCKET",
+          "MrSQM",
+          "RISE",
+          "RIST",
+          "ROCKET",
+          "STC",
+          "TDE",
+          "TS-CHIEF",
+          "cBOSS"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.freshprince",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.inceptiontime",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.multirocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.mr_hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.minirocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.rocket",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.stc",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "SwedishLeaf",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/SwedishLeaf/SwedishLeaf_TRAIN.ts",
+        "sha256": "e99bb629e14a421bfbc1882b98cae2c44f7e941c32e547e97c612b480d0bf5be"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/SwedishLeaf/SwedishLeaf_TEST.ts",
+        "sha256": "f9227efdfdaf8583c279c056e33fbbab7660dce4f17628b7f62c3e767ed3c58c"
+      },
+      "reference": {
+        "score": 0.9792,
+        "metric": "accuracy",
+        "methods": [
+          "Hydra",
+          "MR-Hydra",
+          "WEASEL-2"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.mr_hydra",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          },
+          {
+            "pipeline_id": "classification.signal_window.raw.weasel2",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "CricketX",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/CricketX/CricketX_TRAIN.ts",
+        "sha256": "e5b170e5c591b90e982fa3292344f26bfa40f5ff2d785af3e02582b0b6d87eb7"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/CricketX/CricketX_TEST.ts",
+        "sha256": "27de3f355366ce93cb36c2c3a64eabe94011e94011e261403040d8751db6063b"
+      },
+      "reference": {
+        "score": 0.8487179487179487,
+        "metric": "accuracy",
+        "methods": [
+          "InceptionTime"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.inceptiontime",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "SonyAIBORobotSurface2",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/SonyAIBORobotSurface2/SonyAIBORobotSurface2_TRAIN.ts",
+        "sha256": "c34a4ebc0d5267cd8a402ae2d497a705541ce89eb6f4f8df1897cd1eb03f5cd0"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/SonyAIBORobotSurface2/SonyAIBORobotSurface2_TEST.ts",
+        "sha256": "d26fa3dba6dbef0f726c7387385ad236d928aedd94c5722b5d83b8a7334add9d"
+      },
+      "reference": {
+        "score": 0.9737670514165792,
+        "metric": "accuracy",
+        "methods": [
+          "ResNet"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.resnet",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "Meat",
+      "task": "classification",
+      "metric": "accuracy",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/Meat/Meat_TRAIN.ts",
+        "sha256": "869616b76404b0e4b56098647e3ffbf84c20e25b8a3e24baff8939bed77e889a"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/Meat/Meat_TEST.ts",
+        "sha256": "06fe6af71bd6ac5ecd137d32df58a021e373237ebbc9e33b8d5faad9aa81b350"
+      },
+      "reference": {
+        "score": 1.0,
+        "metric": "accuracy",
+        "methods": [
+          "ResNet"
+        ],
+        "source": "doi:10.1007/s10618-024-01022-1",
+        "recipes": [
+          {
+            "pipeline_id": "classification.signal_window.raw.resnet",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01022-1",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "WindTurbinePower",
+      "task": "regression",
+      "metric": "rmse",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/WindTurbinePower/WindTurbinePower_TRAIN.ts",
+        "sha256": "1cbc5a5e486a5faabd6bd3ebb7734a75f81a2b196a4a739d4c2cac3e7007f8f0"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/WindTurbinePower/WindTurbinePower_TEST.ts",
+        "sha256": "be1d18525f316907f1526c42d825815d393ec94102598bcd62a166ca39314e4c"
+      },
+      "reference": {
+        "score": 44.72410256838194,
+        "metric": "rmse",
+        "methods": [
+          "FreshPRINCE"
+        ],
+        "source": "doi:10.1007/s10618-024-01027-w",
+        "recipes": [
+          {
+            "pipeline_id": "regression.signal_window.raw.freshprince",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01027-w",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    },
+    {
+      "name": "NaturalGasPricesSentiment",
+      "task": "regression",
+      "metric": "rmse",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_data/v13_fresh_train/NaturalGasPricesSentiment/NaturalGasPricesSentiment_TRAIN.ts",
+        "sha256": "d87082ecba77425584ed65b6f2c53af184d995783df7284e88464c3593f31341"
+      },
+      "test": {
+        "path": "/workspace/scratch/9c1319e492b5/cesr_v15/benchmark_holdout/v13_fresh/NaturalGasPricesSentiment/NaturalGasPricesSentiment_TEST.ts",
+        "sha256": "6e0af6cbb0543dfca91374fdf9913e2edf0ca72842a567b30ba6f25c3470f95e"
+      },
+      "reference": {
+        "score": 0.0468146191302293,
+        "metric": "rmse",
+        "methods": [
+          "TSF"
+        ],
+        "source": "doi:10.1007/s10618-024-01027-w",
+        "recipes": [
+          {
+            "pipeline_id": "regression.signal_window.raw.tsf",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01027-w",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "trial_timeout_s": 60.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "folds": 3,
+        "finalists": 4,
+        "selection_tolerance": 0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "symbolic": "off",
+        "signal_backends": true,
+        "search_policy": "coverage_first",
+        "routing": "adaptive"
+      }
+    }
+  ],
+  "seeds": [
+    42
+  ],
+  "jobs": [
+    {
+      "run_id": "WindTurbinePower__coverage_first_120s__s42",
+      "dataset": "WindTurbinePower",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "SwedishLeaf__coverage_first_120s__s42",
+      "dataset": "SwedishLeaf",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "SonyAIBORobotSurface2__coverage_first_120s__s42",
+      "dataset": "SonyAIBORobotSurface2",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "NaturalGasPricesSentiment__coverage_first_120s__s42",
+      "dataset": "NaturalGasPricesSentiment",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "Meat__coverage_first_120s__s42",
+      "dataset": "Meat",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "CricketX__coverage_first_120s__s42",
+      "dataset": "CricketX",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    },
+    {
+      "run_id": "ECGFiveDays__coverage_first_120s__s42",
+      "dataset": "ECGFiveDays",
+      "variant": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "max_trials": 40,
+        "shortlist_size": 24,
+        "finalists": 4,
+        "folds": 3,
+        "seed": 42,
+        "trial_timeout_s": 60.0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "exploration_fraction": 0.2,
+        "selection_tolerance": 0,
+        "ensemble": true,
+        "symbolic": "off",
+        "signal_backends": true,
+        "history_path": null,
+        "routing": "adaptive",
+        "cache_features": true,
+        "holdout_fraction": 0.0,
+        "search_policy": "coverage_first",
+        "anchor_count": 6,
+        "candidate_ids": null,
+        "candidate_parameters": null,
+        "retain_candidates": true
+      },
+      "unavailable_reference": false
+    }
+  ],
+  "source_files": {
+    "paretosignal/__init__.py": "28b6bf0ac4779e5c271aae2fd899aae195437f941fb9fefc1c5278aa5034d677",
+    "paretosignal/advanced_benchmarks.py": "c1cbf5d34a366d1ef5f70269262ef3a99bf6fe4b3ad67ac7eb1241175160bf62",
+    "paretosignal/auto_views.py": "f06ba38ada343697e84f53a644004fee845514659bbe36597efc87c012899306",
+    "paretosignal/automl/__init__.py": "88dade243e6c00889134ec1f39a887b3f0a9027a0a6ee221b67b7dc2a959c4a9",
+    "paretosignal/automl/artifacts.py": "87f0abad18a9a29b618bbcd4b5bfd38989e7a2d47a91988d47297d7fd00bc6f0",
+    "paretosignal/automl/audit_protocol.py": "2e2ff2c1fb0fbf7fc54938f70fc401fe9fd176f42cc9a50205af9fef161cc15e",
+    "paretosignal/automl/audits.py": "135bff9127d989b3d05f3763033fc565786fd1c3804a3ad0b935a6613a9bd191",
+    "paretosignal/automl/cli.py": "7a893346bd7f67a047c575fe7a775c5135061cc227b80e25a7d8b489abf264fa",
+    "paretosignal/automl/contracts.py": "b72a73333ef09e6b861ff90115023e523d51ab5a73037c5244fad3ae42d4e336",
+    "paretosignal/automl/data.py": "7447057a90898fb13486fad0fd517eb400efbe18d266ae3783b02a511fa52854",
+    "paretosignal/automl/engine.py": "1be9d4f26bc2ff812593bbd2299786a0cfd739b6de898bd88949504318704fc9",
+    "paretosignal/automl/ensembles.py": "147a03c3ccf2ae4a181c0a6bebcca86baed1cd1740667e7c712c309e179c24d9",
+    "paretosignal/automl/intake.py": "6361cd920ef2729dbb068b06c58943e7c1970f7d7e4508580d6e186f2d7e69b4",
+    "paretosignal/automl/llm.py": "fe0277db4f33d81f7200dafec59450af2877256cd51f645c108dc551bfd2d668",
+    "paretosignal/automl/metrics.py": "b4dba3ede2ea2219e4432cb59763ff5a093ad3d616bed8dbbbc04caff6ceb609",
+    "paretosignal/automl/models.py": "76241a43edcedce67b66634362b65592f40f4fedbf8557b6b4f079519fe9a6ae",
+    "paretosignal/automl/reference_adapters.py": "a4d12a1433fb6ecff4d547da1826a97ec79318709a21f0b0793526ffed518225",
+    "paretosignal/automl/registry.py": "75eb108964af0380c924478ea3840ec9d6516c95ff8772956b59a9fbb4844020",
+    "paretosignal/automl/representations.py": "ddd835e34fe23ea301631a256f37cd71c8293e2412b753f354bf58dd7307403b",
+    "paretosignal/automl/resources.py": "dc478bddaf1cd28fdadd3ae30b15f5531ab295f09962b67ee5a071632e318237",
+    "paretosignal/automl/routing.py": "e4360f118daf79586155beca9002cec5dab5f2961003a16f016f36ca2c24cce9",
+    "paretosignal/automl/scheduling.py": "d060c93a371d40944e86a5e3c3c04f3df7f484e40f4439c8c7cfd7f306f7cecf",
+    "paretosignal/automl/symbolic.py": "0d4c2416aceb693e0810721938c46e6c39f50302dbb93986c43772adf0a140a6",
+    "paretosignal/automl/validation.py": "bfa3a04c0dbab4ee65f642de10a2379da594821db6aeac778f6075adbd602c6f",
+    "paretosignal/automl/worker.py": "ee97687dfe0fba15d1509e820b99a78f7e542287f3cea4b8d521c1f5d50a420e",
+    "paretosignal/benchmarks.py": "6d6fee3d820111f543f128c9c1e13ba1891a643f0995864cd4930789b95034fe",
+    "paretosignal/blind_cli.py": "5714c06238cc25d95f2a475ade86b95c9433985cdafb90db9c9e718147513748",
+    "paretosignal/blind_cli_v11.py": "1635e2933c5c40996425de69f4fcbeac7b88586d3d52ed1863c59a0536480cc3",
+    "paretosignal/blind_dashboard.py": "f13d8e25ba01d5e6c3510e9d9a716892afe89877f24d3070f5a517c066a18520",
+    "paretosignal/blind_models.py": "1f2c719ae993c6d9c9e20b863eac07b16c5f4fafcc78c4e277d6be0745b505da",
+    "paretosignal/blind_search.py": "9e2f28bb1170c742070207cab3080cbe5450754219c92cdbd506011baf9ed58a",
+    "paretosignal/blind_search_v11.py": "9c8dd3b1d1ba6944655cf3032444d824b40a8e5b9e87972ea6ff0e4f60bea82a",
+    "paretosignal/cli.py": "d55b43da8cf4ff5ad0a0e0cf7401d916546470502b7c617d5feb8685a77eee69",
+    "paretosignal/comparison.py": "5023562bb228edc5a174052b457233b48becd85c7f949e7d1ea434b6e446989e",
+    "paretosignal/complexity.py": "907d5c486fc08f90227f225dfc25ebd25cb2388187f0356886ac38d3070f7f7f",
+    "paretosignal/datasets.py": "6e03db038812acd84bc44b33ece7b75eb1f91f976578c437d0b6d43eaf49f05c",
+    "paretosignal/engine.py": "30c42dbe785fea86a7b4c4e71cb904449f3be8e2bbd31a47d20ba9d4874ece0e",
+    "paretosignal/evaluation.py": "e9a6d8bb056d98fa149ee2a118db1e36f87c22cbfc9c0b1e65cf8705c7aed19e",
+    "paretosignal/evaluation_cli.py": "9bcd14c98b7a445ea5a6d80927fb3837c6dc136208368953a024fccc28941df9",
+    "paretosignal/features.py": "e05d3cd45a9e39295b475faf9ba0e0bbc3dd20004acf3e8559907751ec89a977",
+    "paretosignal/geometry.py": "44e365a37418f7510d97ae63408594f5ef8100531a3c266f229e8293ae91dcff",
+    "paretosignal/goal_cli.py": "88c68a8ce5f2fe33dcfc5b7abd2852605480d7d16f66e63800fd7762c534d7dd",
+    "paretosignal/measurement.py": "3f2a1080aa9de839df14b14d57a5a88fc371fda3b17233e597bc23e5d2b0fa75",
+    "paretosignal/optimization.py": "f1ff3138eb6799dc0d73c0000743ea536b89e548fb70d49d83bc9feaf9ba0f98",
+    "paretosignal/oscillator.py": "b53dc10279f8d21f9c54d0f9f2ff58c6deff3e7282d2e3932b2f966408fd6e77",
+    "paretosignal/output_paths.py": "7c5fdbce0dc90be828ff542c17c982210790f7b196b7fb36ae09ca19d78cf32a",
+    "paretosignal/plots.py": "2416509797ba0f39af11500203c5430ade97d666f18639c2fc1f499c838ae929",
+    "paretosignal/predict_selected.py": "bee2bdf2ff1a3ec3cf1ebaa9d4cdc0c3b6e1c923791a787016364b8cf43bb247",
+    "paretosignal/profile.py": "1442537fac2ce9bb4bb77f7255056fe3e7e12a7b9091d3370978018563968b25",
+    "paretosignal/published_import.py": "2a1e2a8c12d7cd7409a088ac41a529b0b194d3ac634f44033c85aba3466ed96b",
+    "paretosignal/rankings.py": "e937e65929672ebf0da3f0b9108130d98d9c11c2b2cdbe0473b874a70300c447",
+    "paretosignal/recording_cli.py": "8358de7a035885041f2b1939be62bea7670bf60c854247103707d0e83dc97af0",
+    "paretosignal/recordings.py": "a54ad998c2716124d46512f9e9b8476018c5411d92fa7a6fb6a964808422a1ca",
+    "paretosignal/robust_search.py": "ef8d6935cb526a0d04744286562998945db7749f72669afc424b6ef2abea13f4",
+    "paretosignal/runner.py": "fa308251e11d14c40801ffe088864b24eba8fb9219fa140180367a2c03b908c5",
+    "paretosignal/stress.py": "d159d45719b520309c67c5f9e84c27b3dbe084a0b7edee5e1f07be612187f1e8",
+    "paretosignal/strong_classification.py": "38359efd204b18978d0072f64c0945ed9b1962706dce9349d1e48a1632e1dca1",
+    "paretosignal/strong_regression.py": "83431c88f68402464b940c8991da5b24d1242322d110799f395261077e3830d7",
+    "paretosignal/symbolic.py": "b7f5b424b6de65f72b11c12d5a7aef623c1b655cfd8d0a58d4744c54aa24a315",
+    "paretosignal/synthetic.py": "947ec58a194ea85156ec4b0e81d325d6c0c557c7c33af3f5e8ad407e9610950f",
+    "paretosignal/threshold.py": "345caf4f061537160d254c70148f85cb4c4ac06ea58eafa96a7fbad38c3e95c8",
+    "paretosignal/trial_worker.py": "068d1a2b84210c041bba7b5ba388d38e12497218f9f20044045ae15af4bd6fd7",
+    "paretosignal/workbench.py": "3632e8ade610e6aa057fda9db10407f0e6f5a6b891ee5cf62a6e249aa25d01de",
+    "paretosignal/workbench_cli.py": "9b6b5dce29f067462bc6b8cc8fb290c46611c5fbfb1d5447eba966e8443e53d4",
+    "pyproject.toml": "fedbc2cc519614b03b16cf5fb6ef33ef765e89721df2a0f9dc4cbc98628714bf",
+    "scripts/audit_v15.py": "8bc13bd1e8218f069e6a1d2d37158c5f5c7d552ba3c45bbb102e4a730f5d771c"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.7.2",
+      "optuna": "4.9.0",
+      "joblib": "1.5.3",
+      "psutil": "7.2.2",
+      "aeon": "1.6.0",
+      "sktime": "0.39.0",
+      "numba": "0.62.1",
+      "pycatch22": "0.6.0",
+      "tsfresh": "0.21.2",
+      "tensorflow": null,
+      "tensorflow-cpu": "2.21.0",
+      "torch": "2.15.0+cpu",
+      "keras": "3.15.1",
+      "pysr": null,
+      "PyWavelets": "1.10.0",
+      "llvmlite": "0.45.1",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "order_seed": 2026,
+  "max_concurrent_runs": 2,
+  "rules": {
+    "training_inputs": "TRAIN features/labels and predeclared task/settings only; reference scores are never supplied to AutoML.",
+    "test_boundary": "Every terminal training outcome and candidate model is sealed before TEST is opened.",
+    "selection": "The exported model is selected using TRAIN CV only and never replaced by the diagnostic TEST winner.",
+    "failures": "All declared fits remain in the denominator; no post-TEST retraining or substitution.",
+    "reference_fidelity": "Architecture availability and source-declared recipe configuration do not establish published-score reproduction.",
+    "compute": "Shared per-run wall budget and per-trial caps are recorded. max_concurrent_runs declares the orchestration ceiling; the coordinator must honor it when scheduling distinct run IDs. The built-in train command is serial. Backend compilation/cache state is not reset between runs; randomized job order does not eliminate warmup effects.",
+    "uncertainty": "No significance/equivalence against scalar publication scores. Paired IID bootstrap only when independent evaluation rows are explicitly declared.",
+    "reference_winner": "A best-of-published-methods point target has a retrospective selection advantage.",
+    "scope": "Protocol checks detect accidental changes, not malicious access to files in the same process."
+  },
+  "plan_sha256": "514c567c5dd3d2850543f399fbc42e8784bf47e5a394e04e9ac8297526ca5ef6"
+}

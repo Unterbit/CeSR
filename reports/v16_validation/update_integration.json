@@ -1,0 +1,95 @@
+{
+  "format": "cesr-v16-update-integration-1",
+  "started_at": "2026-11-30T12:07:14.288337+00:00",
+  "finished_at": "2026-11-30T12:08:48.833014+00:00",
+  "status": "passed",
+  "scope": "Actual CLI source-update integration on a disposable v0.15 copy using the existing Python environment; no installation, training, or public-data scoring.",
+  "python": "/workspace/scratch/9c1319e492b5/venv/bin/python",
+  "qa_target": "/workspace/scratch/9c1319e492b5/cesr_v16_update_integration_6_hsy21w/Existing CeSR QA",
+  "native_windows_tested": false,
+  "version_before": "0.15.0",
+  "version_after": "0.16.0",
+  "source_files_applied": 44,
+  "all_payload_hashes_verified": true,
+  "post_update_import_passed": true,
+  "runtime_scope": "studio",
+  "reapply_changed_files": 0,
+  "backup_count_after_reapply": 1,
+  "preserved_sentinels": [
+    ".venv/PRESERVE_ENVIRONMENT.txt",
+    "workspace/PRESERVE_SAVED_WORK.txt",
+    "models/PRESERVE_MODEL.bin",
+    "datasets/PRESERVE_DATA.csv",
+    "reports/PRESERVE_REPORT.txt"
+  ],
+  "environment_inventory_before": {
+    "distributions": 141,
+    "sha256": "b3d81631d93cbbbd3e5fecb0f0aabfcebbce43478acfab2f8ca55f860c99271b"
+  },
+  "environment_inventory_after": {
+    "distributions": 141,
+    "sha256": "b3d81631d93cbbbd3e5fecb0f0aabfcebbce43478acfab2f8ca55f860c99271b"
+  },
+  "packages_changed": false,
+  "environment_reused_without_symlink": true,
+  "api": {
+    "status": "passed",
+    "http_checks": 4,
+    "version": "0.16.0",
+    "catalogue": {
+      "total": 525,
+      "available": 432
+    },
+    "priorities_visible": true,
+    "search_depths": [
+      "quick",
+      "standard",
+      "deep"
+    ],
+    "static_bytes_match": true
+  },
+  "production_frozen_files_match_packaged_snapshot": true,
+  "temporary_archives_verified": true,
+  "product_crc_verified": true,
+  "patch_crc_verified": true,
+  "first_attempt": {
+    "status": "failed",
+    "classification": "QA harness asset-path error",
+    "original_error": "api failed (1): /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n  from starlette.testclient import TestClient as TestClient  # noqa\nTraceback (most recent call last):\n  File \"/workspace/scratch/9c1319e492b5/cesr_v16_update_integration_6_hsy21w/verify_target_api.py\", line 15, in <module>\n    assert health.status_code==index.status_code==script.status_code==css.status_code==200\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n ",
+    "diagnosis": "The harness requested styles.css, but the HTML and shipped asset correctly use style.css. Only the disposable QA script was corrected.",
+    "route_probe": [
+      {
+        "route": "/api/health",
+        "status_code": 200,
+        "content_type": "application/json",
+        "body_prefix": "{\"version\":\"0.16.0\",\"status\":\"ready\",\"active_run\":null,\"limits\":{\"upload_mb\":32,\"max_rows\":50000},\"formats\":[\""
+      },
+      {
+        "route": "/",
+        "status_code": 200,
+        "content_type": "text/html; charset=utf-8",
+        "body_prefix": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device"
+      },
+      {
+        "route": "/static/app.js?v=0.16.0",
+        "status_code": 200,
+        "content_type": "text/javascript; charset=utf-8",
+        "body_prefix": "'use strict';\n\nconst $ = (id) => document.getElementById(id);\nconst $$ = (selector, root = document) => [...ro"
+      },
+      {
+        "route": "/static/styles.css?v=0.16.0",
+        "status_code": 404,
+        "content_type": "application/json",
+        "body_prefix": "{\"detail\":\"Not Found\"}"
+      },
+      {
+        "route": "/static/style.css?v=0.16.0",
+        "status_code": 200,
+        "content_type": "text/css; charset=utf-8",
+        "body_prefix": ":root {\n  color-scheme:dark;\n  --paper:#090e19; --surface:#111a29; --surface-2:#152133; --ink:#e8eef9;\n  --mut"
+      }
+    ],
+    "product_change_required": false
+  },
+  "validation_distribution": "The complete new machine-readable validation is in the full release ZIP. The Quick Update preserves the existing reports directory."
+}

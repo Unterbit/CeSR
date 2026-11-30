@@ -1,0 +1,13 @@
+{
+  "quick_update_sha256": "b43b94954f6a5d3156701391682a84e67c7ac9edc2125ec1a74bbe8b8dc72838",
+  "update": "passed",
+  "legacy_predictions_byte_identical": true,
+  "prediction_rows": 120,
+  "user_workspace_preserved": true,
+  "schema_migration": "2 to 3",
+  "runs_before_and_after": 2,
+  "migration_backup_created": true,
+  "source_rollback": "passed",
+  "migrated_database_retained": true,
+  "platform": "linux"
+}

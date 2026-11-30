@@ -1,0 +1,3 @@
+# Example runs
+
+`v07_oscillator_success` contains outputs and synthetic_input.csv for a fresh seed-121 chronological comparison. The chosen PySR equation is in selected_symbolic_equation.txt and summary.json; best_pysr_equation.txt is the separate lowest-validation-error PySR equation, which may differ from the smaller near-best overall choice. `v07_oscillator_extrapolation_risk` contains a separate exploratory run illustrating why a tiny validation advantage may not extrapolate. `v07_pysr_quadratic` contains a real PySR verification run. Read `VALIDATION_V0_7.md` before interpreting these results. Only load joblib files you trust; dependency versions matter.

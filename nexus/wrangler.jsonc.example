@@ -1,0 +1,6 @@
+{
+  "name": "REPLACE-WITH-AUTHORIZED-PILOT-NAME",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "d1_databases": [{"binding": "DB", "database_name": "REPLACE-WITH-PRIVATE-D1-NAME", "database_id": "REPLACE-WITH-ACTUAL-D1-ID", "migrations_dir": "migrations"}]
+}

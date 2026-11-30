@@ -1,0 +1,175 @@
+{
+  "completed": [
+    {
+      "study": "diagnostics",
+      "run_id": "CricketX__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 119.99396278700078,
+      "selection_score": 0.8256410256410257,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "CricketX__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 120.09011759299938,
+      "selection_score": 0.8256410256410257,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "NaturalGasPricesSentiment__reference_architecture_360s__s42",
+      "status": "complete",
+      "wall_s": 10.718202965999808,
+      "selection_score": 0.05948910749759656,
+      "reference_completed": true
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "CricketX__reference_architecture_360s__s42",
+      "status": "complete",
+      "wall_s": 353.2348290919999,
+      "selection_score": 0.09743589743589744,
+      "reference_completed": false
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "WindTurbinePower__reference_architecture_360s__s42",
+      "status": "complete",
+      "wall_s": 353.1650922740009,
+      "selection_score": 872.3150754275053,
+      "reference_completed": false
+    },
+    {
+      "study": "primary",
+      "run_id": "SonyAIBORobotSurface2__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 116.34426302800057,
+      "selection_score": 0.9629629629629629,
+      "reference_completed": null
+    },
+    {
+      "study": "wind_budget",
+      "run_id": "WindTurbinePower__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 118.81217041499985,
+      "selection_score": 40.00063818226352,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "WindTurbinePower__portfolio_360s__s42",
+      "status": "complete",
+      "wall_s": 364.4627404929997,
+      "selection_score": 40.00063818226352,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "WindTurbinePower__legacy_120s__s42",
+      "status": "complete",
+      "wall_s": 120.5205582489998,
+      "selection_score": 99.85584705805114,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "NaturalGasPricesSentiment__portfolio_360s__s42",
+      "status": "complete",
+      "wall_s": 112.21115168700089,
+      "selection_score": 0.05948910749759656,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "WindTurbinePower__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 118.70180090900067,
+      "selection_score": 40.00063818226352,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "NaturalGasPricesSentiment__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 118.97937676399852,
+      "selection_score": 0.05948910749759656,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "SwedishLeaf__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 116.92237449100139,
+      "selection_score": 0.9660197676935286,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "ECGFiveDays__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 116.05633398700047,
+      "selection_score": 1.0,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "Meat__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 115.56602458599991,
+      "selection_score": 1.0,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "WindTurbinePower__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 123.00095943900124,
+      "selection_score": 40.00063818226352,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "CricketX__portfolio_360s__s42",
+      "status": "complete",
+      "wall_s": 363.91005372700056,
+      "selection_score": 0.8282051282051283,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "CricketX__legacy_120s__s42",
+      "status": "complete",
+      "wall_s": 120.44443984799909,
+      "selection_score": 0.8256410256410257,
+      "reference_completed": null
+    },
+    {
+      "study": "diagnostics",
+      "run_id": "NaturalGasPricesSentiment__legacy_120s__s42",
+      "status": "complete",
+      "wall_s": 57.25769976400079,
+      "selection_score": 0.06742430631295192,
+      "reference_completed": null
+    },
+    {
+      "study": "primary",
+      "run_id": "NaturalGasPricesSentiment__coverage_first_120s__s42",
+      "status": "complete",
+      "wall_s": 118.32376482299878,
+      "selection_score": 0.05948910749759656,
+      "reference_completed": null
+    },
+    {
+      "study": "wind_budget",
+      "run_id": "WindTurbinePower__coverage_first_600s__s42",
+      "status": "complete",
+      "wall_s": 610.869810709999,
+      "selection_score": 40.00063818226352,
+      "reference_completed": null
+    }
+  ],
+  "total": 21,
+  "wall_s": 2036.6723433900006,
+  "test_opened": false
+}

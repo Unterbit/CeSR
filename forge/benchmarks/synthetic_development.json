@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "datasets": [
+    {"catalogue_id": "dev.synthetic.001", "generator": "sklearn_make_classification", "generator_seed": 101, "rows": 130, "features": 6, "role": "meta_train"},
+    {"catalogue_id": "dev.synthetic.002", "generator": "sklearn_make_classification", "generator_seed": 102, "rows": 130, "features": 6, "role": "meta_train"}
+  ]
+}

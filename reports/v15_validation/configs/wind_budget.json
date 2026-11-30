@@ -1,0 +1,85 @@
+{
+  "name": "Wind shared-time comparison with fixed trial settings",
+  "datasets": [
+    {
+      "name": "WindTurbinePower",
+      "task": "regression",
+      "metric": "rmse",
+      "input_kind": "signal_window",
+      "split": "iid",
+      "evaluation_unit": "unspecified",
+      "evidence_class": "development_re_evaluation",
+      "train": {
+        "path": "benchmark_data/v13_fresh_train/WindTurbinePower/WindTurbinePower_TRAIN.ts",
+        "sha256": "1cbc5a5e486a5faabd6bd3ebb7734a75f81a2b196a4a739d4c2cac3e7007f8f0"
+      },
+      "test": {
+        "path": "benchmark_holdout/v13_fresh/WindTurbinePower/WindTurbinePower_TEST.ts",
+        "sha256": "be1d18525f316907f1526c42d825815d393ec94102598bcd62a166ca39314e4c"
+      },
+      "reference": {
+        "score": 44.72410256838194,
+        "metric": "rmse",
+        "methods": [
+          "FreshPRINCE"
+        ],
+        "source": "doi:10.1007/s10618-024-01027-w",
+        "recipes": [
+          {
+            "pipeline_id": "regression.signal_window.raw.freshprince",
+            "params": {},
+            "fidelity": "reference_architecture_defaults",
+            "source": "doi:10.1007/s10618-024-01027-w",
+            "note": "Current adapter defaults; original publication settings have not been fully reconstructed."
+          }
+        ],
+        "comparison": "Archived original-split best-of-methods point; compute is not matched."
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "coverage_first_120s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 120.0,
+        "trial_timeout_s": 180.0,
+        "max_trials": 200,
+        "shortlist_size": 24,
+        "folds": 3,
+        "finalists": 4,
+        "selection_tolerance": 0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "symbolic": "off",
+        "signal_backends": true,
+        "search_policy": "coverage_first",
+        "routing": "adaptive"
+      }
+    },
+    {
+      "name": "coverage_first_600s",
+      "role": "blind_search",
+      "settings": {
+        "time_budget_s": 600.0,
+        "trial_timeout_s": 180.0,
+        "max_trials": 200,
+        "shortlist_size": 24,
+        "folds": 3,
+        "finalists": 4,
+        "selection_tolerance": 0,
+        "memory_limit_mb": 3072,
+        "threads_per_trial": 1,
+        "symbolic": "off",
+        "signal_backends": true,
+        "search_policy": "coverage_first",
+        "routing": "adaptive"
+      }
+    }
+  ],
+  "seeds": [
+    42
+  ],
+  "order_seed": 2026,
+  "max_concurrent_runs": 2
+}

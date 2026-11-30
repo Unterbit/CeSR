@@ -1,0 +1,208 @@
+{
+  "selected": "tuned:logistic",
+  "backend": "adaptive",
+  "view": "raw",
+  "selected_equation": null,
+  "validation_error": 0.0,
+  "test_error": 0.023809523809523836,
+  "test_secondary": 0.9265700483091788,
+  "training_input_min": [
+    6.981,
+    10.38,
+    43.79,
+    143.5,
+    0.06251,
+    0.01938,
+    0.0,
+    0.0,
+    0.1167,
+    0.04996,
+    0.1115,
+    0.3602,
+    0.757,
+    6.802,
+    0.001713,
+    0.002252,
+    0.0,
+    0.0,
+    0.007882,
+    0.0008948,
+    7.93,
+    12.87,
+    50.41,
+    185.2,
+    0.07117,
+    0.02729,
+    0.0,
+    0.0,
+    0.1565,
+    0.05504
+  ],
+  "training_input_max": [
+    25.73,
+    39.28,
+    174.2,
+    2010.0,
+    0.1447,
+    0.3454,
+    0.4268,
+    0.2012,
+    0.304,
+    0.09744,
+    1.509,
+    4.885,
+    10.05,
+    233.0,
+    0.03113,
+    0.09806,
+    0.3038,
+    0.03927,
+    0.07895,
+    0.01792,
+    33.13,
+    47.16,
+    229.3,
+    3432.0,
+    0.2184,
+    1.058,
+    1.252,
+    0.291,
+    0.6638,
+    0.2075
+  ],
+  "test_outside_training_range_fraction": 0.043859649122807015,
+  "metric": "1 - sensitivity (lower better)",
+  "test_secondary_metric": "macro-F1",
+  "latency_ms_per_sample_batched": 0.014553265625,
+  "serialized_model_kb": 2.80078125,
+  "complexity_proxy": 2656.0,
+  "n_candidates": 10,
+  "n_pareto": 3,
+  "n_test": 114,
+  "errors_and_skips": [],
+  "auto_view_analysis": {
+    "input_kind": "tabular",
+    "n_features": 30,
+    "reason": "Tabular or narrow feature matrix; FFT/wavelets need ordered time samples.",
+    "spectral_peak_ratio": null,
+    "mean_lag1_correlation": null
+  },
+  "effective_views": [
+    "raw"
+  ],
+  "adaptive_runs": [
+    {
+      "view": "raw",
+      "search_wall_s": 16.228628589000436,
+      "requested_trials": 6,
+      "inner_folds": 3,
+      "completed_trials": 6,
+      "families_available": [
+        "logistic",
+        "gaussian_nb",
+        "decision_tree",
+        "random_forest",
+        "extra_trees",
+        "hist_gradient_boosting",
+        "gradient_boosting",
+        "knn",
+        "svc",
+        "mlp"
+      ]
+    }
+  ],
+  "selection_status": "FEASIBLE_MODEL_SELECTED",
+  "selected_violations": [],
+  "selection_policy": "fastest_near_best",
+  "n_feasible": 4,
+  "accuracy_slack_relative": 0.05,
+  "requirements": {
+    "max_validation_error": null,
+    "min_balanced_accuracy": null,
+    "min_accuracy": null,
+    "min_sensitivity": 0.95,
+    "min_specificity": 0.9,
+    "max_latency_ms": null,
+    "max_model_kb": null,
+    "max_training_seconds": null
+  },
+  "test_metrics": {
+    "accuracy": 0.9298245614035088,
+    "balanced_accuracy": 0.939484126984127,
+    "precision_macro": 0.9195075757575757,
+    "recall_macro": 0.939484126984127,
+    "f1_macro": 0.9265700483091788,
+    "sensitivity": 0.9761904761904762,
+    "specificity": 0.9027777777777778,
+    "positive_label": "0"
+  },
+  "test_confidence_intervals": {
+    "status": "95% Wilson intervals; assumes independent test rows",
+    "accuracy": {
+      "correct": 106,
+      "total": 114,
+      "lower": 0.8676111649415448,
+      "upper": 0.9640146565710299
+    },
+    "sensitivity": {
+      "correct": 41,
+      "total": 42,
+      "lower": 0.8767879842623335,
+      "upper": 0.9957845958655674
+    },
+    "specificity": {
+      "correct": 65,
+      "total": 72,
+      "lower": 0.8126495420487314,
+      "upper": 0.9521036800263443
+    }
+  },
+  "splits": {
+    "train_rows": 341,
+    "validation_rows": 114,
+    "test_rows": 114,
+    "group_independent": false,
+    "seed": 42,
+    "split_strategy": "random",
+    "embargo_rows": 0
+  },
+  "ground_truth_formula": null,
+  "selected_complexity": {
+    "model_type": "ThresholdClassifier",
+    "n_train": 341,
+    "n_raw_features": 30,
+    "estimated_transformed_features": 30,
+    "feature_time_big_o": "O(d)",
+    "feature_assumptions": "Pass through d input values; no frequency transform.",
+    "model_predict_big_o_per_sample": "unknown",
+    "model_train_big_o": "unknown",
+    "predict_total_big_o_per_sample": "O(d) + unknown",
+    "auxiliary_space_big_o": "unknown",
+    "units": "Big-O is a conditional theoretical growth class, not milliseconds or FLOPs",
+    "caveat": "Training and prediction costs depend on implementation, hardware, vectorization and caching."
+  },
+  "selected_latency": {
+    "single_p50_ms": 1.422145,
+    "single_p95_ms": 4.3151969999999995,
+    "batch_p50_ms": 0.931409,
+    "batch_p95_ms": 2.3074584,
+    "batch_size": 64,
+    "batch_per_row_ms": 0.014553265625
+  },
+  "selected_configuration": "ThresholdClassifier(estimator=Pipeline(steps=[('scale', StandardScaler()),\n                                              ('est',\n                                               LogisticRegression(C=0.0745934328572655,\n                                                                  max_iter=600,\n                                                     ",
+  "best_validation_error": 0.0,
+  "candidate_failures_and_skips": [],
+  "test_goal_met": null,
+  "test_requirement_results": {
+    "sensitivity": {
+      "required": 0.95,
+      "observed": 0.9761904761904762,
+      "point_estimate_passed": true
+    },
+    "specificity": {
+      "required": 0.9,
+      "observed": 0.9027777777777778,
+      "point_estimate_passed": true
+    }
+  }
+}
