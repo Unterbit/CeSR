@@ -25,7 +25,7 @@ import numpy as np
 
 from .artifacts import json_safe
 from .audits import (REFERENCE_FAMILIES, _key, audit_split_membership, overlap_diagnostic, candidate_signature, compare_reference,
-                     error_analysis, paired_score_interval, reference_coverage,
+                     error_analysis, paired_score_interval, published_reference_regret, reference_coverage,
                      selector_regret, summarize_run)
 
 FORMAT = "cesr-frozen-audit-1"
@@ -203,6 +203,13 @@ def register(config, output, *, repo):
         reference = d.get("reference", {})
         if reference and (reference.get("metric", metric) != metric or not math.isfinite(float(reference["score"]))):
             raise ValueError("The reference needs a finite score measured with the declared metric.")
+        if reference:
+            comparability = reference.get("comparability", "unknown")
+            if comparability not in {"verified_comparable", "partially_comparable", "incomparable", "unknown", "unavailable"}:
+                raise ValueError("Invalid reference comparability status.")
+            if comparability == "verified_comparable" and not all(isinstance(reference.get(k), str) and reference[k].strip() for k in ("comparability_explanation", "provenance")):
+                raise ValueError("A verified-comparable reference needs a provenance and comparability explanation.")
+            published_reference_regret(reference["score"], reference["score"], metric, comparability=comparability)
     # A registered study may use only one immutable read-only local snapshot.
     # All evaluation lineages are excluded from its transfer queries.
     snapshot_config = config.get('experience_snapshot')
@@ -609,6 +616,10 @@ def evaluate_registered(output):
                               reference_status="evaluation_failed" if job["role"] == "reference_reproduction" else "not_applicable",
                               error=f"{type(exc).__name__}: {exc}",
                               comparison=compare_reference(None, d.get("reference", {}).get("score"), d["metric"]), candidates=[])
+        reference = d.get("reference", {})
+        result["published_reference_regret"] = published_reference_regret(
+            result.get("score"), reference.get("score"), d["metric"],
+            comparability=reference.get("comparability", "unknown"))
         result["completed_at"] = now()
         write_json(path, result, exclusive=True); outcomes.append(result)
     summary = summarize_study(plan, outcomes, output)
@@ -660,7 +671,7 @@ def summarize_study(plan, outcomes, output=None):
                                   "best_audited_score": best[1]["score"] if best else None,
                                   "best_audited_variant": best[0]["variant"] if best else None,
                                   "scope": "Retrospective finite-pool diagnosis. Cross-run differences may combine coverage, training recipes, budgets, and randomness; they do not establish a single cause."})
-    concise = [{k: r.get(k) for k in ("run_id", "dataset", "variant", "role", "seed", "status", "score", "metric", "selection_score", "training_wall_s", "selected_pipeline", "evaluated_pipeline", "delivered_pipeline", "model_delivery_status", "reference_completed", "reference_status", "score_source", "comparison", "selector_regret", "feasible_selector_regret", "reference_recipe", "error")}
+    concise = [{k: r.get(k) for k in ("run_id", "dataset", "variant", "role", "seed", "status", "score", "metric", "selection_score", "training_wall_s", "selected_pipeline", "evaluated_pipeline", "delivered_pipeline", "model_delivery_status", "reference_completed", "reference_status", "score_source", "comparison", "published_reference_regret", "selector_regret", "feasible_selector_regret", "reference_recipe", "error")}
                for r in outcomes]
     pairs = []
     if output is not None:

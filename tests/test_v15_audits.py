@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from paretosignal.automl.audits import (candidate_signature, compare_reference,
+from paretosignal.automl.audits import (candidate_signature, compare_reference, published_reference_regret,
     error_analysis, paired_score_interval, selector_regret, summarize_run)
 from paretosignal.automl import audit_protocol as protocol
 
@@ -44,6 +44,39 @@ def test_strict_reference_comparison_keeps_direction_and_failure():
     assert compare_reference(45, 44, "rmse")["reference_met"] is False
     assert compare_reference(None, 44, "rmse")["reference_met"] is False
     assert compare_reference(.9, None, "accuracy")["reference_met"] is None
+
+
+def test_published_reference_regret_boundaries_and_directions():
+    compare = lambda s, r, m: published_reference_regret(s, r, m, comparability="verified_comparable")
+    boundary = compare(.92511, .9738, "accuracy")
+    assert boundary["relative_regret"] == pytest.approx(.05)
+    assert boundary["within_five_percent"] is True
+    assert compare(.92510, .9738, "accuracy")["within_five_percent"] is False
+    assert compare(.8741, .9738, "accuracy")["relative_regret"] == pytest.approx((.9738-.8741)/.9738)
+    assert compare(10.5, 10, "rmse")["within_five_percent"] is True
+    assert compare(10.501, 10, "rmse")["within_five_percent"] is False
+    assert compare(9, 10, "rmse")["relative_regret"] < 0
+    assert compare(0, 0, "rmse")["within_five_percent"] is True
+    assert compare(.001, 0, "rmse")["within_five_percent"] is False
+    assert compare(.1, 0, "accuracy")["within_five_percent"] is None
+    assert compare(-.4, -.2, "r2")["loss_gap"] == pytest.approx(.2)
+    assert compare(-.4, -.2, "r2")["within_five_percent"] is None
+    assert compare(float('nan'), .9, "accuracy")["status"] == "unavailable"
+    assert compare(1., 5e-324, "mae")["relative_regret"] is None
+    assert published_reference_regret(.9, .95, "accuracy")["within_five_percent"] is None
+    with pytest.raises(ValueError): compare(1.1, .95, "accuracy")
+    with pytest.raises(ValueError): compare(-1, 1, "mae")
+
+
+def test_reference_comparability_must_be_declared_with_provenance(small_plan):
+    repo, config, output = small_plan
+    config['datasets'][0]['reference']['comparability'] = 'verified_comparable'
+    with pytest.raises(ValueError, match='provenance'):
+        protocol.register(config, output, repo=repo)
+    ref = config['datasets'][0]['reference']
+    ref.update(provenance='fixed test reference', comparability_explanation='same declared split and metric')
+    plan = protocol.register(config, output, repo=repo)
+    assert plan['datasets'][0]['reference']['comparability'] == 'verified_comparable'
 
 
 def test_error_analysis_exposes_confusions_and_sse_tail():
@@ -173,6 +206,9 @@ def test_real_fixed_portfolio_freeze_predict_and_retained_candidate_audit(small_
     assert summary["variants"][0]["reference_reached"] == 1
     result=protocol.read_json(output/"runs"/receipts[0]["run_id"]/"evaluation.json")
     assert result["model_refitted"] is False and result["selection_changed"] is False
+    assert result["published_reference_regret"]["status"] == "measured"
+    assert result["published_reference_regret"]["within_five_percent"] is None
+    assert summary["runs"][0]["published_reference_regret"] == result["published_reference_regret"]
     assert result["selector_regret"]["value"] >= -1e-12
     assert result["selector_regret"]["evaluated_candidates"] >= 3
     assert (output/"SUMMARY.md").is_file()

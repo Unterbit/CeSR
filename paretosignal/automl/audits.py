@@ -284,6 +284,60 @@ def compare_reference(score, reference_score, metric, *, roundoff=1e-12):
             "statistical_equivalence_established": False}
 
 
+def published_reference_regret(score, reference_score, metric, *, comparability="unknown"):
+    """Post-evaluation reference diagnostic, never an input to search or selection.
+
+    Comparability is a registered declaration, not something this arithmetic can
+    independently verify. Relative 5% results are meaningful only for a
+    declared verified-comparable reference and positive reference values.
+    """
+    statuses = {"verified_comparable", "partially_comparable", "incomparable", "unknown", "unavailable"}
+    bounded = {"accuracy", "balanced_accuracy", "f1_macro", "roc_auc", "average_precision", "recall", "precision", "f2"}
+    errors = {"rmse", "mae", "log_loss"}
+    if comparability not in statuses:
+        raise ValueError("Invalid reference comparability status.")
+    if metric not in bounded | errors | {"r2"}:
+        raise ValueError("Unsupported reference regret metric.")
+    result = {"metric": metric, "comparability": comparability, "status": "unavailable",
+              "relative_regret": None, "loss_gap": None, "error_rate_gap": None,
+              "within_five_percent": None, "use": "post_evaluation_diagnostic_only",
+              "comparability_independently_verified": False}
+    if not _finite(score) or not _finite(reference_score):
+        result["reason"] = "Missing or nonfinite score or reference."
+        return result
+    score, reference_score = float(score), float(reference_score)
+    if metric in bounded and not (0 <= score <= 1 and 0 <= reference_score <= 1):
+        raise ValueError("Bounded reference scores must be between zero and one.")
+    if metric in errors and (score < 0 or reference_score < 0):
+        raise ValueError("Error metrics cannot be negative.")
+    gap = loss_from_score(score, metric) - loss_from_score(reference_score, metric)
+    if not math.isfinite(gap):
+        result["reason"] = "The loss gap is outside the finite numeric range."
+        return result
+    result.update(score=score, reference_score=reference_score, loss_gap=gap, status="measured")
+    if metric == "accuracy":
+        result["error_rate_gap"] = gap
+    if metric == "r2":
+        result["reason"] = "R² uses an absolute loss gap; relative regret and the 5% rule are undefined."
+        return result
+    if reference_score == 0:
+        result["reason"] = "Relative regret is undefined for a zero reference."
+        if metric in errors and comparability == "verified_comparable":
+            result["within_five_percent"] = score == 0
+            result["reason"] += " A zero-error reference requires an exact zero."
+        return result
+    regret = gap / reference_score
+    if not math.isfinite(regret):
+        result["reason"] = "Relative regret is outside the finite numeric range."
+        return result
+    result["relative_regret"] = regret
+    if comparability == "verified_comparable":
+        result["within_five_percent"] = regret <= 0.05 or math.isclose(regret, 0.05, rel_tol=0, abs_tol=1e-12)
+    else:
+        result["reason"] = "A relative value is descriptive; comparability has not been declared verified."
+    return result
+
+
 def error_analysis(y_true, predictions, task, *, class_names=None, train_target_range=None,
                    max_cases=12, evaluation_unit="unspecified"):
     """Describe errors of frozen predictions; never select or refit a model."""
