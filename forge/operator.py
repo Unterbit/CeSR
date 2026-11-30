@@ -33,8 +33,21 @@ def _private_new(path:Path, token:str):
     return path
 
 
-def _run(database,sql,*,expected_id,remote=False,confirm_remote=False,persist_to=None,config=None):
+def _wrangler_json(output):
+    # Remote --file imports may write progress lines before the JSON receipt.
+    for line in output.splitlines(keepends=True):
+        if line.lstrip().startswith('['):
+            start=output.index(line)
+            try:return json.loads(output[start:])
+            except json.JSONDecodeError:break
+    raise ValueError('D1 operation did not return a valid receipt')
+
+
+def _run(database,sql,*,expected_id,expected_hash=None,expected_active=1,remote=False,confirm_remote=False,persist_to=None,config=None):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}',database):raise ValueError('Invalid database name')
+    try:
+        if str(uuid.UUID(expected_id,version=4)) != expected_id:raise ValueError()
+    except (ValueError,TypeError,AttributeError):raise ValueError('Invalid installation ID') from None
     if remote and not confirm_remote:raise ValueError('Remote D1 mutation requires --confirm-remote')
     if remote and persist_to is not None:raise ValueError('Local persistence directory cannot be used remotely')
     executable=ROOT/'nexus/node_modules/.bin'/('wrangler.cmd' if os.name=='nt' else 'wrangler')
@@ -53,9 +66,28 @@ def _run(database,sql,*,expected_id,remote=False,confirm_remote=False,persist_to
         if not remote and os.name=='posix':env['NODE_OPTIONS']=(env.get('NODE_OPTIONS','')+' --require='+str(ROOT/'scripts/local_node_network_fix.cjs')).strip()
         result=subprocess.run(cmd,cwd=ROOT/'nexus',env=env,text=True,encoding='utf-8',errors='replace',stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
         if result.returncode:raise ValueError('D1 operation failed; check Wrangler authentication and database configuration')
-        try:data=json.loads(result.stdout)
-        except json.JSONDecodeError as exc:raise ValueError('D1 operation did not return a valid receipt') from exc
-        if not isinstance(data,list) or len(data)!=1 or not data[0].get('success') or len(data[0].get('results',[]))!=1 or data[0]['results'][0].get('installation_id')!=expected_id:
+        data=_wrangler_json(result.stdout)
+        if not isinstance(data,list) or len(data)!=1 or not data[0].get('success') or len(data[0].get('results',[]))!=1:
+            raise ValueError('D1 operation did not confirm one credential; the credential file was preserved for recovery')
+        if remote:
+            summary=data[0]['results'][0]
+            if summary.get('Total queries executed')!=1 or summary.get('Rows written',0)<1:
+                raise ValueError('D1 operation did not change a credential; inspect the database before retrying')
+            # Remote file imports do not return RETURNING rows. Verify the exact
+            # row in a second read; the stored hash is never printed or passed
+            # in the command line.
+            query="SELECT installation_id,token_hash,active FROM installations WHERE installation_id='"+expected_id+"'"
+            check=[str(executable),'d1','execute',database,'--remote','--command',query,'--json']
+            if config is not None:check+=['--config',str(configuration)]
+            checked=subprocess.run(check,cwd=ROOT/'nexus',env=env,text=True,encoding='utf-8',errors='replace',stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
+            if checked.returncode:raise ValueError('D1 credential verification failed; inspect the database before retrying')
+            rows=_wrangler_json(checked.stdout)
+            if not isinstance(rows,list) or len(rows)!=1 or not rows[0].get('success') or len(rows[0].get('results',[]))!=1:
+                raise ValueError('D1 credential verification failed; inspect the database before retrying')
+            row=rows[0]['results'][0]
+            if row.get('installation_id')!=expected_id or row.get('active')!=expected_active or (expected_hash is not None and row.get('token_hash')!=expected_hash):
+                raise ValueError('D1 credential verification failed; inspect the database before retrying')
+        elif data[0]['results'][0].get('installation_id')!=expected_id:
             raise ValueError('D1 operation did not confirm one credential; the credential file was preserved for recovery')
     finally:
         Path(name).unlink(missing_ok=True)
@@ -72,7 +104,7 @@ def provision(database,role,tier,credential_out,*,remote=False,confirm_remote=Fa
         expiry="NULL" if expires is None else "'"+expires+"'"
         sql=("INSERT INTO installations(installation_id,token_hash,role,tier,active,expires_at,created_at) VALUES "
              f"('{ident}','{token_hash}','{role}','{tier}',1,{expiry},'{created}') RETURNING installation_id;")
-        _run(database,sql,expected_id=ident,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
+        _run(database,sql,expected_id=ident,expected_hash=token_hash,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
     except BaseException:
         # A command can time out after D1 commits. Preserve the only copy of
         # the credential until an operator has checked the actual outcome.
@@ -86,7 +118,7 @@ def rotate(database,ident,credential_out,*,remote=False,confirm_remote=False,per
     except (TypeError,ValueError,AttributeError):raise ValueError('Invalid installation ID') from None
     token=secrets.token_urlsafe(32);token_hash=hashlib.sha256(token.encode('ascii')).hexdigest();path=_private_new(Path(credential_out),token)
     try:
-        _run(database,f"UPDATE installations SET token_hash='{token_hash}' WHERE installation_id='{ident}' AND active=1 RETURNING installation_id;",expected_id=ident,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
+        _run(database,f"UPDATE installations SET token_hash='{token_hash}' WHERE installation_id='{ident}' AND active=1 RETURNING installation_id;",expected_id=ident,expected_hash=token_hash,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
     except BaseException:raise
     return {'installation_id':ident,'credential_file':str(path),'rotated':True,'remote':remote}
 
@@ -95,7 +127,7 @@ def revoke(database,ident,*,remote=False,confirm_remote=False,persist_to=None,co
     try:
         if str(uuid.UUID(ident,version=4))!=ident:raise ValueError()
     except (TypeError,ValueError,AttributeError):raise ValueError('Invalid installation ID') from None
-    _run(database,f"UPDATE installations SET active=0 WHERE installation_id='{ident}' AND active=1 RETURNING installation_id;",expected_id=ident,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
+    _run(database,f"UPDATE installations SET active=0 WHERE installation_id='{ident}' AND active=1 RETURNING installation_id;",expected_id=ident,expected_active=0,remote=remote,confirm_remote=confirm_remote,persist_to=persist_to,config=config)
     return {'installation_id':ident,'revoked':True,'remote':remote}
 
 

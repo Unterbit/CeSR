@@ -1,4 +1,8 @@
-# Free infrastructure deployment: pending authorization
+# Free infrastructure deployment and release review
+
+## Current live state
+
+The owner approved the synthetic Free-tier deployment and bounded live testing. The Worker `cesr-nexus-pilot` and D1 database are deployed; see `reports/collective_pilot/M5_DEPLOYMENT_VALIDATION.md` for revision, migrations, observed failures, actual tests, resource usage and remaining gates. All temporary test credentials are inactive. The preflight below is retained as the historical approved proposal, not a description of current inventory. Public intelligence publication and source push remain separately unapproved.
 
 ## Windows preflight observations — 2026-11-30
 
@@ -6,11 +10,11 @@ The GitHub CLI authenticated as `Unterbit`; `Unterbit/CeSR` is private and `Unte
 
 Cloudflare's published Free limits at this checkpoint include 100,000 Worker requests/day and 10 ms CPU per invocation; D1 includes 5 million rows read/day, 100,000 rows written/day, 10 databases, 500 MB per database and 5 GB total storage. Quotas are shared account limits and may change; confirm the [Worker limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) and [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) before deployment. The target cost is $0 on the Free plan; authentication alone does not verify that plan or authorize any upgrade.
 
-No cloud resource, GitHub release or account setup has been created or modified by this continuation. This source includes the Worker, additive D1 migrations, a local Wrangler configuration, a placeholder remote configuration and a locked Node toolchain. Local tests are not evidence of remote capacity, cost or provider behavior. The worker targets an invitation-only pilot; do not enroll real research users before the open privacy, security, operations and client-platform checks in `IMPLEMENTATION_STATUS.md` are resolved.
+Before deployment, no Cloudflare resources existed in this account. This source includes the Worker, additive D1 migrations, a local Wrangler configuration, a placeholder remote configuration and a locked Node toolchain. The worker targets an invitation-only pilot; do not enroll real research users before the open privacy, security, operations and client-platform checks in `IMPLEMENTATION_STATUS.md` are resolved.
 
 ## Concrete proposed preflight for review
 
-This is a proposal, not authorization or evidence of deployment. The precise source revision must be recorded after the current local changes are committed.
+This historical preflight was approved for deployment and synthetic testing; it is not approval for publication or source push. The actual deployment and validation evidence is recorded separately above.
 
 - **Account and resources:** Cloudflare account `13740b63efeda94e15ce8da155917a04`, Workers Free. Create one Worker named `cesr-nexus-pilot` and one private D1 database named `cesr-nexus-pilot` if a fresh inventory confirms neither exists. The anticipated URL is `https://cesr-nexus-pilot.wyntonvaughn.workers.dev`; it is unverified and must not be treated as live. No paid products, billing upgrade or domain purchase.
 - **Configuration and schema:** keep the committed `nexus/wrangler.jsonc` local-only; create an ignored `nexus/wrangler.production.jsonc` with the actual database ID, `DB` binding and account, then review and apply migrations `0001_init.sql` through `0004_retention_and_storage.sql` to the new database only. Deploy the pinned Wrangler 4.169.1 Worker using that explicit config. No existing remote database is to be overwritten.
@@ -22,7 +26,7 @@ This is a proposal, not authorization or evidence of deployment. The precise sou
 
 Before any remote action, record the exact commit and approved scope, repeat the source/secret and public-asset audit, and obtain explicit approval. Approval of deployment does not itself authorize publication.
 
-When authorized, an operator should verify the current free-plan terms and account billing state from the official links below, obtain separate development and production D1 resources without enabling paid services, copy `nexus/wrangler.jsonc.example` to an operator-controlled configuration, fill in the actual free resources, review and apply all numbered migrations, and deploy the Worker with the configured D1 binding. Then provision separate operator, reader and contributor credentials; establish log/backup retention and manual purge procedures; create an encrypted signing key and independently pin its public key in the clients; review and sign a candidate; and publish immutable package/index assets to an authorized public GitHub release. Configure the real HTTPS URLs locally in each client. Conduct a real multi-installation upload, moderation, Forge fit, signed download, local discovery, withdrawal and 5–12 client load smoke test, keeping remote receipts. None of these remote steps have been run, and no production endpoint or release key is included.
+The approved deployment and synthetic A/B, Forge and bounded-client checks have now been performed as recorded in the live report. A signed candidate exists locally and its public key is pinned in the developer's default workspace; the public release and fresh-client download remain pending separate approval. Establish and verify offline key recovery, provider-log/backup retention and manual purge procedures before real users are invited.
 
 Use `npx wrangler d1 migrations apply --help`, `npx wrangler deploy --help`, `python -m forge.operator --help`, and `python -m forge.cli --help` to check commands against installed tool versions. Keep the live configuration and secrets outside packaged source. Confirm authorization immediately before any external mutation. Never upgrade a service, attach billing, buy a domain or enable a paid plan.
 
@@ -34,9 +38,9 @@ Official terms and documentation can change:
 - https://developers.cloudflare.com/d1/wrangler-commands/
 - https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
 
-## Operator command sequence after the gates are cleared
+## Historical operator command sequence
 
-These commands make remote changes only after a separately authenticated and authorized operator runs them. The ignored `wrangler.provisioning.jsonc` identifies the reviewed account and Worker but has no database binding. Check the account's free-only billing state and inventory again before `d1 create`, and do not proceed if the provider would enable a paid plan. Create the separate production config from the example only after the actual D1 ID is known.
+These commands describe the initial deployment that has already occurred; do not repeat `d1 create` or migrations against an existing database blindly. Any future remote changes require the appropriate authorization and a fresh account, inventory and backup check. The ignored `wrangler.provisioning.jsonc` identifies the reviewed account and Worker but has no database binding; the local-only production config contains the actual D1 ID.
 
 ```sh
 cd nexus

@@ -3,6 +3,7 @@ from __future__ import annotations
 import urllib.parse
 import urllib.request
 from .activation import verify_index
+from paretosignal.collective.client import USER_AGENT
 
 MAX_RESPONSE=5*1024*1024
 
@@ -31,7 +32,7 @@ def check_update(outbox,store,source,*,allow_loopback_http=False,opener=None):
     base=source_url(source,allow_loopback_http=allow_loopback_http)
     parsed=urllib.parse.urlsplit(base);transport=opener or urllib.request.build_opener(_AssetRedirect(parsed.hostname))
     def get(path):
-        req=urllib.request.Request(base+'/'+path,headers={'Accept':'application/json'},method='GET')
+        req=urllib.request.Request(base+'/'+path,headers={'Accept':'application/json','User-Agent':USER_AGENT},method='GET')
         with transport.open(req,timeout=10) as response:
             body=response.read(MAX_RESPONSE+1)
         if len(body)>MAX_RESPONSE:raise ValueError('Update response too large')

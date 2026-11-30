@@ -46,3 +46,27 @@ def test_operator_credential_has_no_inherited_access(tmp_path):
     with pytest.raises(FileExistsError):
         _private_new(path, 'B' * 43)
     assert path.read_text(encoding='ascii').strip() == 'A' * 43
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows DPAPI signing vault')
+def test_signing_vault_unlocks_encrypted_key_and_rejects_corruption(tmp_path):
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from forge.signing_vault import create_vault, load_passphrase, create_recovery_copy
+
+    root = tmp_path / 'vault'
+    create_vault(root, 'test-key')
+    passphrase = load_passphrase(root)
+    key = serialization.load_pem_private_key((root/'private.pem').read_bytes(), password=passphrase)
+    assert isinstance(key, Ed25519PrivateKey)
+    assert passphrase not in (root/'passphrase.dpapi').read_bytes()
+    recovery = tmp_path/'recovery'
+    assert create_recovery_copy(root, recovery)['verified']
+    recovered = serialization.load_pem_private_key((recovery/'private-recovery.pem').read_bytes(),
+                                                    password=(recovery/'recovery-password.txt').read_bytes().strip())
+    assert recovered.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw) == key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    with pytest.raises(ValueError, match='already exists'):
+        create_vault(root, 'test-key')
+    (root/'passphrase.dpapi').write_bytes(b'corrupted')
+    with pytest.raises(ValueError, match='Cannot unlock'):
+        load_passphrase(root)

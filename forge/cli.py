@@ -22,7 +22,9 @@ def main(argv=None):
     sync=sub.add_parser('sync');sync.add_argument('--outbox',required=True,type=Path);sync.add_argument('--endpoint',required=True);sync.add_argument('--allow-loopback-http',action='store_true')
     meta=sub.add_parser('validate-cortex');meta.add_argument('--snapshot',required=True,type=Path);meta.add_argument('--out',required=True,type=Path);meta.add_argument('--seed',type=int,default=42)
     keygen=sub.add_parser('keygen');keygen.add_argument('--private-key',required=True,type=Path);keygen.add_argument('--public-key',required=True,type=Path);keygen.add_argument('--key-id',required=True)
-    release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
+    vault=sub.add_parser('keygen-vault',help='Create a Windows current-user signing vault outside the repository');vault.add_argument('--directory',required=True,type=Path);vault.add_argument('--key-id',required=True)
+    backup=sub.add_parser('backup-signing-key',help='Create a portable encrypted recovery copy outside the repository');backup.add_argument('--vault-directory',required=True,type=Path);backup.add_argument('--out',required=True,type=Path)
+    release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--vault-directory',type=Path,help='Windows DPAPI passphrase vault; otherwise use CESR_SIGNING_PASSPHRASE');release.add_argument('--reader-token-file',type=Path,help='Protected reader credential file; otherwise use CESR_FORGE_READER_TOKEN');release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
     args=p.parse_args(argv)
     try:
         if args.command=='validate-cortex':
@@ -64,12 +66,29 @@ def main(argv=None):
         elif args.command=='keygen':
             from .release import create_key
             result=create_key(args.private_key,args.public_key,args.key_id,os.environ.get('CESR_SIGNING_PASSPHRASE','').encode())
+        elif args.command=='keygen-vault':
+            from .signing_vault import create_vault
+            if args.directory.expanduser().absolute().is_relative_to(Path(__file__).resolve().parents[1]):raise ValueError('Keep the signing vault outside the repository')
+            result=create_vault(args.directory,args.key_id)
+        elif args.command=='backup-signing-key':
+            from .signing_vault import create_recovery_copy
+            if args.out.expanduser().absolute().is_relative_to(Path(__file__).resolve().parents[1]):raise ValueError('Keep the recovery copy outside the repository')
+            result=create_recovery_copy(args.vault_directory,args.out)
         elif args.command=='package':
             from .release import build
             from .nexus_reader import NexusReader
             from paretosignal.cortex.packages import read_bounded_file
-            reader=NexusReader(args.endpoint,os.environ.get('CESR_FORGE_READER_TOKEN',''),allow_loopback_http=args.allow_loopback_http)
-            result=build(read_bounded_file(args.snapshot,64*1024*1024),read_bounded_file(args.candidate),reader,args.private_key,os.environ.get('CESR_SIGNING_PASSPHRASE','').encode(),key_id=args.key_id,sequence=args.sequence,revision=args.revision,revoked=args.revoke,out=args.out,approved=args.approve_pilot,private_review_approved=args.approve_private_review)
+            token=os.environ.get('CESR_FORGE_READER_TOKEN','')
+            if args.reader_token_file is not None:
+                path=args.reader_token_file.expanduser().absolute()
+                if path.is_symlink() or not path.is_file() or path.stat().st_size>128 or any(p.is_symlink() for p in path.parents if p.exists()):raise ValueError('Unsafe reader credential file')
+                token=path.read_text(encoding='ascii').strip()
+            passphrase=os.environ.get('CESR_SIGNING_PASSPHRASE','').encode()
+            if args.vault_directory is not None:
+                from .signing_vault import load_passphrase
+                passphrase=load_passphrase(args.vault_directory)
+            reader=NexusReader(args.endpoint,token,allow_loopback_http=args.allow_loopback_http)
+            result=build(read_bounded_file(args.snapshot,64*1024*1024),read_bounded_file(args.candidate),reader,args.private_key,passphrase,key_id=args.key_id,sequence=args.sequence,revision=args.revision,revoked=args.revoke,out=args.out,approved=args.approve_pilot,private_review_approved=args.approve_private_review)
         elif args.command=='validate-manifest':validate_manifest(json.loads(args.manifest.read_text()));result={'valid':True}
         elif args.command=='snapshot':
             from .nexus_reader import NexusReader

@@ -1,0 +1,45 @@
+{
+  "endpoint": "https://cesr-nexus-pilot.wyntonvaughn.workers.dev",
+  "worker": "live HTTPS D1",
+  "scope": "synthetic pilot; not a public release",
+  "stages": {
+    "authentication": "passed",
+    "contributors": [
+      {
+        "installation": "A",
+        "training_cv": 0.8615384615384616,
+        "trials": 7,
+        "projected_trials": 7,
+        "model_reload_verified": true
+      },
+      {
+        "installation": "B",
+        "training_cv": 0.8923076923076924,
+        "trials": 7,
+        "projected_trials": 7,
+        "model_reload_verified": true
+      }
+    ],
+    "role_idempotency_and_schema": "passed",
+    "load": {
+      "clients": 12,
+      "requests": 24,
+      "http_errors": 0,
+      "distinct_receipts": 12,
+      "median_ms": 742.4999999348074,
+      "p95_ms": 984.9999998696148
+    },
+    "load_withdrawal": "passed",
+    "forge": {
+      "source_counts": {
+        "installations": 2,
+        "public_lineages": 2,
+        "events": 14
+      },
+      "snapshot_sha256": "7ed5b4e6d9ef4b0cc4b87f3ab6cd30435ad31e70dd3e20d0ed51e8e214556316",
+      "eligibility_epoch": 14
+    }
+  },
+  "publication": "not_run",
+  "status": "passed_through_candidate_fit"
+}

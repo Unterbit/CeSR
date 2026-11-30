@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import urllib.parse
 import urllib.request
-from paretosignal.collective.client import _NoRedirect,validate_endpoint
+from paretosignal.collective.client import _NoRedirect,validate_endpoint,USER_AGENT
 from paretosignal.collective.contracts import encode,validate_batch
 
 
@@ -14,7 +14,7 @@ class NexusReader:
         self.token=token;self.opener=urllib.request.build_opener(_NoRedirect())
 
     def _get(self,path):
-        req=urllib.request.Request(self.endpoint+path,headers={'Authorization':'Bearer '+self.token})
+        req=urllib.request.Request(self.endpoint+path,headers={'Authorization':'Bearer '+self.token,'User-Agent':USER_AGENT})
         with self.opener.open(req,timeout=10) as response:
             data=response.read(1024*1024+1)
         if len(data)>1024*1024:raise ValueError('Oversized Nexus response')

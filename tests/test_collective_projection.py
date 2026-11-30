@@ -59,6 +59,7 @@ def test_offline_never_sends_and_sync_auth_block(tmp_path):
     class AuthFailure:
         def open(self,request,timeout):
             assert request.full_url=='http://127.0.0.1:8787/v1/contributions'
+            assert request.get_header('User-agent') == 'CeSR-Collective/1'
             raise urllib.error.HTTPError(request.full_url,401,'bad',{},None)
     assert sync_once(out,'http://127.0.0.1:8787','a'*43,allow_loopback_http=True,opener=AuthFailure())['status']=='blocked_auth'
     out.configure('offline')

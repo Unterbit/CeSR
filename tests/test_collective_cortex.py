@@ -113,6 +113,7 @@ def test_update_client_is_opt_in_and_verifies_before_activation(tmp_path):
         calls=[]
         def open(self,req,timeout):
             self.calls.append(req.full_url);assert not req.has_header('Authorization')
+            assert req.get_header('User-agent') == 'CeSR-Collective/1'
             return io.BytesIO(index if req.full_url.endswith('/index.json') else package)
     out=Outbox(tmp_path/'receive.sqlite3');store=PackageStore(tmp_path/'policy.sqlite3',{'test':pub});transport=Transport()
     with pytest.raises(ValueError,match='receive-only'):check_update(out,store,'http://127.0.0.1:9999',allow_loopback_http=True,opener=transport)

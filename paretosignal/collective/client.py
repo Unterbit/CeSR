@@ -11,6 +11,8 @@ import urllib.request
 from .contracts import strict_load
 from .outbox import utcnow
 
+USER_AGENT = 'CeSR-Collective/1'
+
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl): return None
@@ -44,7 +46,7 @@ def sync_once(outbox, endpoint, token, *, allow_loopback_http=False, opener=None
         # concurrently racing an in-flight HTTP request cannot recall its bytes.
         current=outbox.require_consent()
         if current['granted_at']!=consent['granted_at'] or row['consent_at']!=current['granted_at']: raise ValueError('consent_changed')
-        request=urllib.request.Request(endpoint+'/v1/contributions',data=bytes(row['payload']),headers={'Content-Type':'application/json','Authorization':'Bearer '+token},method='POST')
+        request=urllib.request.Request(endpoint+'/v1/contributions',data=bytes(row['payload']),headers={'Content-Type':'application/json','Authorization':'Bearer '+token,'User-Agent':USER_AGENT},method='POST')
         transport=opener or urllib.request.build_opener(_NoRedirect())
         try:
             with transport.open(request,timeout=10) as response:
@@ -108,7 +110,7 @@ def withdraw(outbox, endpoint, token, *, scope=None, scope_token=None, request_i
         if not row:raise ValueError('Unknown local withdrawal request')
         scope,scope_token=row['scope'],row['token']
     payload=json.dumps({'request_id':request_id,'scope':scope,'token':scope_token},separators=(',',':')).encode()
-    req=urllib.request.Request(endpoint+'/v1/withdrawals',data=payload,headers={'Content-Type':'application/json','Authorization':'Bearer '+token},method='POST')
+    req=urllib.request.Request(endpoint+'/v1/withdrawals',data=payload,headers={'Content-Type':'application/json','Authorization':'Bearer '+token,'User-Agent':USER_AGENT},method='POST')
     transport=opener or urllib.request.build_opener(_NoRedirect())
     try:
         with transport.open(req,timeout=10) as response:
