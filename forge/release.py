@@ -14,6 +14,7 @@ from paretosignal.collective.contracts import encode
 from paretosignal.cortex.empirical import fit
 from paretosignal.cortex.packages import make_package
 from paretosignal.cortex.activation import create_index, verify_index
+from .private_files import open_private_exclusive
 
 
 def create_key(key_path,public_path,key_id,passphrase):
@@ -26,7 +27,7 @@ def create_key(key_path,public_path,key_id,passphrase):
     private=key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.BestAvailableEncryption(passphrase))
     public=key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)
     key_path.parent.mkdir(parents=True,exist_ok=True,mode=0o700);public_path.parent.mkdir(parents=True,exist_ok=True)
-    fd=os.open(key_path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
+    fd=open_private_exclusive(key_path)
     with os.fdopen(fd,'wb') as stream:stream.write(private)
     try:
         fd=os.open(public_path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o644)

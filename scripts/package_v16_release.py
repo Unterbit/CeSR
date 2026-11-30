@@ -21,8 +21,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT_DIRS = {"paretosignal", "scripts", "tests", "docs", "static", "examples", "benchmarks",
                 "advanced_benchmarks", "extras", "third_party", "reports"}
-EXCLUDE_PARTS = {"__pycache__", "node_modules", "venv", "workspace", "tmp", "outputs", "models", "runs"}
-EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".keras", ".zip", ".partial"}
+EXCLUDE_PARTS = {"__pycache__", "node_modules", "venv", "workspace", "workspaces", "tmp", "outputs", "models", "runs", "credentials", "secrets", "outbox", "data", "datasets"}
+EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".joblib", ".pkl", ".pickle", ".pt", ".pth", ".onnx", ".keras", ".zip", ".partial", ".token", ".pem", ".key", ".p12", ".pfx", ".db", ".sqlite", ".sqlite3", ".db-wal", ".db-shm", ".db-journal", ".sqlite-wal", ".sqlite-shm", ".sqlite-journal", ".sqlite3-wal", ".sqlite3-shm", ".sqlite3-journal"}
 ROOT_SUFFIXES = {".py", ".toml", ".bat", ".sh", ".md", ".txt"}
 
 
@@ -46,17 +46,41 @@ def collect_source(root):
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root)
         parts = relative.parts
-        if any(p.startswith(".") or p in EXCLUDE_PARTS or p.endswith(".egg-info") for p in parts):
+        if any(p.startswith(".") or p.casefold() in EXCLUDE_PARTS or p.casefold().endswith(".egg-info") for p in parts):
             continue
         if path.is_symlink():
             raise ValueError(f"Release source cannot contain symlinks: {relative}")
-        if not path.is_file() or path.suffix.lower() in EXCLUDE_SUFFIXES:
+        if not path.is_file() or path.suffix.lower() in EXCLUDE_SUFFIXES or path.name.casefold() == "credentials.json":
             continue
         if len(parts) == 1:
             if path.suffix.lower() not in ROOT_SUFFIXES or path.name.startswith(("PRODUCT_CONTENTS_", "PRODUCT_MANIFEST_", "AUDIT_EVIDENCE_")):
                 continue
         elif parts[0] not in PRODUCT_DIRS:
             continue
+        if len(parts) == 2 and parts[0].casefold() == "nexus" and path.name.casefold().startswith("wrangler") and path.name.casefold() not in {"wrangler.jsonc", "wrangler.jsonc.example"}:
+            continue
+        if relative.as_posix().casefold() == "nexus/wrangler.jsonc":
+            # A real account or database binding must never be embedded in a
+            # distributed source archive. The bundled config is local-only.
+            expected = {"name": "cesr-nexus-local", "main": "src/index.ts", "compatibility_date": "2026-06-01",
+                        "d1_databases": [{"binding": "DB", "database_name": "cesr-nexus-local",
+                                          "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations"}]}
+            try:
+                configuration = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, ValueError) as exc:
+                raise ValueError("Cannot verify the local-only Nexus configuration") from exc
+            if configuration != expected:
+                raise ValueError("Refusing to package a modified Nexus configuration; use a separate production config")
+        if relative.as_posix().casefold() == "nexus/wrangler.jsonc.example":
+            expected = {"name": "REPLACE-WITH-AUTHORIZED-PILOT-NAME", "main": "src/index.ts", "compatibility_date": "2026-06-01",
+                        "d1_databases": [{"binding": "DB", "database_name": "REPLACE-WITH-PRIVATE-D1-NAME",
+                                          "database_id": "REPLACE-WITH-ACTUAL-D1-ID", "migrations_dir": "migrations"}]}
+            try:
+                configuration = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, ValueError) as exc:
+                raise ValueError("Cannot verify the example Nexus configuration") from exc
+            if configuration != expected:
+                raise ValueError("Refusing to package a modified Nexus configuration example")
         if parts[0] == "reports":
             if path.suffix.lower() not in {".json", ".xml", ".txt", ".md", ".csv"}:
                 continue

@@ -27,7 +27,7 @@ coverage/
 credentials.json
 credentials/
 secrets/
-nexus/wrangler.production.jsonc
+nexus/wrangler.*.jsonc
 
 # Local experience, research outputs, and ephemeral service state
 *.db
