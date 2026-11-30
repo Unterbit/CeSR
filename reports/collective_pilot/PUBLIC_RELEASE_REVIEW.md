@@ -1,6 +1,6 @@
 # Experimental release review and publication record
 
-The owner separately approved and the operator published release `pilot-v1` in the public `Unterbit/CeSR-Intelligence` repository. Its previously empty `main` branch contains only the reviewed README and public key; the release contains the reviewed notes and two signed assets. No application source was pushed. The live snapshot and all file checksums matched immediately before publication; the temporary reader was revoked afterwards. See `M5_DEPLOYMENT_VALIDATION.md` for the actual public-channel check and remaining gates.
+The owner separately approved and the operator published release `pilot-v1` in the public `Unterbit/CeSR-Intelligence` repository. Its previously empty `main` branch contains only the reviewed README and public key; the release contains the reviewed notes and two signed assets. No application source was pushed to the public repository. The live snapshot and all file checksums matched immediately before publication; the temporary reader was revoked afterwards. See `M5_DEPLOYMENT_VALIDATION.md` for the actual public-channel check and remaining gates.
 
 The exact reviewed files remain staged locally in `.local-validation/public-release-review`:
 

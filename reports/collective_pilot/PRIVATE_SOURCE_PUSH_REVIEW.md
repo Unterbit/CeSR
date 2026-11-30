@@ -1,5 +1,7 @@
 # Proposed private source push
 
+The owner subsequently approved this operation. On 2026-11-30 the reviewed commit `4505bb0341fc0b39bc083d3d5740a661eb0c8526` was pushed without force to private `Unterbit/CeSR` `main`. A remote read confirmed the exact commit and private visibility. Later local commits are not included in that approved push and require separate approval before any further push.
+
 The intended destination is the existing private GitHub repository `Unterbit/CeSR`. It had no branch at the 2026-11-30 review. The proposed operation is a non-force push of the current local `m5-windows-continuation` HEAD and its full reachable history to `refs/heads/main`, establishing that branch in the private repository. It does not modify the public intelligence repository. Recheck repository visibility, emptiness and local HEAD immediately before pushing; stop if those conditions change. Owner approval is required separately before the push.
 
 The history contains the recovered baseline, Windows and collective fixes, the live deployment and publication records, and the initial M6 audit diagnostic. It includes tracked synthetic benchmark/example data and historical validation reports. Local workspaces, test credentials, databases, fitted models, validation output directories, the remote Wrangler configuration and signing vault are excluded by the existing ignore rules. This push is the tracked source and history, not an archive of ignored files.
