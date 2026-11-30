@@ -1,0 +1,7 @@
+# Proposed private source push
+
+The intended destination is the existing private GitHub repository `Unterbit/CeSR`. It had no branch at the 2026-11-30 review. The proposed operation is a non-force push of the current local `m5-windows-continuation` HEAD and its full reachable history to `refs/heads/main`, establishing that branch in the private repository. It does not modify the public intelligence repository. Recheck repository visibility, emptiness and local HEAD immediately before pushing; stop if those conditions change. Owner approval is required separately before the push.
+
+The history contains the recovered baseline, Windows and collective fixes, the live deployment and publication records, and the initial M6 audit diagnostic. It includes tracked synthetic benchmark/example data and historical validation reports. Local workspaces, test credentials, databases, fitted models, validation output directories, the remote Wrangler configuration and signing vault are excluded by the existing ignore rules. This push is the tracked source and history, not an archive of ignored files.
+
+Before this review, 674 reachable Git blobs were scanned for common private-key, GitHub-token and AWS-key signatures and compared in memory with all 17 temporary pilot credential values; no matches were found. No blob exceeded 5 MB. The scan does not prove the absence of sensitive data or replace the outstanding independent privacy/security review. The public intelligence assets were separately approved and already published; they contain no application source.
