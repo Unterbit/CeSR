@@ -184,9 +184,14 @@ class RunManager:
                 tmp = snapshot_dir / (uuid.uuid4().hex + ".sqlite3")
                 store.backup(tmp)
                 snapshot_sha = sha256(tmp)
-                target = snapshot_dir / (snapshot_sha + ".sqlite3")
+                # Encode all 256 digest bits compactly: a 64-character hex
+                # filename can exceed the Windows path limit in nested workspaces.
+                snapshot_name = base64.urlsafe_b64encode(bytes.fromhex(snapshot_sha)).decode('ascii').rstrip('=')
+                target = snapshot_dir / (snapshot_name + ".sqlite3")
                 if target.exists():
                     tmp.unlink()
+                    if sha256(target) != snapshot_sha:
+                        raise ValueError("The stored experience snapshot failed its integrity check.")
                 else:
                     os.replace(tmp, target)
                 snap = ExperienceStore(target, read_only=True)
