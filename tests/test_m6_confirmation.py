@@ -100,6 +100,7 @@ def test_real_confirmation_selects_only_complete_common_cv(tmp_path):
     audit=summarize_run(report,model.leaderboard_,model.routing_)
     assert audit['selection']['confirmation_audit']['status']=='verified'
     assert audit['selection']['selection_policy_satisfied'] is True
+    assert 'separate confirmation folds' in next(item['detail'] for item in audit['findings'] if item['code']=='independent_evaluation')
     altered=copy.deepcopy(report);altered['confirmation']['attempts'][0]['fold_scores'][0] += .1
     tampered=summarize_run(altered,model.leaderboard_,model.routing_)
     assert tampered['selection']['confirmation_audit']['status']=='failed'

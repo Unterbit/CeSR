@@ -321,7 +321,9 @@ def summarize_run(report, trace=None, routing=None):
         finding("baseline_only", "attention", "No stronger model was established",
                 "The delivered model is the simple baseline.", "Inspect unsuccessful candidates and increase the meaningful training opportunity.")
     finding("independent_evaluation", "info", "The displayed score is selection evidence",
-            "The same validation folds informed screening, tuning, and model choice.",
+            ("Discovery folds informed the finalist set; separate confirmation folds also reuse training data and informed the final choice."
+             if confirmation_audit and confirmation_audit.get('status') == 'verified' else
+             "The same validation folds informed screening, tuning, and model choice."),
             "Evaluate the frozen model on separately supplied labelled examples before claiming performance on new data.")
     coverage = {
         "registered": catalogue.get("total_for_task"), "available": catalogue.get("available_compatible"),

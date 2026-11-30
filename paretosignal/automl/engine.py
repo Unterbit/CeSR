@@ -976,6 +976,8 @@ class AutoML:
                                 # so the same process-tree memory cap is not doubled.
                                 worker.close()
                                 confirmation_deadline = deadline - min(2.0, max(.25, self.settings.time_budget_s * .05))
+                                emit('confirmation', 'Checking frozen finalists on common training folds.',
+                                     confirmation_finalists=len(frozen), confirmation_repeats=len(protocols))
                                 for protocol in protocols:
                                     confirmation_path = temp / ('confirmation-' + str(protocol['repeat']) + '.joblib')
                                     joblib.dump({**payload, 'splits':protocol['pairs']}, confirmation_path, compress=0)
@@ -993,6 +995,9 @@ class AutoML:
                                                 'repeat':protocol['repeat'], 'split_sha256':protocol['split_sha256'],
                                                 'status':outcome['status'], 'fold_scores':outcome.get('fold_scores'),
                                                 'elapsed_s':outcome.get('elapsed_s',0.0)})
+                                            emit('confirmation', f"Confirmation for {item['row']['name']}: {outcome['status'].replace('_',' ')}.",
+                                                 confirmation_attempts=len(confirmation_report['attempts']),
+                                                 confirmation_repeat=protocol['repeat'] + 1)
                                             if outcome['status'] != 'complete':
                                                 break
                                         confirmation_worker_starts += confirmation_worker.starts

@@ -183,13 +183,25 @@ def settings_from_options(options):
     preset = options.get("preset", "thorough")
     if preset not in PRESETS:
         raise ValueError("Choose Quick, Thorough, or Extended search.")
+    policy = options.get('search_policy', 'coverage_first')
+    confirmation = options.get('confirmation_mode', 'off')
+    repeats = options.get('confirmation_repeats', 1)
+    if not isinstance(policy,str) or policy not in {'coverage_first','adaptive_multifidelity'}:
+        raise ValueError('Choose standard or experimental multi-fidelity search.')
+    if not isinstance(confirmation,str) or confirmation not in {'off','common_cv'}:
+        raise ValueError('Choose Off or experimental common-fold confirmation.')
+    if isinstance(repeats,bool) or not isinstance(repeats,int) or not 1 <= repeats <= 3:
+        raise ValueError('Choose one to three confirmation repeats.')
     values = dict(PRESETS[preset], folds=3, selection_tolerance=0.0, symbolic="auto", history_path=None,
                   selection_mode="accuracy")
     allowed = {"time_budget_s", "trial_timeout_s", "max_trials", "folds", "seed", "memory_limit_mb", "threads_per_trial", "symbolic",
-               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail"}
+               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail", "search_policy", "confirmation_mode", "confirmation_repeats"}
     for name in allowed:
         if options.get(name) not in (None, ""):
             values[name] = options[name]
+    if values.get('confirmation_mode') == 'common_cv':
+        # The reviewed confirmation policy does not support ensemble selection.
+        values['ensemble'] = False
     settings = SearchSettings(**values)
     settings.validate()
     if settings.time_budget_s > 14400 or settings.max_trials > 2000 or settings.folds > 10:
@@ -388,6 +400,28 @@ def inspect_plan(path, filename, goal, options):
     warnings = list(dict.fromkeys(warnings))
     interpretation = dict(spec.to_dict(), summary=summary, features=features, evidence=evidence, warnings=warnings)
     priorities = priority_policy(settings, spec.metric)
+    strategy = depth_policy(settings)
+    steps = [
+        {"title": "Establish a baseline", "description": "Measure a simple predictor using the same validation splits."},
+        {"title": "Compare strong starting methods", "description": "Give diverse model families and representations full validation opportunities."},
+        {"title": "Challenge and tune", "description": "Try alternatives and adjust promising models within your shared search budget."},
+        {"title": "Verify and package", "description": "Refit the selected pipeline, check saved predictions, and export its search audit."}]
+    search_explanation = 'Standard search compares and tunes eligible candidates.'
+    confirmation_explanation = 'Finalist confirmation is off; selection uses discovery CV.'
+    if settings.search_policy == 'adaptive_multifidelity':
+        strategy['anchor_target'] = min(strategy['anchor_target'],2,max(1,(settings.max_trials-3)//2))
+        strategy['stage_order'] = ['baseline','protected full CV','one-fold screening','full-CV promotion','verified delivery']
+        strategy['fidelity'] = 'A one-fold screen cannot be selected; promoted recipes require full CV and a verified refit.'
+        strategy['limitation'] = 'Experimental allocation; trial limits and timing may prevent planned stages from finishing.'
+        search_explanation = 'Experimental search screens candidates on one training fold, then fully evaluates selected candidates. Screening can miss a strong model.'
+        steps = [steps[0],steps[1],
+                 {'title':'Screen and promote','description':'Compare candidates on one common training fold, then fully validate selected recipes.'},steps[3]]
+    if settings.confirmation_mode == 'common_cv':
+        confirmation_explanation = (f'Experimental confirmation requests up to {settings.confirmation_repeats} common-fold repeat(s) for frozen finalists. '
+            'It uses training data, reserves budget, and falls back to discovery CV if incomplete. No ensemble or local experience is used.')
+        if spec.split == 'time' or (spec.split == 'group' and spec.task == 'regression'):
+            confirmation_explanation += ' This validation boundary currently cannot produce a distinct confirmation split, so discovery-CV fallback is expected.'
+        steps.insert(-1,{'title':'Confirm finalists','description':'Use common training folds; if any finalist is incomplete, fall back to discovery CV.'})
     payload = {"ready": not questions and data is not None and bool(available),
         "dataset": {"name": filename, "rows": len(frame), "columns": columns,
             "preview": {"columns": preview_cols, "rows": frame[preview_cols].head(6).where(pd.notna(frame[preview_cols].head(6)), None).values.tolist()},
@@ -403,12 +437,9 @@ def inspect_plan(path, filename, goal, options):
             "metric_label": METRIC_LABELS.get(spec.metric, "Choose the prediction objective"),
             "validation_label": SPLIT_LABELS.get(spec.split, "Choose a validation boundary"),
             "quality_policy": priorities["summary"], "priorities": priorities, "search_depth": settings.search_depth,
-            "search_strategy": depth_policy(settings),
-            "settings": settings.to_dict(), "steps": [
-                {"title": "Establish a baseline", "description": "Measure a simple predictor using the same validation splits."},
-                {"title": "Compare strong starting methods", "description": "Give diverse model families and representations full validation opportunities."},
-                {"title": "Challenge and tune", "description": "Try alternatives and adjust promising models within your shared search budget."},
-                {"title": "Verify and package", "description": "Refit the selected pipeline, check saved predictions, and export its search audit."}]},
+            "search_strategy": strategy, "search_explanation":search_explanation,
+            "confirmation_explanation":confirmation_explanation,
+            "settings": settings.to_dict(), "steps": steps},
         "warnings": warnings, "questions": spec.questions,
         "_task": spec.to_dict(), "_settings": settings.to_dict(), "_options": options,
         "_source_sha256": sha256(path)}

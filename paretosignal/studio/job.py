@@ -59,11 +59,13 @@ def public_result(engine, run_id, audit):
         explanation = 'The prior model was restored from a verified private checkpoint after its recipe could not be revalidated. Its score is earlier training-CV selection evidence on the same task and folds.'
     if report.get("status") == "baseline_only":
         explanation = "The delivered model is the simple baseline. Review its selection details, completed alternatives, and failures to understand why a more capable candidate was not selected."
+    confirmation = report.get('confirmation',{})
+    public_confirmation = {k:confirmation.get(k) for k in ('status','requested_repeats','effective_repeats') if k in confirmation}
     return json_safe({"selected": selected, "metric": report["metric"], "metric_label": METRIC_LABELS.get(report["metric"], report["metric"]),
         "score": report["validation_score"], "score_kind": report.get("validation_score_kind", "selection_cv"), "validation_metrics": report.get("validation_metrics", {}),
         "validation_metrics_note": report.get("validation_metrics_note"),
         "validation": {k: v for k, v in report.get("validation", {}).items() if k != "membership"},
-        "leaderboard": rows, "explanation": explanation, "search": report["search"], "audit": audit, "selection": selection, "experience": report.get("experience"), "global_intelligence": report.get("global_intelligence"),
+        "leaderboard": rows, "explanation": explanation, "search": report["search"], "audit": audit, "selection": selection, "confirmation":public_confirmation, "experience": report.get("experience"), "global_intelligence": report.get("global_intelligence"),
         "warnings": report.get("warnings", []), "model_size_bytes": report.get("model_bytes"),
         "latency_ms_per_row": report.get("latency_ms_per_row"), "equation": report.get("equation"),
         "downloads": {name: f"/api/runs/{run_id}/download/{name}" for name in ("model", "report", "leaderboard", "audit")},

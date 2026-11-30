@@ -152,6 +152,13 @@ class RunManager:
             raise ValueError("Choose a supported local experience mode and start option.")
         if mode == "off" and (resume != "off" or meta_routing != "heuristic"):
             raise ValueError("Warm starts and neighbor routing require local experience.")
+        if options.get('confirmation_mode', 'off') == 'common_cv':
+            if mode != 'off':
+                raise ValueError('For experimental finalist confirmation, set local experience to Off; your existing history is kept.')
+            if options.get('selection_mode', 'accuracy') != 'accuracy':
+                raise ValueError('Experimental finalist confirmation currently requires Accuracy first.')
+            if contribute_run:
+                raise ValueError('Experimental finalist confirmation cannot contribute local experience in this run.')
         plan = inspect_plan(folder / metadata["source"], metadata["filename"], goal, options)
         if contribute_run:
             from paretosignal.automl.contracts import TaskSpec

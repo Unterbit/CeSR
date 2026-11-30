@@ -1,0 +1,89 @@
+"""Reviewed Studio settings and actual experimental confirmation runs."""
+import io
+import json
+import time
+import zipfile
+
+import pandas as pd
+from fastapi.testclient import TestClient
+from sklearn.datasets import make_classification
+
+from paretosignal.studio.server import create_app
+
+
+def dataset():
+    X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=21)
+    frame=pd.DataFrame(X,columns=[f'feature_{i}' for i in range(5)]);frame['outcome']=y
+    return frame.to_csv(index=False)
+
+
+def options(**changes):
+    result={'preset':'quick','time_budget_s':35,'trial_timeout_s':10,'max_trials':10,'folds':3,
+            'symbolic':'off','target':'outcome','task':'classification','input_kind':'tabular',
+            'metric':'accuracy','split':'iid','experience_mode':'off','resume_mode':'off',
+            'selection_mode':'accuracy','search_policy':'adaptive_multifidelity',
+            'confirmation_mode':'common_cv','confirmation_repeats':2}
+    result.update(changes);return result
+
+
+def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_history(tmp_path):
+    root=tmp_path/'workspace'
+    with TestClient(create_app(root)) as client:
+        original=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(options(search_policy='coverage_first',confirmation_mode='off'))})
+        assert original.status_code==200,original.text
+        prior=original.json();assert prior['ready']
+        assert prior['plan']['settings']['search_policy']=='coverage_first'
+        assert prior['plan']['settings']['ensemble'] is True
+        reviewed=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome','options':options()})
+        assert reviewed.status_code==200,reviewed.text
+        plan=reviewed.json();settings=plan['plan']['settings']
+        assert plan['ready'] and settings['search_policy']=='adaptive_multifidelity'
+        assert settings['confirmation_mode']=='common_cv' and settings['confirmation_repeats']==2
+        assert settings['ensemble'] is False and settings['experience_mode']=='off'
+        assert 'falls back' in plan['plan']['confirmation_explanation']
+        assert 'one training fold' in plan['plan']['search_explanation']
+        assert any(step['title']=='Confirm finalists' for step in plan['plan']['steps'])
+        assert plan['plan_token'] != prior['plan_token']
+        assert client.post('/api/runs',json={'dataset_id':prior['dataset_id'],'plan_token':prior['plan_token']}).status_code==409
+        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write')})
+        assert invalid.status_code==422 and 'experience to Off' in invalid.json()['detail']
+        assert not (root/'experience'/'experience.sqlite3').exists()
+        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(selection_mode='preferences')})
+        assert invalid.status_code==422 and 'Accuracy first' in invalid.json()['detail']
+        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(confirmation_repeats=4)})
+        assert invalid.status_code==422
+        for bad in (options(confirmation_repeats=True),options(search_policy=[]),options(confirmation_mode={})):
+            invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome','options':bad})
+            assert invalid.status_code==422,invalid.text
+
+
+def test_studio_runs_reviewed_confirmation_and_exports_reviewed_plan(tmp_path):
+    with TestClient(create_app(tmp_path/'workspace')) as client:
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(options())})
+        assert response.status_code==200,response.text
+        plan=response.json();assert plan['ready'],plan
+        started=client.post('/api/runs',json={'dataset_id':plan['dataset_id'],'plan_token':plan['plan_token']})
+        assert started.status_code==200,started.text
+        run_id=started.json()['run_id'];deadline=time.monotonic()+75
+        while time.monotonic()<deadline:
+            run=client.get('/api/runs/'+run_id).json()
+            if run['status']!='running':break
+            time.sleep(.15)
+        assert run['status']=='complete',run
+        result=run['result']
+        assert result['confirmation']['status']=='complete'
+        assert result['confirmation']['effective_repeats']==2
+        assert result['score_kind']=='confirmation_cv'
+        assert result['audit']['selection']['confirmation_audit']['status']=='verified'
+        assert sum(bool(row['selected']) for row in result['leaderboard'])==1
+        assert any(event.get('stage')=='confirmation' for event in run['events'])
+        exported=client.get(result['downloads']['model']);assert exported.status_code==200
+        with zipfile.ZipFile(io.BytesIO(exported.content)) as bundle:
+            reviewed=json.loads(bundle.read('training_plan.json'))
+            assert reviewed['plan']['settings']['confirmation_mode']=='common_cv'
+            assert reviewed['plan']['settings']['confirmation_repeats']==2
