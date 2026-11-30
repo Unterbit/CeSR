@@ -174,6 +174,7 @@ class AutoML:
         self.profile_.update(n_rows=len(y), n_samples=len(y), n_features=X.shape[1],
                              n_classes=0 if classes is None else len(classes),
                              feature_names=feature_names, split=task.split)
+        input_profile_elapsed = time.monotonic() - started
         self.leaderboard_ = []
         self.routing_ = []
         self._records = []
@@ -338,6 +339,7 @@ class AutoML:
                 experience_recipes = []
                 transfer_records = []
         try:
+            routing_started = time.monotonic()
             ranking = rank_pipelines(nonbaseline, self.profile_, task, history_path=self.settings.history_path,
                                      seed=self.settings.seed, exploration_fraction=self.settings.exploration_fraction,
                                      experience_records=transfer_records if self.settings.meta_routing == "neighbors" else None)
@@ -375,11 +377,13 @@ class AutoML:
             transfer_exploration = []
             if self.settings.search_policy == "fixed_portfolio":
                 shortlist = [catalogue_by_id[key] for key in self.settings.candidate_ids if catalogue_by_id[key].family != "baseline"]
-            elif self.settings.search_policy == "coverage_first":
+            elif self.settings.search_policy in {"coverage_first", "adaptive_multifidelity"}:
                 protected = protected_portfolio(ordered, task, limit=min(len(ordered), self.settings.shortlist_size))
                 # Protect the explicit domain portfolio and retain heuristic/exploratory
                 # diversity in the remaining slots. No dataset identity is consulted.
                 anchor_limit = min(search_plan["anchor_target"], max(1, self.settings.max_trials - 3), len(shortlist))
+                if self.settings.search_policy == "adaptive_multifidelity":
+                    anchor_limit = min(anchor_limit, 2, max(1, (self.settings.max_trials - 3) // 2))
                 anchors = protected[:anchor_limit]
                 mandatory = [s for s in protected if s.family in {"freshprince", "tsf", "hydra", "mr_hydra", "resnet", "inceptiontime"}]
                 shortlist = list(dict((s.id, s) for s in anchors + mandatory + shortlist).values())[:self.settings.shortlist_size]
@@ -403,6 +407,7 @@ class AutoML:
                     if result != cold_result:
                         global_recipes_applied.add(spec.id)
                 return result
+            routing_elapsed = time.monotonic() - routing_started
             emit("route", f"Prioritized {len(shortlist)} pipelines from {len(available)} compatible installed options.",
                  search_depth=self.settings.search_depth, search_plan=search_plan)
             deadline = started + self.settings.time_budget_s
@@ -413,6 +418,10 @@ class AutoML:
             coverage_waves = 1
             attempted_configs = {}
             probe_results = []
+            adaptive_trace = None
+            if self.settings.search_policy == "adaptive_multifidelity":
+                search_plan.update(fidelity="Protected full-CV anchors; other recipes screen on one common fold at full recipe resource, then promoted recipes complete full CV and verified refitting.",
+                    limitation="Experimental two-rung policy: no repeated confirmation or resource/subsample rung; final report and bundle saving can exceed the search deadline.")
             self._oof = None
             self.candidate_artifacts_ = []
             unavailable_by_id = {row["id"]: row["reason"] for row in unavailable}
@@ -510,8 +519,15 @@ class AutoML:
                                     experience_run = None
                             return dict(row)
                         emit(stage, f"Testing {spec.name}.", pipeline=spec.name)
+                        phase_started = time.monotonic()
+                        phase_name = "worker_startup_or_dispatch"
+                        phase_elapsed = {}
                         def callback(event):
                             nonlocal experience_run
+                            nonlocal phase_started, phase_name
+                            event_time = time.monotonic()
+                            phase_elapsed[phase_name] = phase_elapsed.get(phase_name, 0.0) + event_time - phase_started
+                            phase_started, phase_name = event_time, event.get("event", "unknown")
                             if event.get("event") == "fold" and ledger_trial is not None and experience_run is not None:
                                 try:
                                     fold = int(event["fold"])
@@ -537,6 +553,8 @@ class AutoML:
                                              "resource": resource, "fold_count": fold_count or len(splits), "cache_dir": cache,
                                              "refit": full, "model_path": str(temp / f"candidate-{index}.joblib")},
                                             timeout_s=allowance, on_event=callback)
+                        phase_elapsed[phase_name] = phase_elapsed.get(phase_name, 0.0) + time.monotonic() - phase_started
+                        row["worker_phase_elapsed_s"] = phase_elapsed
                         if result["status"] == "complete" and full and (
                                 result.get("fold_count") != len(splits) or not result.get("export_verified") or
                                 not result.get("model_path") or not Path(result["model_path"]).is_file()):
@@ -555,6 +573,8 @@ class AutoML:
                         row["validation_score_kind"] = "selection_cv" if full else "screening_one_fold"
                         if result["status"] == "complete":
                             row["feasible"] = self._feasible(row)
+                            if not full and self.settings.search_policy == "adaptive_multifidelity":
+                                row["feasible"] = False  # Probes have no verified model or resource measurements.
                             if full:
                                 item = {"row": row, "spec": spec, "result": result}
                                 successes.append(item)
@@ -729,6 +749,51 @@ class AutoML:
                         for spec in shortlist:
                             evaluate(spec, parameters(spec), "portfolio")
                         self.optuna_history_ = []
+                    elif self.settings.search_policy == "adaptive_multifidelity":
+                        from .scheduling import multifidelity_promotions
+                        reserve_s = min(2.0, max(.25, self.settings.time_budget_s * .05))
+                        search_deadline = deadline - reserve_s
+                        trial_limit = self.settings.max_trials - int(self.settings.ensemble)
+                        adaptive_trace = {"experimental": True, "screen_folds": [0], "screen_resource": 1.0,
+                            "finalization_reserve_s": reserve_s, "promotion_rule": "common-fold loss with seeded family exploration",
+                            "protected_full_cv": [spec.id for spec in anchors], "promoted": [], "fallback": None,
+                            "confirmation": "not_implemented", "resource_subsampling": "not_implemented"}
+                        for spec in anchors:
+                            remaining = search_deadline - time.monotonic()
+                            if len(self.leaderboard_) >= trial_limit or remaining <= .1:
+                                break
+                            evaluate(spec, parameters(spec), "anchor", timeout_cap=min(effective_timeout, remaining))
+                        contenders = [spec for spec in shortlist if spec not in anchors]
+                        slots = max(0, trial_limit - len(self.leaderboard_))
+                        n_screens = min(len(contenders), max(0, (slots * 2) // 3))
+                        screened = []
+                        screened_params = {}
+                        for spec in contenders[:n_screens]:
+                            remaining = search_deadline - time.monotonic()
+                            if remaining <= .1:
+                                break
+                            params = parameters(spec)
+                            result = evaluate(spec, params, "screen", resource=1.0, fold_count=1,
+                                timeout_cap=min(effective_timeout, max(.1, self.settings.time_budget_s * .20), remaining))
+                            if result is not None:
+                                screened.append((result, spec))
+                                screened_params[spec.id] = params
+                                if result.get("status") == "complete":
+                                    probe_results.append((result["loss"], spec))
+                        promotion_slots = max(0, trial_limit - len(self.leaderboard_))
+                        promoted = multifidelity_promotions(screened, limit=promotion_slots, seed=self.settings.seed)
+                        if not promoted and promotion_slots:
+                            # A failed or unaffordable screen must not exclude every contender.
+                            promoted = contenders[:promotion_slots]
+                            adaptive_trace["fallback"] = "direct_full_cv_without_completed_screen"
+                        adaptive_trace["promoted"] = [spec.id for spec in promoted]
+                        for spec in promoted:
+                            remaining = search_deadline - time.monotonic()
+                            if remaining <= .1:
+                                break
+                            evaluate(spec, screened_params.get(spec.id, parameters(spec)), "validate",
+                                timeout_cap=min(effective_timeout, remaining))
+                        self.optuna_history_ = []
                     else:
                         # Complete several distinct, useful recipes before optimizing
                         # an incumbent. Cheap probes cannot exclude these anchors.
@@ -877,9 +942,10 @@ class AutoML:
                     chosen, tie_band = self._choose(candidates, y, task)
                     # Equal-weight ensembles are evaluated with the same OOF membership.
                     # Their CV score participates in selection and is explicitly labeled.
+                    ensemble_deadline = search_deadline if self.settings.search_policy == "adaptive_multifidelity" else deadline
                     if (self.settings.ensemble and self.settings.search_policy != "fixed_portfolio" and
-                            len(self.leaderboard_) < self.settings.max_trials and time.monotonic() < deadline - 1):
-                        ensemble = self._try_ensemble(candidates, y, task, splits, worker, temp, deadline, emit, ensemble_ledger)
+                            len(self.leaderboard_) < self.settings.max_trials and time.monotonic() < ensemble_deadline - 1):
+                        ensemble = self._try_ensemble(candidates, y, task, splits, worker, temp, ensemble_deadline, emit, ensemble_ledger)
                         if ensemble is not None:
                             successes.append(ensemble)
                             if ensemble["row"].get("feasible"):
@@ -964,6 +1030,10 @@ class AutoML:
                 "catalogue": {"total_for_task": len(catalogue), "available_compatible": len(available), "shortlisted": len(shortlist),
                               "shortlist": [s.id for s in shortlist], "excluded": unavailable},
                 "coverage": coverage, "candidate_artifacts": self.candidate_artifacts_, "search_plan": search_plan,
+                "timing": {"input_validation_split_and_profile_s": input_profile_elapsed, "routing_s": routing_elapsed,
+                    "worker_phase_elapsed_s": {phase: sum(row.get("worker_phase_elapsed_s", {}).get(phase, 0.0) for row in self.leaderboard_)
+                        for phase in sorted({phase for row in self.leaderboard_ for phase in row.get("worker_phase_elapsed_s", {})})},
+                    "note": "Worker phase intervals include event transport and callback overhead; startup or dispatch is combined. Final report and bundle saving are excluded."},
                 "routing": ranking, "search": {"elapsed_s": elapsed, "budget_s": self.settings.time_budget_s,
                            "n_trials": physical_trials, "n_reused": int(checkpoint_reused), "n_completed": len(complete), "n_failed": len(failures),
                            "n_screened": len(probe_results), "optuna_trials": optuna_trials, "worker_starts": starts,
@@ -979,6 +1049,7 @@ class AutoML:
                            "max_trials": self.settings.max_trials,
                            "n_distinct_full_cv": coverage["distinct_full_cv"],
                            "resource_policy": "Shared wall budget; per-trial deadlines and sampled worker-process-tree RSS; completed models are retained.",
+                           "adaptive_multifidelity": adaptive_trace,
                            "cleanup_and_reporting_seconds_included": False,
                            "elapsed_scope": "Search, worker cleanup and optional candidate retention; excludes final report assembly and bundle saving."},
                 "settings": self.settings.to_dict(), "model_bytes": chosen["row"].get("model_bytes"),

@@ -144,8 +144,8 @@ class SearchSettings:
             raise ValueError("Symbolic search must be auto, on, or off.")
         if self.routing not in {"adaptive", "uniform"}:
             raise ValueError("Routing must be adaptive or uniform.")
-        if self.search_policy not in {"coverage_first", "legacy", "fixed_portfolio"}:
-            raise ValueError("Search policy must be coverage_first, legacy, or fixed_portfolio.")
+        if self.search_policy not in {"coverage_first", "legacy", "fixed_portfolio", "adaptive_multifidelity"}:
+            raise ValueError("Search policy must be coverage_first, legacy, fixed_portfolio, or adaptive_multifidelity.")
         if self.anchor_count < 1:
             raise ValueError("At least one protected anchor is required.")
         if not isinstance(self.retain_candidates, bool):

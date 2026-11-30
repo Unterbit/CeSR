@@ -1,0 +1,21 @@
+# M6 experimental multi-fidelity search
+
+`adaptive_multifidelity` is an opt-in early M6 policy. The default `coverage_first`, `legacy`, and `fixed_portfolio` policies remain available. For example, from the existing source environment:
+
+```sh
+python -m paretosignal.automl.cli train --data TRAIN.csv --target outcome --task classification --metric accuracy --goal "Predict outcome" --out NEW_RESULT_DIRECTORY --budget 25 --max-trials 8 --folds 3 --search-policy adaptive_multifidelity --no-ensemble
+```
+
+The scheduler runs the baseline and up to two protected anchors with full validation and verified refit. It screens other recipes at their full declared resource on the same first training-CV fold, with no full-data refit or model export. It ranks only completed, finite, comparable probes and, when at least two promotion slots are available, reserves one for a seeded family-diverse challenger. Promoted recipes are re-evaluated on all declared folds, refitted, and checked for export and resource feasibility before selection. Failed screens are never promoted as evidence; when no screen completes, eligible contenders can receive a direct full-CV attempt. No test data enter the policy. IID, group and chronological folds use the existing split generator; the screen uses its first fold without resampling or changing its boundaries.
+
+The shared monotonic search deadline and per-trial worker limits still apply. The scheduler reserves 5% of budget, bounded to 0.25–2 seconds, before the deadline for finalization. A baseline can consume the available time, and worker cleanup, final report assembly and bundle saving are not hard-bounded by this reserve; the search report explicitly states the elapsed scope. Each screen consumes one `max_trials` slot. If the budget or trial cap is too small, screens, promotions or anchors may be skipped; the baseline remains eligible if it completed. The report records attempted and completed stages, protected coverage, planned promotions, the fallback reason, measured worker event intervals, input/profile and routing time. Worker phase intervals include event transport and callback overhead and do not separate startup from dispatch on reused workers.
+
+This is a two-rung prototype. It does not yet implement repeated common finalist confirmation, resource or sample subsampling, successive multi-wave tuning, full end-to-end deadline enforcement, a nested ensemble confirmation, or learned v2 allocation. Screening itself may eliminate a strong recipe, and individual fold scores are noisy. Do not enable this policy as the default or infer predictive improvement without a controlled independent evaluation.
+
+## Development check
+
+`python scripts/check_m6_multifidelity.py --out .local-validation/NEW_DIRECTORY` runs two synthetic development datasets with matched 25-second search allowances, eight trial slots, three folds, one worker thread, the same five candidate families and seed. On 2026-11-30, both policies chose QDA and scored 0.7583 and 0.9333 training CV respectively. `coverage_first` completed eight full-CV trials in each run; the experimental policy completed five full-CV trials and three single-fold screens. Observed fit-and-save times were 5.157/5.375 seconds for the existing policy and 4.891/4.859 seconds for the experimental policy. Runs stopped at the trial cap before the time allowance, and these two development observations do not establish a speed or accuracy advantage. All four selected models passed export/reload prediction checks. The machine-readable trace is `reports/collective_pilot/m6_multifidelity_development.json`.
+
+On Windows, the focused new scheduler plus existing search, selection and collective regression suite returned 79 passed. The added forced-screen-failure and CLI check plus the scheduler integration tests returned 12 passed. The real scheduler integration covers IID, group and chronological boundaries, full-refit eligibility, bundle reload and the training-only experience ledger's distinction between screening and full-CV evidence.
+
+The CLI example was also exercised on a separate generated 120-row classification training set using eight trials and two folds. It trained and exported a logistic model, with three completed screens and 0.90 selection CV; this is a workflow smoke test, not independent accuracy evidence.

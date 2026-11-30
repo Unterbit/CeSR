@@ -179,3 +179,35 @@ def reserve_transfer_exploration(ordered, shortlist, protected, *, limit, fracti
     # Put the exploratory proposals before other unprotected items, while all
     # domain anchors retain their original positions.
     return protected + exploration + priority, [item.id for item in exploration]
+
+
+def multifidelity_promotions(probes, *, limit, seed):
+    """Rank complete common-fold probes and reserve a diverse challenger.
+
+    All accepted probes must use the same full-recipe resource and the same
+    single fold. Screening evidence is only used to decide what to remeasure;
+    it is never itself a selectable candidate.
+    """
+    import math
+    import random
+    if limit <= 0:
+        return []
+    eligible = []
+    seen = set()
+    for result, spec in probes:
+        loss = result.get("loss")
+        if (result.get("status") != "complete" or result.get("fold_count") != 1 or
+                isinstance(loss, bool) or not isinstance(loss, (int, float)) or not math.isfinite(loss) or spec.id in seen):
+            continue
+        eligible.append((float(loss), spec)); seen.add(spec.id)
+    ranked = [spec for _, spec in sorted(eligible, key=lambda item: (item[0], item[1].id))]
+    if len(ranked) <= limit:
+        return ranked
+    if limit == 1:
+        return ranked[:1]
+    selected = ranked[:limit-1]
+    families = {spec.family for spec in selected}
+    remaining = ranked[limit-1:]
+    diverse = [spec for spec in remaining if spec.family not in families]
+    challenger = random.Random(seed + 137).choice(diverse or remaining)
+    return selected + [challenger]
