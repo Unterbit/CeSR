@@ -110,6 +110,81 @@ def reference_coverage(methods, task="classification", input_kind="signal_window
     return output
 
 
+def audit_common_confirmation(report, eligible, *, discovery_trials):
+    """Independently recompute paired confirmation scores from recorded folds."""
+    from .confirmation import evaluate_confirmation, freeze_finalists, paired_loss_differences, partition_signature
+    evidence = report.get('confirmation', {})
+    if evidence.get('status') != 'complete':
+        return {'status':'not_completed', 'reason':evidence.get('reason')}
+    try:
+        protocols = evidence['protocols']; ids = evidence['frozen_trials']
+        if len(ids) < 2 or len(ids) != len(set(ids)) or not protocols:
+            raise ValueError('Invalid frozen finalists or confirmation protocols.')
+        by_trial = {row['trial']:row for row in eligible}
+        if any(trial not in by_trial for trial in ids):
+            raise ValueError('A finalist lacks eligible full discovery CV.')
+        settings = report.get('settings',{})
+        available_slots = settings['max_trials'] - discovery_trials
+        limit = min(settings['finalists'],available_slots)
+        expected = freeze_finalists([{'spec':True,'row':row} for row in eligible],limit=limit)
+        if ids != [item['row']['trial'] for item in expected]:
+            raise ValueError('Recorded finalists differ from the frozen discovery-CV rule.')
+        validation = report.get('validation', {})
+        hashes = set()
+        partitions = {partition_signature(validation.get('membership',[]))}
+        for index, protocol in enumerate(protocols):
+            if protocol['repeat'] != index or protocol['folds'] != len(protocol['membership']):
+                raise ValueError('Invalid repeat or fold count.')
+            checked = audit_split_membership({'strategy':validation.get('strategy'), 'gap':validation.get('gap',0),
+                'split_sha256':protocol['split_sha256'], 'membership':protocol['membership']},
+                n_rows=report.get('profile',{}).get('n_rows'))
+            partition = partition_signature(protocol['membership'])
+            if checked['status'] != 'passed' or protocol['split_sha256'] in hashes or protocol['split_sha256'] == validation.get('split_sha256') or partition in partitions:
+                raise ValueError('Invalid, duplicate, or discovery-identical confirmation split.')
+            hashes.add(protocol['split_sha256'])
+            partitions.add(partition)
+        frozen = [{'row':by_trial[trial]} for trial in ids]
+        recomputed = evaluate_confirmation(frozen, protocols, evidence['attempts'], metric=report['metric'])
+        if recomputed['status'] != 'complete':
+            raise ValueError(recomputed['reason'])
+        recorded = {row['trial']:row for row in evidence['candidates']}
+        if set(recorded) != set(ids):
+            raise ValueError('Recorded confirmation candidates differ from the frozen set.')
+        for row in recomputed['candidates']:
+            saved = recorded[row['trial']]
+            if (saved.get('pipeline_id') != row['pipeline_id'] or saved.get('fold_scores') != row['fold_scores'] or
+                    any(not _finite(saved.get(key)) or not math.isclose(row[key],float(saved[key]),rel_tol=0,abs_tol=1e-12)
+                        for key in ('score','loss','discovery_score'))):
+                raise ValueError('A recorded confirmation candidate does not match its fold scores or discovery evidence.')
+        selected = report.get('selected_pipeline',{}).get('trial')
+        if evidence.get('selected_trial') != selected:
+            raise ValueError('Confirmation and model reports name different selected trials.')
+        selected_pipeline = report.get('selected_pipeline',{})
+        if selected not in by_trial or _pipeline_id(selected_pipeline) != _pipeline_id(by_trial[selected]) or selected_pipeline.get('params') != by_trial[selected].get('params'):
+            raise ValueError('Selected recipe does not match the frozen discovery trial.')
+        selected_row = next((row for row in recomputed['candidates'] if row['trial'] == selected), None)
+        if selected_row is None or not _finite(report.get('validation_score')) or not math.isclose(selected_row['score'],float(report['validation_score']),rel_tol=0,abs_tol=1e-12):
+            raise ValueError('Selected score does not match confirmation evidence.')
+        best_loss = min(row['loss'] for row in recomputed['candidates'])
+        if selected_row['loss'] != best_loss:
+            raise ValueError('Selected candidate does not minimize common confirmation loss.')
+        ties = [row for row in recomputed['candidates'] if row['loss'] == best_loss]
+        prefer_equation = report.get('task',{}).get('prefer_equation',False)
+        expected_winner = min(ties,key=lambda row:(
+            0 if prefer_equation and by_trial[row['trial']].get('equation') else 1,
+            by_trial[row['trial']].get('complexity',100), by_trial[row['trial']].get('model_bytes',10**12),
+            row['loss'], row['pipeline_id']))
+        if selected != expected_winner['trial']:
+            raise ValueError('Selected candidate does not satisfy the declared deterministic tie rule.')
+        paired = paired_loss_differences(recomputed['candidates'],selected,metric=report['metric'])
+        if evidence.get('paired_loss_differences') != paired:
+            raise ValueError('Paired confirmation differences do not match the recorded folds.')
+        return {'status':'verified', 'candidates':recomputed['candidates'], 'selected_trial':selected,
+                'scope':'Recomputed recorded TRAIN-CV scores and index boundaries; group/time identity requires separate source metadata.'}
+    except (KeyError,TypeError,ValueError,OverflowError) as exc:
+        return {'status':'failed', 'reason':str(exc)}
+
+
 def summarize_run(report, trace=None, routing=None):
     """Return UI-ready, train-only evidence about a completed search.
 
@@ -134,7 +209,7 @@ def summarize_run(report, trace=None, routing=None):
     elapsed = float(search.get("elapsed_s", 0) or 0)
     budget = float(search.get("budget_s", settings.get("time_budget_s", 0)) or 0)
     unused = max(0.0, budget - elapsed)
-    n_trials = sum(not r.get("reused_from_trial_id") for r in rows) if rows else int(search.get("n_trials", 0))
+    n_trials = (sum(not r.get("reused_from_trial_id") for r in rows) + len(report.get('confirmation',{}).get('attempts',[]))) if rows else int(search.get("n_trials", 0))
     max_trials = search.get("effective_max_trials", settings.get("max_trials"))
     stop = search.get("stopping_reason", search.get("stop_reason"))
     inferred = not bool(stop)
@@ -184,9 +259,29 @@ def summarize_run(report, trace=None, routing=None):
                        and (report.get("selected_pipeline", {}).get("trial") is None or r.get("trial") == report["selected_pipeline"]["trial"])
                        and _finite(r.get("score")) and _finite(selected_score)
                        and abs(float(r["score"]) - float(selected_score)) < 1e-12), [])
+    confirmation_audit = None
+    if report.get('validation_score_kind') == 'confirmation_cv' or report.get('confirmation',{}).get('status') == 'complete':
+        confirmation_audit = (audit_common_confirmation(report, eligible, discovery_trials=len(rows))
+            if report.get('validation_score_kind') == 'confirmation_cv' else
+            {'status':'failed','reason':'Completed confirmation has the wrong selected score type.'})
+        if confirmation_audit['status'] == 'verified':
+            confirmed = confirmation_audit['candidates']
+            best = min(confirmed, key=lambda row:row['loss'])
+            selected = next(row for row in confirmed if row['trial'] == confirmation_audit['selected_trial'])
+            gap = selected['loss'] - best['loss']
+            fold_scores = selected['fold_scores']
+            policy_satisfied = True
+        else:
+            best = None; gap = None; fold_scores = []; policy_satisfied = False
     findings = []
     def finding(code, severity, title, detail, action):
         findings.append(dict(code=code, severity=severity, title=title, detail=detail, action=action))
+    if confirmation_audit and confirmation_audit['status'] != 'verified':
+        finding('confirmation_audit_failed', 'attention', 'Confirmation evidence could not be verified',
+                confirmation_audit.get('reason','Invalid confirmation evidence.'), 'Review the frozen folds and candidate scores.')
+    if report.get('confirmation',{}).get('status') == 'fallback':
+        finding('confirmation_fallback', 'attention', 'Confirmation did not complete',
+                str(report['confirmation'].get('reason','Unknown reason.')), 'Selection used the original full discovery CV.')
     if never_attempted:
         finding("unattempted_shortlist", "attention", "Some shortlisted models were not tested",
                 f"{len(never_attempted)} of {len(shortlisted)} shortlisted pipelines have no recorded trial.",
@@ -250,6 +345,7 @@ def summarize_run(report, trace=None, routing=None):
         "failures": {"count": len(failures), "timeouts": timeouts, "statuses": dict(statuses),
                      "items": [{k: r.get(k) for k in ("trial", "pipeline_id", "name", "stage", "status", "error", "elapsed_s")} for r in failures]},
         "selection": {"metric": metric, "selected_score": selected_score,
+                      "confirmation_audit": confirmation_audit,
                       "mode": selection_mode, "selection_policy_satisfied": policy_satisfied,
                       "weights_normalized": None if preference_audit is None else preference_audit["weights_normalized"],
                       "guardrail": None if preference_audit is None else preference_audit["guardrail"],

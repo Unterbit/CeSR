@@ -1,0 +1,83 @@
+{
+  "scope": "synthetic development TRAIN-CV only; confirmation and discovery scores use different folds",
+  "matching": {
+    "budget_s": 35,
+    "max_trials": 10,
+    "folds": 3,
+    "seed": 42,
+    "threads": 1,
+    "candidate_ids": [
+      "classification.tabular.raw.logistic",
+      "classification.tabular.raw.decision_tree",
+      "classification.tabular.raw.gaussian_nb",
+      "classification.tabular.raw.lda",
+      "classification.tabular.raw.qda"
+    ]
+  },
+  "runs": [
+    {
+      "dataset_seed": 31,
+      "class_sep": 0.8,
+      "confirmation_mode": "off",
+      "selected": "classification.tabular.raw.qda",
+      "discovery_cv_selected": 0.7583333333333333,
+      "reported_score": 0.7583333333333333,
+      "reported_score_kind": "selection_cv",
+      "confirmation_status": "not_requested",
+      "confirmation_reason": null,
+      "confirmation_attempts": 0,
+      "search_trials_including_confirmation": 9,
+      "fit_and_save_s": 5.422000000020489,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset_seed": 31,
+      "class_sep": 0.8,
+      "confirmation_mode": "common_cv",
+      "selected": "classification.tabular.raw.qda",
+      "discovery_cv_selected": 0.7583333333333333,
+      "reported_score": 0.7583333333333334,
+      "reported_score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "confirmation_reason": null,
+      "confirmation_attempts": 4,
+      "search_trials_including_confirmation": 10,
+      "fit_and_save_s": 7.844000000040978,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset_seed": 103,
+      "class_sep": 1.3,
+      "confirmation_mode": "off",
+      "selected": "classification.tabular.raw.qda",
+      "discovery_cv_selected": 0.9333333333333332,
+      "reported_score": 0.9333333333333332,
+      "reported_score_kind": "selection_cv",
+      "confirmation_status": "not_requested",
+      "confirmation_reason": null,
+      "confirmation_attempts": 0,
+      "search_trials_including_confirmation": 9,
+      "fit_and_save_s": 5.030999999959022,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset_seed": 103,
+      "class_sep": 1.3,
+      "confirmation_mode": "common_cv",
+      "selected": "classification.tabular.raw.qda",
+      "discovery_cv_selected": 0.9333333333333332,
+      "reported_score": 0.9333333333333335,
+      "reported_score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "confirmation_reason": null,
+      "confirmation_attempts": 4,
+      "search_trials_including_confirmation": 10,
+      "fit_and_save_s": 9.046999999787658,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    }
+  ]
+}

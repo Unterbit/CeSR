@@ -411,6 +411,13 @@ class AutoML:
             emit("route", f"Prioritized {len(shortlist)} pipelines from {len(available)} compatible installed options.",
                  search_depth=self.settings.search_depth, search_plan=search_plan)
             deadline = started + self.settings.time_budget_s
+            confirmation_enabled = self.settings.confirmation_mode == 'common_cv'
+            discovery_deadline = min(deadline, started + self.settings.time_budget_s * .60) if confirmation_enabled else deadline
+            confirmation_reserve = min(max(0,self.settings.max_trials - 3),
+                max(2,self.settings.finalists) * self.settings.confirmation_repeats) if confirmation_enabled else 0
+            confirmation_report = {'status':'not_requested', 'attempts':[], 'candidates':[], 'protocols':[]}
+            confirmation_worker_starts = 0
+            confirmation_peak_rss = 0.0
             effective_timeout = self.settings.trial_timeout_s
             successes = []
             optuna_trials = 0
@@ -421,7 +428,7 @@ class AutoML:
             adaptive_trace = None
             if self.settings.search_policy == "adaptive_multifidelity":
                 search_plan.update(fidelity="Protected full-CV anchors; other recipes screen on one common fold at full recipe resource, then promoted recipes complete full CV and verified refitting.",
-                    limitation="Experimental two-rung policy: no repeated confirmation or resource/subsample rung; final report and bundle saving can exceed the search deadline.")
+                    limitation="Experimental two-rung policy: resource/subsample rungs and nested ensemble confirmation are not implemented; final report and bundle saving can exceed the search deadline.")
             self._oof = None
             self.candidate_artifacts_ = []
             unavailable_by_id = {row["id"]: row["reason"] for row in unavailable}
@@ -482,7 +489,7 @@ class AutoML:
                             if local_key in attempted_configs and attempted_configs[local_key].get("status") == "complete":
                                 duplicate_proposals += 1
                                 return attempted_configs[local_key]
-                        if len(self.leaderboard_) >= self.settings.max_trials or time.monotonic() >= deadline - .2:
+                        if len(self.leaderboard_) >= self.settings.max_trials or time.monotonic() >= discovery_deadline - .2:
                             return None
                         index = len(self.leaderboard_)
                         seed = self.settings.seed
@@ -490,7 +497,7 @@ class AutoML:
                                "family": spec.family, "representation": spec.representation, "backend": spec.backend,
                                "stage": stage, "resource": resource, "params": params, "seed": seed,
                                "complexity": spec.complexity, "status": "running"}
-                        allowance = min(effective_timeout, deadline - time.monotonic() - .1)
+                        allowance = min(effective_timeout, discovery_deadline - time.monotonic() - .1)
                         if timeout_cap is not None:
                             allowance = min(allowance, timeout_cap)
                         row["allocated_timeout_s"] = max(0.0, allowance)
@@ -752,12 +759,12 @@ class AutoML:
                     elif self.settings.search_policy == "adaptive_multifidelity":
                         from .scheduling import multifidelity_promotions
                         reserve_s = min(2.0, max(.25, self.settings.time_budget_s * .05))
-                        search_deadline = deadline - reserve_s
-                        trial_limit = self.settings.max_trials - int(self.settings.ensemble)
+                        search_deadline = min(deadline - reserve_s, discovery_deadline)
+                        trial_limit = self.settings.max_trials - int(self.settings.ensemble) - confirmation_reserve
                         adaptive_trace = {"experimental": True, "screen_folds": [0], "screen_resource": 1.0,
                             "finalization_reserve_s": reserve_s, "promotion_rule": "common-fold loss with seeded family exploration",
                             "protected_full_cv": [spec.id for spec in anchors], "promoted": [], "fallback": None,
-                            "confirmation": "not_implemented", "resource_subsampling": "not_implemented"}
+                            "confirmation": self.settings.confirmation_mode, "resource_subsampling": "not_implemented"}
                         for spec in anchors:
                             remaining = search_deadline - time.monotonic()
                             if len(self.leaderboard_) >= trial_limit or remaining <= .1:
@@ -940,6 +947,78 @@ class AutoML:
                             experience_run = None
                         raise RuntimeError("No complete trained model satisfied the task and resource constraints. Increase the budget or inspect the trial failures.")
                     chosen, tie_band = self._choose(candidates, y, task)
+                    if confirmation_enabled:
+                        from .confirmation import confirmation_protocol, freeze_finalists, evaluate_confirmation, paired_loss_differences
+                        discovery_chosen, discovery_tie, discovery_selection = chosen, tie_band, self.selection_details_
+                        confirmation_report = {'status':'fallback', 'reason':'insufficient_finalists_or_budget',
+                            'attempts':[], 'candidates':[], 'protocols':[], 'fallback_policy':'full_discovery_cv',
+                            'requested_repeats':self.settings.confirmation_repeats, 'effective_repeats':0,
+                            'note':'TRAIN-only confirmation; repeated folds are not independent test evidence. Per-repeat predictions are not retained.'}
+                        remaining_slots = self.settings.max_trials - len(self.leaderboard_)
+                        frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots))
+                        if len(frozen) >= 2 and remaining_slots >= len(frozen):
+                            try:
+                                protocols = confirmation_protocol(y, task.task, split=task.split, folds=len(splits),
+                                    seed=self.settings.seed, repeats=self.settings.confirmation_repeats,
+                                    groups=groups, times=times, gap=task.gap,
+                                    exclude_digests=[split_report['split_sha256']], exclude_memberships=[split_report['membership']])
+                                confirmation_report['effective_repeats'] = len(protocols)
+                                confirmation_report['repeat_reduction_reason'] = ('duplicate_or_discovery_identical_split'
+                                    if len(protocols) < self.settings.confirmation_repeats else None)
+                                confirmation_report['protocols'] = [
+                                    {'repeat':p['repeat'], 'seed':p['seed'], 'split_sha256':p['split_sha256'],
+                                     'folds':p['folds'], 'membership':[{'fold':i,'train':a.tolist(),'validation':b.tolist()}
+                                         for i,(a,b) in enumerate(p['pairs'])]} for p in protocols]
+                                confirmation_report['frozen_trials'] = [item['row']['trial'] for item in frozen]
+                                if remaining_slots < len(frozen) * len(protocols):
+                                    raise ValueError('insufficient_trial_slots_for_common_protocol')
+                                # The discovery worker is closed before the confirmation worker starts,
+                                # so the same process-tree memory cap is not doubled.
+                                worker.close()
+                                confirmation_deadline = deadline - min(2.0, max(.25, self.settings.time_budget_s * .05))
+                                for protocol in protocols:
+                                    confirmation_path = temp / ('confirmation-' + str(protocol['repeat']) + '.joblib')
+                                    joblib.dump({**payload, 'splits':protocol['pairs']}, confirmation_path, compress=0)
+                                    with BoundedWorker(confirmation_path, memory_limit_mb=self.settings.memory_limit_mb,
+                                                       threads=self.settings.threads_per_trial) as confirmation_worker:
+                                        for item in frozen:
+                                            remaining = confirmation_deadline - time.monotonic()
+                                            if remaining <= .1:
+                                                break
+                                            outcome = confirmation_worker.run({'op':'evaluate', 'spec':item['spec'].to_dict(),
+                                                'params':item['row']['params'], 'seed':item['row']['seed'], 'resource':1.0,
+                                                'fold_count':len(splits), 'cache_dir':None, 'refit':False},
+                                                timeout_s=min(effective_timeout,remaining))
+                                            confirmation_report['attempts'].append({'trial':item['row']['trial'],
+                                                'repeat':protocol['repeat'], 'split_sha256':protocol['split_sha256'],
+                                                'status':outcome['status'], 'fold_scores':outcome.get('fold_scores'),
+                                                'elapsed_s':outcome.get('elapsed_s',0.0)})
+                                            if outcome['status'] != 'complete':
+                                                break
+                                        confirmation_worker_starts += confirmation_worker.starts
+                                        confirmation_peak_rss = max(confirmation_peak_rss, confirmation_worker.peak_rss_mb)
+                                    if len(confirmation_report['attempts']) < (protocol['repeat'] + 1) * len(frozen):
+                                        break
+                                evidence = evaluate_confirmation(frozen, protocols, confirmation_report['attempts'], metric=task.metric)
+                                confirmation_report.update(evidence)
+                                if evidence['status'] == 'complete':
+                                    by_trial = {row['trial']:row for row in evidence['candidates']}
+                                    confirmed = [{'spec':item['spec'], 'result':item['result'],
+                                        'row':dict(item['row'], score=by_trial[item['row']['trial']]['score'],
+                                                   loss=by_trial[item['row']['trial']]['loss'],
+                                                   fold_scores=by_trial[item['row']['trial']]['fold_scores'])} for item in frozen]
+                                    chosen, tie_band = self._choose(confirmed, y, task)
+                                    self.selection_details_['rule'] = 'Strictly minimize completed common confirmation-CV loss; break exact ties by simplicity.'
+                                    confirmation_report['selected_trial'] = chosen['row']['trial']
+                                    confirmation_report['paired_loss_differences'] = paired_loss_differences(
+                                        evidence['candidates'], chosen['row']['trial'], metric=task.metric)
+                                    confirmation_report['paired_variation_note'] = 'Descriptive fold differences; repeated folds are not independent observations or a confidence interval.'
+                            except (ValueError, OSError) as exc:
+                                chosen, tie_band, self.selection_details_ = discovery_chosen, discovery_tie, discovery_selection
+                                for key in ('selected_trial','paired_loss_differences','paired_variation_note'):
+                                    confirmation_report.pop(key,None)
+                                confirmation_report.update(status='fallback', reason=str(exc), candidates=[])
+                        adaptive_trace['confirmation'] = confirmation_report['status']
                     # Equal-weight ensembles are evaluated with the same OOF membership.
                     # Their CV score participates in selection and is explicitly labeled.
                     ensemble_deadline = search_deadline if self.settings.search_policy == "adaptive_multifidelity" else deadline
@@ -986,7 +1065,7 @@ class AutoML:
                     if self.settings.retain_candidates:
                         self.candidate_artifacts_ = self._retain_candidates(
                             successes, output_dir, y, order, feature_names, classes, split_report)
-                    peak_rss, starts = worker.peak_rss_mb, worker.starts
+                    peak_rss, starts = max(worker.peak_rss_mb,confirmation_peak_rss), worker.starts + confirmation_worker_starts
             elapsed = time.monotonic() - started
             if experience is not None:
                 if experience_run is not None:
@@ -997,7 +1076,7 @@ class AutoML:
                 experience.close()
                 experience = None
                 experience_run = None
-            physical_trials = sum(not r.get('reused_from_trial_id') for r in self.leaderboard_)
+            physical_trials = sum(not r.get('reused_from_trial_id') for r in self.leaderboard_) + len(confirmation_report['attempts'])
             complete = [r for r in self.leaderboard_ if r["status"] == "complete" and r["stage"] != "screen"]
             failures = [r for r in self.leaderboard_ if r["status"] not in {"complete", "pruned"}]
             coverage = coverage_report(catalogue, available, shortlist, anchors, self.leaderboard_)
@@ -1021,21 +1100,24 @@ class AutoML:
             self.report_ = {
                 "version": "0.17.1", "status": "baseline_only" if chosen["row"].get("family") == "baseline" else "trained",
                 "task": task.to_dict(), "selected_pipeline": {k: chosen["row"].get(k) for k in ("trial", "pipeline_id", "name", "family", "representation", "backend", "params", "seed")},
-                "metric": task.metric, "validation_score": chosen["row"]["score"], "validation_score_kind": "selection_cv",
+                "metric": task.metric, "validation_score": chosen["row"]["score"],
+                "validation_score_kind": "confirmation_cv" if confirmation_report['status'] == 'complete' else "selection_cv",
                 "validation": split_report, "profile": self.profile_, "classes": None if classes is None else classes.tolist(),
                 "positive_label": None if classes is None or len(classes) != 2 else classes[positive].item() if hasattr(classes[positive], "item") else classes[positive],
-                "selection": {"tie_tolerance": tie_band, "candidate_count": len(complete),
+                "selection": {"tie_tolerance": tie_band, "candidate_count": len(confirmation_report['candidates']) if confirmation_report['status'] == 'complete' else len(complete),
                               **getattr(self, "selection_details_", {"mode": self.settings.selection_mode,
                                   "rule": "Custom selection override; inspect the audit for compliance."})},
                 "catalogue": {"total_for_task": len(catalogue), "available_compatible": len(available), "shortlisted": len(shortlist),
                               "shortlist": [s.id for s in shortlist], "excluded": unavailable},
                 "coverage": coverage, "candidate_artifacts": self.candidate_artifacts_, "search_plan": search_plan,
+                "confirmation": confirmation_report,
                 "timing": {"input_validation_split_and_profile_s": input_profile_elapsed, "routing_s": routing_elapsed,
                     "worker_phase_elapsed_s": {phase: sum(row.get("worker_phase_elapsed_s", {}).get(phase, 0.0) for row in self.leaderboard_)
                         for phase in sorted({phase for row in self.leaderboard_ for phase in row.get("worker_phase_elapsed_s", {})})},
                     "note": "Worker phase intervals include event transport and callback overhead; startup or dispatch is combined. Final report and bundle saving are excluded."},
                 "routing": ranking, "search": {"elapsed_s": elapsed, "budget_s": self.settings.time_budget_s,
-                           "n_trials": physical_trials, "n_reused": int(checkpoint_reused), "n_completed": len(complete), "n_failed": len(failures),
+                           "n_trials": physical_trials, "n_reused": int(checkpoint_reused), "n_completed": len(complete),
+                           "n_failed": len(failures) + sum(row['status'] not in {'complete','pruned'} for row in confirmation_report['attempts']),
                            "n_screened": len(probe_results), "optuna_trials": optuna_trials, "worker_starts": starts,
                            "peak_worker_tree_rss_mb": peak_rss, "memory_limit_mb": self.settings.memory_limit_mb,
                            "policy": self.settings.search_policy, "stop_reason": stop_reason,
@@ -1072,6 +1154,11 @@ class AutoML:
                     "checkpoint_status": checkpoint_status, "reused": checkpoint_reused},
                 "exact_resume": False, "warnings": experience_warnings,
                 "note": "Prior recipes are re-evaluated. An authenticated incumbent checkpoint may be compared on the identical training-CV protocol if re-evaluation fails; independent evaluation outcomes never guide selection."}
+            if confirmation_enabled:
+                attempts = confirmation_report['attempts']
+                self.report_['search']['stages']['confirmation'] = {'attempted':len(attempts),
+                    'completed':sum(row['status']=='complete' for row in attempts),
+                    'elapsed_s':sum(float(row.get('elapsed_s',0)) for row in attempts)}
             self.report_['global_intelligence'] = {**global_trace, 'recipe_proposals_modified': sorted(global_recipes_applied)}
             self.report_["settings"]["experience_path"] = None
             self.report_["settings"]["experience_snapshot_path"] = None
@@ -1084,7 +1171,9 @@ class AutoML:
             self.report_["validation_metrics"] = metric_report(y[mask], self._oof["oof"][mask], task.task,
                 proba=None if self._oof["oof_proba"] is None else self._oof["oof_proba"][mask],
                 decision=None if self._oof["oof_decision"] is None else self._oof["oof_decision"][mask], positive_index=positive, class_names=classes)
-            self.report_["validation_metrics_note"] = "Pooled OOF diagnostic metrics; the selection objective above is the mean of fold scores."
+            self.report_["validation_metrics_note"] = ("Pooled discovery-CV OOF diagnostics; selection used separate common confirmation folds."
+                if confirmation_report['status'] == 'complete' else
+                "Pooled OOF diagnostic metrics; the selection objective above is the mean of fold scores.")
             if self.settings.history_path:
                 try:
                     from .routing import HistoryStore

@@ -59,6 +59,9 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument("--routing", choices=["adaptive", "uniform"], default="adaptive")
     train.add_argument("--search-policy", choices=["coverage_first", "legacy", "adaptive_multifidelity"], default="coverage_first",
                        help="Search allocation policy; adaptive_multifidelity is experimental and opt-in.")
+    train.add_argument("--confirmation-mode", choices=["off", "common_cv"], default="off",
+                       help="Experimental common-fold finalist confirmation; see the M6 confirmation documentation.")
+    train.add_argument("--confirmation-repeats", type=int, default=1, help="Number of common-fold repeats, 1–3.")
     train.add_argument("--history", help="Optional local search-history file.")
     train.add_argument("--experience-mode", choices=["off", "read", "read_write"], default="off")
     train.add_argument("--experience-path", help="Local private SQLite experience database.")
@@ -279,7 +282,8 @@ def _train(args):
         threads_per_trial=args.threads, exploration_fraction=args.exploration,
         selection_tolerance=args.tolerance, ensemble=not args.no_ensemble,
         symbolic=args.symbolic, signal_backends=not args.no_signal_backends,
-        history_path=args.history, routing=args.routing, search_policy=args.search_policy, experience_mode=args.experience_mode,
+        history_path=args.history, routing=args.routing, search_policy=args.search_policy,
+        confirmation_mode=args.confirmation_mode, confirmation_repeats=args.confirmation_repeats, experience_mode=args.experience_mode,
         experience_path=args.experience_path, resume_mode=args.resume_mode, retain_checkpoints=args.retain_checkpoints, meta_routing=args.meta_routing, lineage_id=args.lineage_id,
     )
     settings.validate()

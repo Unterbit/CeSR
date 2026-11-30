@@ -1,0 +1,98 @@
+"""Common training-only finalist confirmation; no independent test inputs."""
+from __future__ import annotations
+
+import math
+from .metrics import loss_from_score
+from .validation import make_splits
+
+
+def partition_signature(membership):
+    """Identify a set of fold partitions independently of fold/row ordering."""
+    return tuple(sorted((tuple(sorted(fold['train'])), tuple(sorted(fold['validation']))) for fold in membership))
+
+
+def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, times=None, gap=0, exclude_digests=(), exclude_memberships=()):
+    """Create repeat-specific common folds, suppressing duplicate protocols."""
+    protocols, seen = [], set(exclude_digests)
+    seen_partitions = {partition_signature(membership) for membership in exclude_memberships}
+    for repeat in range(repeats):
+        repeat_seed = (seed + 1009 + repeat) % (2**32 - 1)
+        pairs, info = make_splits(y, task, folds=folds, seed=repeat_seed,
+                                  split=split,
+                                  groups=groups, times=times, gap=gap)
+        if info['folds'] != folds:
+            raise ValueError('Confirmation could not retain the discovery fold count.')
+        partition = partition_signature(info['membership'])
+        if info['split_sha256'] in seen or partition in seen_partitions:
+            continue
+        seen.add(info['split_sha256'])
+        seen_partitions.add(partition)
+        protocols.append({'repeat':len(protocols), 'seed':repeat_seed, 'pairs':pairs,
+                          'split_sha256':info['split_sha256'], 'folds':info['folds']})
+    if not protocols:
+        raise ValueError('No valid confirmation split was available.')
+    return protocols
+
+
+def freeze_finalists(candidates, *, limit):
+    """Freeze full-CV feasible recipes before any confirmation is evaluated."""
+    eligible = [item for item in candidates if item.get('spec') is not None
+                and item['row'].get('status') == 'complete' and item['row'].get('feasible')
+                and item['row'].get('stage') != 'screen' and item['row'].get('export_verified')]
+    ranked = sorted(eligible, key=lambda item:(item['row']['loss'], item['row']['trial']))
+    chosen = ranked[:limit]
+    baseline = next((item for item in ranked if item['row'].get('family') == 'baseline'), None)
+    if baseline is not None and all(item['row']['trial'] != baseline['row']['trial'] for item in chosen) and len(chosen) >= 2:
+        chosen[-1] = baseline
+    return chosen
+
+
+def evaluate_confirmation(frozen, protocols, attempts, *, metric):
+    """Validate complete paired evidence or return an explicit whole-pool fallback."""
+    ids = [item['row']['trial'] for item in frozen]
+    if len(ids) < 2 or len(ids) != len(set(ids)) or not protocols:
+        return {'status':'fallback', 'reason':'insufficient_finalists_or_protocol', 'candidates':[]}
+    table = {}
+    for row in attempts:
+        key = (row.get('trial'), row.get('repeat'))
+        if key in table:
+            return {'status':'fallback', 'reason':'duplicate_confirmation_record', 'candidates':[]}
+        table[key] = row
+    expected = {(ident, repeat['repeat']) for ident in ids for repeat in protocols}
+    if set(table) != expected:
+        return {'status':'fallback', 'reason':'incomplete_common_protocol', 'candidates':[]}
+    candidates = []
+    for item in frozen:
+        trial = item['row']['trial']; folds = []
+        for protocol in protocols:
+            row = table[(trial,protocol['repeat'])]
+            values = row.get('fold_scores')
+            if (row.get('status') != 'complete' or row.get('split_sha256') != protocol['split_sha256'] or
+                    not isinstance(values, list) or len(values) != protocol['folds'] or
+                    any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in values)):
+                return {'status':'fallback', 'reason':'failed_or_incomparable_confirmation', 'candidates':[]}
+            folds.extend(float(v) for v in values)
+        score = sum(folds)/len(folds)
+        if not math.isfinite(score):
+            return {'status':'fallback', 'reason':'nonfinite_confirmation_aggregate', 'candidates':[]}
+        candidates.append({'trial':trial, 'pipeline_id':item['row']['pipeline_id'],
+                           'discovery_score':float(item['row']['score']), 'score':score,
+                           'loss':loss_from_score(score,metric), 'fold_scores':folds})
+    return {'status':'complete', 'reason':None, 'candidates':candidates}
+
+
+def paired_loss_differences(candidates, selected_trial, *, metric):
+    """Descriptive paired fold differences; repeats are not independent samples."""
+    reference = next(row for row in candidates if row['trial'] == selected_trial)
+    reference_folds = reference['fold_scores']
+    result = []
+    for row in candidates:
+        if len(row['fold_scores']) != len(reference_folds) or not reference_folds:
+            raise ValueError('Paired confirmation folds are not aligned.')
+        values = [loss_from_score(score,metric) - loss_from_score(reference_score,metric)
+                  for score,reference_score in zip(row['fold_scores'],reference_folds)]
+        if not all(math.isfinite(value) for value in values):
+            raise ValueError('Paired confirmation differences are not finite.')
+        result.append({'trial':row['trial'], 'mean_loss_difference':sum(values)/len(values),
+                       'fold_difference_range':[min(values),max(values)], 'fold_count':len(values)})
+    return result

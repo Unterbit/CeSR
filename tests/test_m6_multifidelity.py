@@ -68,7 +68,7 @@ def test_real_multifidelity_never_selects_a_probe_and_respects_splits(tmp_path, 
     selected = next(row for row in model.leaderboard_ if row['trial'] == model.report_['selected_pipeline']['trial'])
     assert selected['stage'] != 'screen' and selected['fold_count'] == 3 and selected['export_verified']
     assert len(model.leaderboard_) <= settings.max_trials
-    assert model.report_['search']['adaptive_multifidelity']['confirmation'] == 'not_implemented'
+    assert model.report_['search']['adaptive_multifidelity']['confirmation'] == 'off'
     timing = model.report_['timing']
     assert timing['input_validation_split_and_profile_s'] >= 0 and timing['routing_s'] >= 0
     assert timing['worker_phase_elapsed_s']['fit'] > 0

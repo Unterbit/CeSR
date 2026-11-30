@@ -67,6 +67,8 @@ class SearchSettings:
     cache_features: bool = True
     holdout_fraction: float = 0.0
     search_policy: str = "coverage_first"
+    confirmation_mode: str = "off"
+    confirmation_repeats: int = 1
     anchor_count: int = 6
     candidate_ids: list[str] | None = None
     candidate_parameters: dict[str, dict[str, Any]] | None = None
@@ -109,7 +111,7 @@ class SearchSettings:
         for name in ("time_budget_s", "trial_timeout_s", "exploration_fraction", "selection_tolerance", "holdout_fraction", "accuracy_guardrail"):
             if not math.isfinite(float(getattr(self, name))):
                 raise ValueError(f"{name} must be finite.")
-        for name in ("max_trials", "shortlist_size", "finalists", "folds", "seed", "memory_limit_mb", "threads_per_trial", "anchor_count"):
+        for name in ("max_trials", "shortlist_size", "finalists", "folds", "seed", "memory_limit_mb", "threads_per_trial", "anchor_count", "confirmation_repeats"):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, int):
                 raise ValueError(f"{name} must be an integer.")
@@ -146,6 +148,13 @@ class SearchSettings:
             raise ValueError("Routing must be adaptive or uniform.")
         if self.search_policy not in {"coverage_first", "legacy", "fixed_portfolio", "adaptive_multifidelity"}:
             raise ValueError("Search policy must be coverage_first, legacy, fixed_portfolio, or adaptive_multifidelity.")
+        if self.confirmation_mode not in {"off", "common_cv"} or not 1 <= self.confirmation_repeats <= 3:
+            raise ValueError("Confirmation must be off or common_cv with one to three repeats.")
+        if self.confirmation_mode == "common_cv" and (
+                self.search_policy != "adaptive_multifidelity" or self.ensemble or
+                self.selection_mode != "accuracy" or self.selection_tolerance != 0 or
+                self.experience_mode != "off" or self.history_path or self.retain_candidates):
+            raise ValueError("Common confirmation currently requires adaptive_multifidelity, strict accuracy selection, no ensemble, no experience/history and no candidate retention.")
         if self.anchor_count < 1:
             raise ValueError("At least one protected anchor is required.")
         if not isinstance(self.retain_candidates, bool):
