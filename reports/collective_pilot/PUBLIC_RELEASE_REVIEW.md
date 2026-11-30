@@ -1,8 +1,8 @@
-# Proposed public experimental release — review only
+# Experimental release review and publication record
 
-No publication or source push has been authorized. The proposed destination is the existing public `Unterbit/CeSR-Intelligence` repository, which was empty at preflight. Initialize its `main` branch with the reviewed README and public key, then create a GitHub release tagged `pilot-v1` with the reviewed release notes and two signed JSON assets. This proposal does not include pushing application source to either repository.
+The owner separately approved and the operator published release `pilot-v1` in the public `Unterbit/CeSR-Intelligence` repository. Its previously empty `main` branch contains only the reviewed README and public key; the release contains the reviewed notes and two signed assets. No application source was pushed. The live snapshot and all file checksums matched immediately before publication; the temporary reader was revoked afterwards. See `M5_DEPLOYMENT_VALIDATION.md` for the actual public-channel check and remaining gates.
 
-The exact files are staged locally in `.local-validation/public-release-review` and must be rechecked before publication:
+The exact reviewed files remain staged locally in `.local-validation/public-release-review`:
 
 | File | SHA-256 |
 |---|---|
@@ -12,8 +12,8 @@ The exact files are staged locally in `.local-validation/public-release-review` 
 | `assets/index.json` | `9a1e4bf0f89ac531b8c7dd782da2f44b3a30939561aa27749cd63148ff8f9e7c` |
 | `assets/cesr-intelligence-pilot-1.json` | `741b09e43c4c825e58d70b8c5c289b853864a23938f4ac83db1a41cfcc613dfa` |
 
-The candidate is experimental and reflects 14 events from two synthetic lineages; grouped validation needs at least three. The local fresh-client check established that the signed policy was used, not that it improves performance. The manifest expires 2026-12-30 20:12:54 UTC. Publication requires rechecking the live snapshot and eligibility immediately beforehand; if changed, the candidate must be rebuilt and reviewed again. A temporary reader credential may be needed for that check and must be revoked after use.
+The candidate is experimental and reflects 14 events from two synthetic lineages; grouped validation needs at least three. Both local and public-channel fresh-client checks established that the signed policy was used, not that it improves performance. The manifest expires 2026-12-30 20:12:54 UTC. Future releases require a fresh eligibility check and separate authorization.
 
-The public verification key must be authenticated through an independent trusted channel, not trusted merely because it accompanies the release. The encrypted signing key and portable recovery password currently exist only on this computer; place copies on separate secure offline media and verify recovery before relying on the key. Independent privacy/security review, a genuine prior-version Windows update and rollback test, and the real public release-channel fresh-client check remain outstanding. The authorized live tests used synthetic data; they do not establish readiness for real research users.
+The public verification key must be authenticated through an independent trusted channel, not trusted merely because it accompanies the release. The encrypted signing key and portable recovery password currently exist only on this computer; place copies on separate secure offline media and verify recovery before relying on the key. Independent privacy/security review and a genuine prior-version Windows update and rollback test remain outstanding. The authorized live tests used synthetic data; they do not establish readiness for real research users.
 
-The local `validation.json` reports `published: false` and is not a proposed release asset. No snapshots, contributor credentials, private signing keys, models, research data or application source are included in this proposal. Prior scans for test credentials, installation IDs and private-key markers passed, but are not an independent security audit.
+The pre-publication local `validation.json` reports `published: false` and was not a release asset. No snapshots, contributor credentials, private signing keys, models, research data or application source were included in this release. Prior scans for test credentials, installation IDs and private-key markers passed, but are not an independent security audit.

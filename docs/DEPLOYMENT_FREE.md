@@ -2,7 +2,7 @@
 
 ## Current live state
 
-The owner approved the synthetic Free-tier deployment and bounded live testing. The Worker `cesr-nexus-pilot` and D1 database are deployed; see `reports/collective_pilot/M5_DEPLOYMENT_VALIDATION.md` for revision, migrations, observed failures, actual tests, resource usage and remaining gates. All temporary test credentials are inactive. The preflight below is retained as the historical approved proposal, not a description of current inventory. Public intelligence publication and source push remain separately unapproved.
+The owner approved the synthetic Free-tier deployment and bounded live testing. The Worker `cesr-nexus-pilot` and D1 database are deployed; see `reports/collective_pilot/M5_DEPLOYMENT_VALIDATION.md` for revision, migrations, observed failures, actual tests, resource usage and remaining gates. All temporary test credentials are inactive. The preflight below is retained as the historical approved proposal, not a description of current inventory. The experimental `pilot-v1` intelligence release was subsequently approved and published; source push remains separately unapproved.
 
 ## Windows preflight observations — 2026-11-30
 
@@ -26,7 +26,7 @@ This historical preflight was approved for deployment and synthetic testing; it 
 
 Before any remote action, record the exact commit and approved scope, repeat the source/secret and public-asset audit, and obtain explicit approval. Approval of deployment does not itself authorize publication.
 
-The approved deployment and synthetic A/B, Forge and bounded-client checks have now been performed as recorded in the live report. A signed candidate exists locally and its public key is pinned in the developer's default workspace; the public release and fresh-client download remain pending separate approval. Establish and verify offline key recovery, provider-log/backup retention and manual purge procedures before real users are invited.
+The approved deployment and synthetic A/B, Forge and bounded-client checks have now been performed as recorded in the live report. The signed experimental candidate is published, its public key is pinned in the developer's default workspace, and a fresh client verified the public download. Establish and verify offline key recovery, provider-log/backup retention and manual purge procedures before real users are invited.
 
 Use `npx wrangler d1 migrations apply --help`, `npx wrangler deploy --help`, `python -m forge.operator --help`, and `python -m forge.cli --help` to check commands against installed tool versions. Keep the live configuration and secrets outside packaged source. Confirm authorization immediately before any external mutation. Never upgrade a service, attach billing, buy a domain or enable a paid plan.
 
