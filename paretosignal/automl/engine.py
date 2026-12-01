@@ -1234,6 +1234,8 @@ class AutoML:
                 "exact_resume": False, "warnings": experience_warnings,
                 "note": ("When recording succeeds, only discovery-CV observations are saved. Confirmation scores and the confirmation-selected incumbent are not written to experience."
                     if confirmation_enabled and self.settings.experience_mode == 'read_write' else
+                    "Local experience is read only; this search does not write experience."
+                    if confirmation_enabled and self.settings.experience_mode == 'read' else
                     "Prior recipes are re-evaluated. An authenticated incumbent checkpoint may be compared on the identical training-CV protocol if re-evaluation fails; independent evaluation outcomes never guide selection.")}
             if confirmation_enabled:
                 attempts = confirmation_report['attempts']

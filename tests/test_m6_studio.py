@@ -167,6 +167,23 @@ def test_studio_confirmation_can_save_discovery_experience(tmp_path):
             assert db.execute('select count(*) from incumbents').fetchone()[0]==0
 
 
+def test_studio_discloses_read_only_confirmation(tmp_path):
+    from paretosignal.automl.experience import ExperienceStore
+    root=tmp_path/'workspace';path=root/'experience'/'experience.sqlite3'
+    path.parent.mkdir(parents=True)
+    store=ExperienceStore(path);store.close()
+    with TestClient(create_app(root)) as client:
+        opts=options(experience_mode='read',resume_mode='off',meta_routing='neighbors',
+                     lineage_id='fixture-target',confirmation_repeats=1)
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(opts)})
+        assert response.status_code==200,response.text
+        plan=response.json()
+        assert plan['ready'] and plan['plan']['experience']['mode']=='read'
+        assert 'writes no experience' in plan['plan']['confirmation_explanation']
+        assert 'may guide search priorities' in plan['plan']['experience']['explanation']
+
+
 def test_studio_neighbor_confirmation_uses_reviewed_snapshot(tmp_path):
     from paretosignal.automl import AutoML,SearchSettings,TaskSpec
     root=tmp_path/'workspace';path=root/'experience'/'experience.sqlite3';path.parent.mkdir(parents=True)

@@ -125,3 +125,23 @@ def test_neighbor_confirmation_uses_frozen_prior_and_respects_exclusions(tmp_pat
     with sqlite3.connect(path) as db:
         assert db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()==incumbents
         assert not db.execute("select count(*) from trials where evidence_kind like '%confirmation%'").fetchone()[0]
+
+
+def test_read_only_neighbor_confirmation_leaves_ledger_unchanged(tmp_path):
+    path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    X_source,y_source=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=7)
+    AutoML(task,settings(path,confirmation_mode='off',lineage_id='fixture-source')).fit(X_source,y_source)
+    def dump():
+        with sqlite3.connect(path) as db:
+            return list(db.iterdump())
+    before=dump()
+    X,y=data()
+    model=AutoML(task,settings(path,experience_mode='read',meta_routing='neighbors',
+                               lineage_id='fixture-target',confirmation_repeats=1)).fit(X,y)
+    assert model.report_['confirmation']['status']=='complete'
+    assert model.report_['experience']['transfer_lineages']==1
+    assert model.experience_run_id_ is None
+    assert 'read only' in model.report_['experience']['note']
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    assert dump()==before
