@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
@@ -28,7 +29,7 @@ def main():
     parser.add_argument('--workspace',required=True,type=Path);parser.add_argument('--out',required=True,type=Path)
     args=parser.parse_args();root=args.workspace.resolve();output=args.out
     if output.exists():raise ValueError('Choose a new output file.')
-    with readonly(root/'queue.sqlite3') as db:
+    with closing(readonly(root/'queue.sqlite3')) as db:
         db.row_factory=sqlite3.Row
         rows=db.execute("select job_id,spec_json,status,attempts,elapsed_s,reason,receipt_sha256 from jobs order by rowid").fetchall()
     success=[];failures=[]
@@ -43,7 +44,7 @@ def main():
         raw=(folder/'receipt.json').read_bytes()
         if hashlib.sha256(raw).hexdigest()!=row['receipt_sha256']:raise ValueError('Seed receipt hash changed.')
         receipt=validate_receipt(json.loads(raw),spec,row['job_id'])
-        with readonly(folder/'experience.sqlite3') as db:
+        with closing(readonly(folder/'experience.sqlite3')) as db:
             run=db.execute('select r.status,d.lineage_id,d.content_fingerprint from runs r join datasets d on d.dataset_id=r.dataset_id').fetchall()
             evidence=dict(db.execute('select evidence_kind,count(*) from trials group by evidence_kind').fetchall())
             complete=db.execute("select count(*) from trials where evidence_kind='full_training_cv' and status='complete' and n_folds_completed=n_folds_expected and export_verified=1").fetchone()[0]

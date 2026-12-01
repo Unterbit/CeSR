@@ -1108,7 +1108,11 @@ class AutoML:
                     chosen_trial_id = ledger_trials.get(chosen['row'].get('trial'))
                     if experience is not None and experience_run is not None:
                         try:
-                            if chosen['row'].get('reused_from_trial_id'):
+                            if confirmation_enabled:
+                                # The incumbent table stores discovery-CV trial scores;
+                                # a confirmation-selected model is not comparable there.
+                                incumbent_decision = 'not_recorded_confirmation_selection'
+                            elif chosen['row'].get('reused_from_trial_id'):
                                 incumbent_decision = 'prior_checkpoint_retained'
                             elif chosen_trial_id and (prior_incumbent is None or incumbent_revalidated or checkpoint_reused):
                                 receipt = None
@@ -1227,7 +1231,9 @@ class AutoML:
                     "decision": incumbent_decision, "checkpoint_available": checkpoint_status in {'verified','saved'},
                     "checkpoint_status": checkpoint_status, "reused": checkpoint_reused},
                 "exact_resume": False, "warnings": experience_warnings,
-                "note": "Prior recipes are re-evaluated. An authenticated incumbent checkpoint may be compared on the identical training-CV protocol if re-evaluation fails; independent evaluation outcomes never guide selection."}
+                "note": ("When recording succeeds, only discovery-CV observations are saved. Confirmation scores and the confirmation-selected incumbent are not written to experience."
+                    if confirmation_enabled and self.settings.experience_mode == 'read_write' else
+                    "Prior recipes are re-evaluated. An authenticated incumbent checkpoint may be compared on the identical training-CV protocol if re-evaluation fails; independent evaluation outcomes never guide selection.")}
             if confirmation_enabled:
                 attempts = confirmation_report['attempts']
                 self.report_['search']['stages']['confirmation'] = {'attempted':len(attempts),

@@ -354,7 +354,12 @@ def test_late_confirmation_error_restores_discovery_selection(monkeypatch):
 def test_confirmation_rejects_unsupported_combinations():
     with pytest.raises(ValueError,match='Common confirmation'):
         confirmation_settings(ensemble=True).validate()
-    with pytest.raises(ValueError,match='Common confirmation'):
-        confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3').validate()
+    confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3').validate()
+    for changed in (dict(experience_mode='read',experience_path='fixture.sqlite3'),
+                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',resume_mode='warm_start'),
+                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',meta_routing='neighbors'),
+                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',retain_checkpoints=True)):
+        with pytest.raises(ValueError,match='Common confirmation'):
+            confirmation_settings(**changed).validate()
     with pytest.raises(ValueError,match='Confirmation'):
         confirmation_settings(confirmation_repeats=4).validate()

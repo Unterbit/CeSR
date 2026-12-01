@@ -47,9 +47,14 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         assert plan['plan_token'] != prior['plan_token']
         assert client.post('/api/runs',json={'dataset_id':prior['dataset_id'],'plan_token':prior['plan_token']}).status_code==409
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
-            'options':options(experience_mode='read_write')})
-        assert invalid.status_code==422 and 'experience to Off' in invalid.json()['detail']
+            'options':options(experience_mode='read_write',resume_mode='warm_start')})
+        assert invalid.status_code==422 and 'Fresh search' in invalid.json()['detail']
         assert not (root/'experience'/'experience.sqlite3').exists()
+        recording=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write',resume_mode='off',meta_routing='heuristic')})
+        assert recording.status_code==200,recording.text
+        assert recording.json()['plan']['settings']['experience_mode']=='read_write'
+        assert 'Only discovery-CV observations are saved' in recording.json()['plan']['confirmation_explanation']
         weights={'accuracy':20,'latency':60,'size':20}
         reviewed_preferences=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(selection_mode='preferences',objective_weights=weights,accuracy_guardrail=.1)})
@@ -67,6 +72,9 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(confirmation_ensemble=True,selection_mode='preferences')})
         assert invalid.status_code==422 and 'accuracy-first' in invalid.json()['detail']
+        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(confirmation_ensemble=True,experience_mode='read_write',resume_mode='off')})
+        assert invalid.status_code==422 and 'no ensemble' in invalid.json()['detail']
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(confirmation_repeats=4)})
         assert invalid.status_code==422
@@ -127,6 +135,31 @@ def test_studio_runs_explicit_nested_ensemble_confirmation(tmp_path):
         with zipfile.ZipFile(io.BytesIO(exported.content)) as bundle:
             reviewed=json.loads(bundle.read('training_plan.json'))
             assert reviewed['plan']['settings']['confirmation_ensemble'] is True
+
+
+def test_studio_confirmation_can_save_discovery_experience(tmp_path):
+    import sqlite3
+    root=tmp_path/'workspace'
+    with TestClient(create_app(root)) as client:
+        opts=options(experience_mode='read_write',resume_mode='off',meta_routing='heuristic',confirmation_repeats=1)
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(opts)})
+        assert response.status_code==200,response.text
+        plan=response.json();assert plan['ready'] and plan['plan']['settings']['experience_mode']=='read_write'
+        assert 'discovery-CV observations' in plan['plan']['confirmation_explanation']
+        started=client.post('/api/runs',json={'dataset_id':plan['dataset_id'],'plan_token':plan['plan_token']})
+        assert started.status_code==200,started.text
+        run_id=started.json()['run_id'];deadline=time.monotonic()+90
+        while time.monotonic()<deadline:
+            run=client.get('/api/runs/'+run_id).json()
+            if run['status']!='running':break
+            time.sleep(.15)
+        assert run['status']=='complete',run
+        assert run['result']['confirmation']['status']=='complete'
+        assert run['result']['audit']['selection']['confirmation_audit']['status']=='verified'
+        with sqlite3.connect(root/'experience'/'experience.sqlite3') as db:
+            assert db.execute("select count(*) from trials where evidence_kind='full_training_cv' and status='complete'").fetchone()[0]>0
+            assert db.execute('select count(*) from incumbents').fetchone()[0]==0
 
 
 def test_studio_explains_time_and_group_confirmation_boundaries(tmp_path):

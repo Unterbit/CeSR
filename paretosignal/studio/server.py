@@ -153,8 +153,9 @@ class RunManager:
         if mode == "off" and (resume != "off" or meta_routing != "heuristic"):
             raise ValueError("Warm starts and neighbor routing require local experience.")
         if options.get('confirmation_mode', 'off') == 'common_cv':
-            if mode != 'off':
-                raise ValueError('For experimental finalist confirmation, set local experience to Off; your existing history is kept.')
+            if mode != 'off' and (mode != 'read_write' or resume != 'off' or meta_routing != 'heuristic' or
+                    retain_checkpoints or options.get('confirmation_ensemble',False)):
+                raise ValueError('For confirmation, use Off or save discovery experience with Fresh search, standard priorities, no checkpoints and no ensemble.')
             if contribute_run:
                 raise ValueError('Experimental finalist confirmation cannot contribute local experience in this run.')
         plan = inspect_plan(folder / metadata["source"], metadata["filename"], goal, options)
@@ -220,10 +221,16 @@ class RunManager:
             shown = settings.to_dict()
             shown['experience_path'] = shown['experience_snapshot_path'] = shown['lineage_id'] = None
             plan['plan']['settings'] = shown
+            if settings.confirmation_mode == 'common_cv':
+                plan['plan']['confirmation_explanation'] = plan['plan']['confirmation_explanation'].replace(
+                    'No local experience is used.',
+                    'Only discovery-CV observations are saved locally; confirmation scores and the selected incumbent are not recorded as experience.')
             plan['plan']['experience'] = {'mode':mode, 'resume_mode':resume, 'snapshot_sha256':snapshot_sha,
                 'datasets':counts['datasets'], 'configurations':counts['configurations'], 'trials':counts['trials'],
                 'meta_routing':meta_routing, 'lineage_known':bool(lineage), 'retain_checkpoints':retain_checkpoints,
-                'explanation':'Local training-CV history is frozen for this plan. Evaluation data does not teach CeSR.'}
+                'explanation':('Fresh search; only discovery-CV observations are saved locally. Existing history does not guide this confirmation run.'
+                    if settings.confirmation_mode == 'common_cv' else
+                    'Local training-CV history is frozen for this plan. Evaluation data does not teach CeSR.')}
         else:
             plan['plan']['experience'] = {'mode':'off','resume_mode':'off','explanation':'No experience is read or written.'}
         if use_global_policy:

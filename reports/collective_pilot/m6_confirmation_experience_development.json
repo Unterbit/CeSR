@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic_confirmation_experience_development",
+  "rows": 120,
+  "dataset_seed": 21,
+  "task": "classification",
+  "metric": "accuracy",
+  "budget_s": 45,
+  "max_trials": 10,
+  "folds": 3,
+  "confirmation_repeats": 2,
+  "selected_pipeline": "classification.tabular.raw.logistic",
+  "discovery_score": 0.8416666666666668,
+  "confirmation_score": 0.8208333333333333,
+  "confirmation_status": "complete",
+  "experience_evidence_counts": {
+    "full_training_cv": 4,
+    "screening_cv": 2
+  },
+  "experience_trials": 6,
+  "incumbents_written": 0,
+  "incumbent_decision": "not_recorded_confirmation_selection",
+  "confirmation_scores_written_to_ledger": false,
+  "audit_status": "verified",
+  "reload_predictions": 120,
+  "fit_and_save_elapsed_s": 9.265999999828637,
+  "independent_test_used": false,
+  "limitation": "Synthetic TRAIN-only integration check; no independent performance or transfer claim."
+}

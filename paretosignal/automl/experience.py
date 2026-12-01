@@ -276,6 +276,8 @@ class ExperienceStore:
         dataset_id = digest({'fingerprint': fingerprint, 'task': task.task, 'input_kind': task.input_kind, 'lineage': lineage})
         run_id = uuid.uuid4().hex
         permitted = {k: settings[k] for k in ('time_budget_s', 'max_trials', 'folds', 'seed', 'trial_timeout_s', 'memory_limit_mb', 'threads_per_trial', 'search_policy', 'selection_mode')}
+        permitted.update({k:settings.get(k,default) for k,default in
+                          (('confirmation_mode','off'),('confirmation_repeats',1),('confirmation_ensemble',False))})
         import psutil
         import socket
         owner = psutil.Process(os.getpid())

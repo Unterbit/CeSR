@@ -1,0 +1,95 @@
+"""Confirmation can save discovery evidence without saving confirmation scores."""
+import json
+import sqlite3
+
+import numpy as np
+import pytest
+from sklearn.datasets import make_classification
+
+from paretosignal.automl import AutoML, SearchSettings, TaskSpec
+from paretosignal.automl.audits import summarize_run
+
+
+def settings(path, **changes):
+    values=dict(search_policy='adaptive_multifidelity',confirmation_mode='common_cv',confirmation_repeats=2,
+        ensemble=False,selection_tolerance=0,time_budget_s=45,trial_timeout_s=12,max_trials=10,
+        shortlist_size=5,finalists=2,folds=3,symbolic='off',signal_backends=False,
+        experience_mode='read_write',experience_path=str(path),resume_mode='off',meta_routing='heuristic',
+        lineage_id='synthetic-confirmation-development',
+        candidate_ids=[f'classification.tabular.raw.{name}' for name in ('logistic','decision_tree','gaussian_nb','lda','qda')])
+    values.update(changes);return SearchSettings(**values)
+
+
+def data():
+    return make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=21)
+
+
+def assert_discovery_ledger(model,path):
+    with sqlite3.connect(path) as db:
+        run=db.execute('select status,settings_json from runs where run_id=?',(model.experience_run_id_,)).fetchone()
+        assert run[0]=='complete' and json.loads(run[1])['confirmation_mode']=='common_cv'
+        rows=db.execute('select attempt_no,status,evidence_kind,score from trials where run_id=?',
+                        (model.experience_run_id_,)).fetchall()
+        assert rows and db.execute('select count(*) from incumbents').fetchone()[0]==0
+    by_trial={row['trial']:row for row in model.leaderboard_}
+    assert all(kind in {'full_training_cv','screening_cv','not_evaluated','resource_only'} for _,_,kind,_ in rows)
+    for trial,status,kind,score in rows:
+        if status=='complete':
+            assert score==pytest.approx(by_trial[trial]['score'])
+            assert kind==('screening_cv' if by_trial[trial]['stage']=='screen' else 'full_training_cv')
+    assert model.report_['experience']['incumbent']['decision']=='not_recorded_confirmation_selection'
+    assert 'Confirmation scores' in model.report_['experience']['note']
+
+
+def test_confirmation_saves_only_discovery_evidence(tmp_path):
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid'),settings(path)).fit(X,y)
+    assert model.report_['confirmation']['status']=='complete'
+    assert model.report_['validation_score_kind']=='confirmation_cv'
+    assert_discovery_ledger(model,path)
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    attempts=model.report_['confirmation']['attempts']
+    assert any(not np.isclose(np.mean(row['fold_scores']),model.leaderboard_[row['trial']]['score']) for row in attempts)
+
+
+def test_failed_confirmation_still_saves_only_discovery_evidence(tmp_path,monkeypatch):
+    from paretosignal.automl.resources import BoundedWorker
+    original=BoundedWorker.run
+    def fail_confirmation(self,request,**kwargs):
+        if 'confirmation-' in self.dataset_path:
+            return {'status':'timeout','error':'Injected timeout','elapsed_s':0.0}
+        return original(self,request,**kwargs)
+    monkeypatch.setattr(BoundedWorker,'run',fail_confirmation)
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid'),settings(path)).fit(X,y)
+    assert model.report_['confirmation']['status']=='fallback'
+    assert model.report_['validation_score_kind']=='selection_cv'
+    assert_discovery_ledger(model,path)
+
+
+def test_existing_incumbent_is_not_changed_by_confirmation(tmp_path):
+    X,y=data();path=tmp_path/'experience.sqlite3';task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    original=settings(path,confirmation_mode='off',confirmation_repeats=1)
+    AutoML(task,original).fit(X,y)
+    with sqlite3.connect(path) as db:
+        before=db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()
+        assert before
+    model=AutoML(task,settings(path,confirmation_repeats=1)).fit(X,y)
+    assert model.report_['confirmation']['status']=='complete'
+    with sqlite3.connect(path) as db:
+        after=db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()
+    assert after==before
+    assert model.report_['experience']['incumbent']['decision']=='not_recorded_confirmation_selection'
+
+
+def test_experience_write_failure_continues_cold_with_warning(tmp_path,monkeypatch):
+    from paretosignal.automl.experience import ExperienceStore
+    def fail(*args,**kwargs):
+        raise sqlite3.OperationalError('Injected write failure')
+    monkeypatch.setattr(ExperienceStore,'begin_run',fail)
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid'),
+                 settings(path,confirmation_repeats=1)).fit(X,y)
+    assert model.report_['confirmation']['status']=='complete'
+    assert any('Experience unavailable' in warning for warning in model.report_['warnings'])
+    assert model.experience_run_id_ is None
