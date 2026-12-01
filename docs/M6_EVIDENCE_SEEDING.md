@@ -42,4 +42,9 @@ From the source root, use fresh private directories:
 ```powershell
 .\.venv\Scripts\python.exe scripts/acquire_m6_openml.py --out .local-validation/NEW_OPENML_DATA
 .\.venv\Scripts\python.exe scripts/seed_m6_openml.py --data .local-validation/NEW_OPENML_DATA --out .local-validation/NEW_OPENML_SEED --budget 20
+.\.venv\Scripts\python.exe scripts/check_m6_openml_neighbors.py --data .local-validation/NEW_OPENML_DATA --experience .local-validation/NEW_OPENML_SEED/experience.sqlite3 --out .local-validation/NEW_OPENML_COMPARISON --budget 30
 ```
+
+An exploratory leave-one-family-out comparison used the three-family ledger as a frozen read-only snapshot. For each target, neighbor guidance excluded its declared family and content fingerprint; two other families were eligible. Each cold and guided arm used the same 30-second search allowance, seed, thread count and candidate set, and the order was alternated. All six fits, confirmation audits and exported-model reload checks completed. Saved report hashes confirmed identical discovery and confirmation folds within each pair. Cold and guided selected the same model and confirmation-CV score for each dataset: Iris 0.9667, Wine 0.9831 and Seeds 0.9571. The frozen snapshot hash stayed unchanged. This is a small, previously observed development set, not an independent study or evidence of improvement; a matched allowance also does not establish identical physical compute. Receipt: `reports/collective_pilot/m6_openml_neighbor_development.json`.
+
+The comparison retains failure and fallback outcomes and calculates paired differences only for verified confirmation scores on matching folds. The first test invocation after adding this check failed because an existing oversize-data assertion was accidentally placed in the new test without its fixture; the assertion was restored to its original test before rerunning.

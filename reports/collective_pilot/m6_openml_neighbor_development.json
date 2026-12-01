@@ -1,0 +1,144 @@
+{
+  "budget_s": 30,
+  "fold_hash_check": "Recomputed from the six saved training reports after the runs; future checker runs record this directly.",
+  "folds": 3,
+  "independent_test_used": false,
+  "kind": "openml_leave_one_family_out_development",
+  "limitations": "Three familiar development datasets, one seed, training CV only; no independent performance or speed claim. Lineage declarations cannot detect all related data.",
+  "pairs": [
+    {
+      "comparable": true,
+      "neighbor_minus_cold": 0.0,
+      "openml_id": 61
+    },
+    {
+      "comparable": true,
+      "neighbor_minus_cold": 0.0,
+      "openml_id": 187
+    },
+    {
+      "comparable": true,
+      "neighbor_minus_cold": 0.0,
+      "openml_id": 1499
+    }
+  ],
+  "runs": [
+    {
+      "arm": "cold",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "265bca5d5cb33ebb7309f5a2bfbde2ed84bb1e90e5170157456ad2015a18ba38"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "29e00c34982280f031e5340403944abd018b5c802737748151b74fb5293381d9",
+      "fit_save_wall_s": 7.702999999979511,
+      "lineage": "uci.iris",
+      "openml_id": 61,
+      "reload_verified": true,
+      "score": 0.9666666666666667,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.qda",
+      "source_sha256": "38110f3fd3cef003ca4909038a4d6b235f36a85d036dc7eedeff67c5925e826c",
+      "status": "complete",
+      "transfer_lineages": 0
+    },
+    {
+      "arm": "neighbors",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "265bca5d5cb33ebb7309f5a2bfbde2ed84bb1e90e5170157456ad2015a18ba38"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "29e00c34982280f031e5340403944abd018b5c802737748151b74fb5293381d9",
+      "fit_save_wall_s": 8.406999999890104,
+      "lineage": "uci.iris",
+      "openml_id": 61,
+      "reload_verified": true,
+      "score": 0.9666666666666667,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.qda",
+      "source_sha256": "38110f3fd3cef003ca4909038a4d6b235f36a85d036dc7eedeff67c5925e826c",
+      "status": "complete",
+      "transfer_lineages": 2
+    },
+    {
+      "arm": "neighbors",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "e0dc129b5de4c6e2ea5702db0f615c5d4f4a342a9b5bd950caef3d5d92d62f23"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "aba584a655208e1d8f70c3095d91b5952afd295787899960fae9855fa2a5f36d",
+      "fit_save_wall_s": 8.061999999918044,
+      "lineage": "uci.wine-recognition",
+      "openml_id": 187,
+      "reload_verified": true,
+      "score": 0.9831450094161959,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.qda",
+      "source_sha256": "b05527e551936188ae8a202a66b0ad74bd08d360f391e8476707a91466f0bffe",
+      "status": "complete",
+      "transfer_lineages": 2
+    },
+    {
+      "arm": "cold",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "e0dc129b5de4c6e2ea5702db0f615c5d4f4a342a9b5bd950caef3d5d92d62f23"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "aba584a655208e1d8f70c3095d91b5952afd295787899960fae9855fa2a5f36d",
+      "fit_save_wall_s": 8.265000000130385,
+      "lineage": "uci.wine-recognition",
+      "openml_id": 187,
+      "reload_verified": true,
+      "score": 0.9831450094161959,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.qda",
+      "source_sha256": "b05527e551936188ae8a202a66b0ad74bd08d360f391e8476707a91466f0bffe",
+      "status": "complete",
+      "transfer_lineages": 0
+    },
+    {
+      "arm": "cold",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "b0f1d34bd21d42eb26dbb3cee3645426ca6b997722df3dd56dc32703fcd8913d"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "62bdd09c51421b0a5f371fb48bdae40eb0d1140e685f78f10162ed3a8e37a3d5",
+      "fit_save_wall_s": 7.297000000020489,
+      "lineage": "uci.wheat-seeds",
+      "openml_id": 1499,
+      "reload_verified": true,
+      "score": 0.9571428571428572,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.lda",
+      "source_sha256": "046bdfe0e5fd61facc8866ed04cece5720f23827290cb3a1461c53155e746847",
+      "status": "complete",
+      "transfer_lineages": 0
+    },
+    {
+      "arm": "neighbors",
+      "confirmation_audit": "verified",
+      "confirmation_split_sha256": [
+        "b0f1d34bd21d42eb26dbb3cee3645426ca6b997722df3dd56dc32703fcd8913d"
+      ],
+      "confirmation_status": "complete",
+      "discovery_split_sha256": "62bdd09c51421b0a5f371fb48bdae40eb0d1140e685f78f10162ed3a8e37a3d5",
+      "fit_save_wall_s": 7.8439999998081475,
+      "lineage": "uci.wheat-seeds",
+      "openml_id": 1499,
+      "reload_verified": true,
+      "score": 0.9571428571428572,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.lda",
+      "source_sha256": "046bdfe0e5fd61facc8866ed04cece5720f23827290cb3a1461c53155e746847",
+      "status": "complete",
+      "transfer_lineages": 2
+    }
+  ],
+  "snapshot_sha256": "cdbe3f2d37323eb87ffa19a25148aae1f9d46647d9cf53dfacec3bb09db6bef3",
+  "snapshot_unchanged_verified_after_run": true,
+  "threads": 1
+}

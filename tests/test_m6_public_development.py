@@ -8,6 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from acquire_m6_openml import DATASETS, check_url
 from seed_m6_openml import checked_data
+from check_m6_openml_neighbors import paired_results
 
 
 def test_openml_download_host_allowlist():
@@ -35,3 +36,15 @@ def test_checked_data_rejects_changes_and_incorrect_schema(tmp_path):
     (tmp_path/'openml_1.arff').write_bytes(b'x' * (1024 * 1024 + 1))
     with pytest.raises(ValueError, match='changed'):
         checked_data(tmp_path, item)
+
+
+def test_comparison_excludes_failed_fallback_or_different_folds():
+    row = {'openml_id':61,'status':'complete','confirmation_status':'complete',
+           'confirmation_audit':'verified','score_kind':'confirmation_cv','score':.8,
+           'discovery_split_sha256':'discovery','confirmation_split_sha256':['confirmation']}
+    cold={**row,'arm':'cold'};guided={**row,'arm':'neighbors','score':.9}
+    assert paired_results([cold,guided])[0]['neighbor_minus_cold'] == pytest.approx(.1)
+    for change in ({'status':'failed'},{'confirmation_status':'fallback'},
+                   {'confirmation_split_sha256':['other']},{'discovery_split_sha256':'other'},
+                   {'discovery_split_sha256':None}):
+        assert paired_results([cold,{**guided,**change}])[0]['neighbor_minus_cold'] is None
