@@ -1,4 +1,4 @@
-"""Developer-only Forge: bounded local synthetic jobs and empirical policy fitting."""
+"""Developer-only Forge: bounded local development jobs and empirical policy fitting."""
 from __future__ import annotations
 import argparse,json,os,hashlib
 from pathlib import Path
