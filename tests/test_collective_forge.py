@@ -32,6 +32,73 @@ def test_seed_variants_are_one_conservative_generator_family():
     assert generator_family(one)==generator_family(two)
 
 
+def test_openml_queue_dry_run_exclusions_and_deduplication(tmp_path,monkeypatch,capsys):
+    import forge.openml_seed as public
+    from forge.cli import main
+    from forge.queue import plan_openml_jobs,validate_job
+    monkeypatch.setattr(public,'read_checked',lambda folder,identifier:b'fixture')
+    monkeypatch.setattr(public,'parse_checked',lambda raw,identifier:None)
+    folder=tmp_path/'unused-data';workspace=tmp_path/'forge'
+    args=['enqueue-openml','--data',str(folder),'--workspace',str(workspace),'--budget','12',
+          '--exclude-lineage','uci.iris','--max-datasets','1']
+    assert main(args+['--dry-run'])==0
+    preview=json.loads(capsys.readouterr().out)
+    assert preview['openml_ids']==[187] and preview['planned_jobs']==1 and not workspace.exists()
+    jobs,_=plan_openml_jobs(folder,budget=12,excluded=['uci.iris'],max_datasets=1)
+    assert validate_job(jobs[0][1])
+    altered=json.loads(json.dumps(jobs[0][1]));altered['dataset']['sha256']='0'*64
+    with pytest.raises(ValueError,match='identity'):validate_job(altered)
+    assert main(args)==0 and json.loads(capsys.readouterr().out)['new_jobs']==1
+    assert main(args)==0 and json.loads(capsys.readouterr().out)['new_jobs']==0
+    with pytest.raises(ValueError,match='Unknown excluded'):
+        plan_openml_jobs(folder,budget=12,excluded=['unknown'])
+
+
+def test_openml_input_checks_bytes_and_schema(tmp_path,monkeypatch):
+    import hashlib
+    import forge.openml_seed as public
+    from paretosignal.automl.data import dataset_fingerprint
+    import numpy as np
+    import pandas as pd
+    raw=b'@relation fixture\n@attribute x numeric\n@attribute class {a,b}\n@data\n1,a\n2,b\n'
+    monkeypatch.setitem(public.CATALOGUE,1,{'sha256':hashlib.sha256(raw).hexdigest(),
+        'fingerprint':dataset_fingerprint(pd.DataFrame({'x':[1.,2.]}),np.array(['a','b'])),
+        'lineage':'fixture','target':'class','rows':2,'features':1})
+    path=tmp_path/'openml_1.arff';path.write_bytes(raw)
+    X,y=public.parse_checked(public.read_checked(tmp_path,1),1)
+    assert X.shape==(2,1) and list(y)==['a','b']
+    path.write_bytes(raw+b'x')
+    with pytest.raises(ValueError,match='checksum'):public.read_checked(tmp_path,1)
+
+
+def test_openml_receipt_binds_source_and_cannot_be_projected(tmp_path,monkeypatch,capsys):
+    import forge.openml_seed as public
+    from forge.cli import main
+    from forge.queue import plan_openml_jobs,validate_receipt
+    monkeypatch.setattr(public,'read_checked',lambda folder,identifier:b'fixture')
+    monkeypatch.setattr(public,'parse_checked',lambda raw,identifier:None)
+    workspace=tmp_path/'forge'
+    jobs,_=plan_openml_jobs(tmp_path,budget=12,max_datasets=1)
+    job_id,spec=jobs[0];item=public.CATALOGUE[61]
+    receipt={'job_type':'openml_development','job_id':job_id,'openml_id':61,
+        'lineage':item['lineage'],'source_sha256':item['sha256'],'training_fingerprint':item['fingerprint'],
+        'seed':spec['seed'],'budget_s':spec['budget_s'],'source_digest':spec['source_digest'],
+        'environment_digest':spec['environment_digest'],'registry_digest':spec['registry_digest'],
+        'model_export_verified':True,'independent_test_used':False,'training_cv_accuracy':.8,
+        'search_elapsed_s':2.,'trials':3,'selected':'classification.tabular.raw.logistic'}
+    assert validate_receipt(receipt,spec,job_id)
+    for key in ('source_sha256','training_fingerprint','lineage'):
+        with pytest.raises(ValueError):validate_receipt({**receipt,key:'tampered'},spec,job_id)
+    q=Queue(workspace)
+    assert q.enqueue_openml(tmp_path,budget=12,max_datasets=1)==1
+    with q.db:q.db.execute("update jobs set status='succeeded' where job_id=?",(job_id,))
+    q.close()
+    assert main(['preview-job','--workspace',str(workspace),'--outbox',str(tmp_path/'outbox.sqlite3'),
+                 '--job-id',job_id])==2
+    assert 'local only' in json.loads(capsys.readouterr().out)['error']
+    assert not (tmp_path/'outbox.sqlite3').exists()
+
+
 def test_seed_dry_run_is_read_only_and_respects_exclusions(tmp_path,capsys):
     from forge.cli import main
     from forge.queue import plan_jobs

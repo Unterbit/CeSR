@@ -1,0 +1,48 @@
+{
+  "jobs": [
+    {
+      "full_cv_trials": 7,
+      "independent_test_used": false,
+      "lineage": "uci.iris",
+      "model_export_verified": true,
+      "openml_id": 61,
+      "queue_elapsed_s": 9.171999999787658,
+      "selected": "classification.tabular.raw.logistic",
+      "source_sha256": "38110f3fd3cef003ca4909038a4d6b235f36a85d036dc7eedeff67c5925e826c",
+      "training_cv_accuracy": 0.9533333333333333,
+      "training_fingerprint": "cb33256afc2f664134f853a60d961a3a4deedb7bd7135b2c5d46715e9a528305",
+      "trials": 7
+    },
+    {
+      "full_cv_trials": 7,
+      "independent_test_used": false,
+      "lineage": "uci.wine-recognition",
+      "model_export_verified": true,
+      "openml_id": 187,
+      "queue_elapsed_s": 8.077999999979511,
+      "selected": "classification.tabular.raw.logistic",
+      "source_sha256": "b05527e551936188ae8a202a66b0ad74bd08d360f391e8476707a91466f0bffe",
+      "training_cv_accuracy": 0.9832391713747647,
+      "training_fingerprint": "be3d43d10ee99af7f121c4e759e6db786344f316d1c3a98f2f53e59803c6520a",
+      "trials": 7
+    },
+    {
+      "full_cv_trials": 7,
+      "independent_test_used": false,
+      "lineage": "uci.wheat-seeds",
+      "model_export_verified": true,
+      "openml_id": 1499,
+      "queue_elapsed_s": 8.047000000020489,
+      "selected": "classification.tabular.raw.logistic",
+      "source_sha256": "046bdfe0e5fd61facc8866ed04cece5720f23827290cb3a1461c53155e746847",
+      "training_cv_accuracy": 0.9238095238095237,
+      "training_fingerprint": "1adfdbbe75991ec5cab368e5973a62c3aa1d3f938441b29481295fec4b78a31f",
+      "trials": 7
+    }
+  ],
+  "kind": "openml_local_forge_development",
+  "limitations": "Three known development datasets; no independent evaluation or performance claim.",
+  "network_during_jobs": false,
+  "search_allowance_s": 12,
+  "threads": 1
+}

@@ -1,4 +1,4 @@
-"""Small local, resumable developer queue for explicitly approved synthetic jobs."""
+"""Small local, resumable developer queue for explicitly approved development jobs."""
 from __future__ import annotations
 import hashlib
 import json
@@ -34,7 +34,7 @@ def validate_manifest(m):
 
 def source_digest():
     parts = sorted([path.relative_to(ROOT).as_posix() for path in (ROOT/'paretosignal').rglob('*.py')]
-                   + ['forge/worker.py','forge/queue.py','paretosignal/collective/public_catalogue_v1.json','pyproject.toml'])
+                   + ['forge/worker.py','forge/queue.py','forge/openml_seed.py','paretosignal/collective/public_catalogue_v1.json','pyproject.toml'])
     digest=hashlib.sha256()
     for part in parts:
         name=part.encode('utf-8');raw=(ROOT/part).read_bytes()
@@ -66,10 +66,39 @@ def plan_jobs(manifest, *, budget, seeds=1, threads=1, max_datasets=None, exclud
     return jobs
 
 
+def plan_openml_jobs(data, *, budget, seeds=1, threads=1, max_datasets=None, excluded=()):
+    from .openml_seed import CATALOGUE, dataset_spec, read_checked, parse_checked
+    if type(seeds) is not int or not 1<=seeds<=10 or type(threads) is not int or not 1<=threads<=8 or type(budget) not in (int,float) or not 5<=budget<=3600:
+        raise ValueError('Invalid job limits')
+    if max_datasets is not None and (type(max_datasets) is not int or not 1<=max_datasets<=len(CATALOGUE)):
+        raise ValueError('Invalid maximum dataset count')
+    if not isinstance(excluded,(list,tuple)) or any(item not in {v['lineage'] for v in CATALOGUE.values()} for item in excluded):
+        raise ValueError('Unknown excluded development lineage')
+    identifiers=[key for key,value in CATALOGUE.items() if value['lineage'] not in excluded]
+    if max_datasets is not None:identifiers=identifiers[:max_datasets]
+    inputs={}
+    for identifier in identifiers:
+        raw=read_checked(data,identifier);parse_checked(raw,identifier)
+        inputs[identifier]=raw
+    source=source_digest();environment,registry=job_environment_identity();jobs=[]
+    for identifier in identifiers:
+        for seed in range(seeds):
+            spec={'dataset':dataset_spec(identifier),'budget_s':budget,'seed':42+seed,'threads':threads,
+                  'source_digest':source,'environment_digest':environment,'registry_digest':registry,'policy':'cold'}
+            jobs.append((hashlib.sha256(encode(spec)).hexdigest(),spec))
+    return jobs,inputs
+
+
 def validate_job(spec):
     required={'dataset','budget_s','seed','threads','source_digest','environment_digest','registry_digest','policy'}
     if not isinstance(spec,dict) or set(spec)!=required:raise ValueError('Invalid seed job')
-    validate_manifest({'format':1,'datasets':[spec['dataset']]})
+    dataset=spec['dataset']
+    if isinstance(dataset,dict) and dataset.get('kind')=='openml_development':
+        from .openml_seed import dataset_spec
+        if dataset != dataset_spec(dataset.get('openml_id')):
+            raise ValueError('Invalid reviewed development identity')
+    else:
+        validate_manifest({'format':1,'datasets':[dataset]})
     if (type(spec['seed']) is not int or not 0<=spec['seed']<=2**31-1 or type(spec['threads']) is not int
             or not 1<=spec['threads']<=8 or type(spec['budget_s']) not in (int,float)
             or not 5<=spec['budget_s']<=3600 or spec['policy']!='cold'):
@@ -83,14 +112,23 @@ def validate_job(spec):
 def validate_receipt(receipt, spec, job_id):
     """Check the worker's bounded synthetic receipt against its frozen job."""
     from paretosignal.collective.public_data import approved_fingerprints
-    if not isinstance(receipt,dict) or receipt.get('job_type')!='synthetic_development':raise ValueError('Invalid seed receipt')
-    for key,expected in (('job_id',job_id),('catalogue_id',spec['dataset']['catalogue_id']),('seed',spec['seed']),
+    public=spec['dataset'].get('kind')=='openml_development'
+    if not isinstance(receipt,dict) or receipt.get('job_type')!=('openml_development' if public else 'synthetic_development'):raise ValueError('Invalid seed receipt')
+    identifier_key='openml_id' if public else 'catalogue_id'
+    for key,expected in (('job_id',job_id),(identifier_key,spec['dataset'][identifier_key]),('seed',spec['seed']),
                          ('budget_s',spec['budget_s']),('source_digest',spec['source_digest']),
                          ('environment_digest',spec['environment_digest']),('registry_digest',spec['registry_digest'])):
         if receipt.get(key)!=expected:raise ValueError('Seed receipt does not match its frozen job')
-    if (receipt.get('training_fingerprint') not in approved_fingerprints(spec['dataset']['catalogue_id']) or
+    if public:
+        from .openml_seed import CATALOGUE
+        expected_fingerprints={CATALOGUE[spec['dataset']['openml_id']]['fingerprint']}
+    else:
+        expected_fingerprints=approved_fingerprints(spec['dataset']['catalogue_id'])
+    if (receipt.get('training_fingerprint') not in expected_fingerprints or
             receipt.get('model_export_verified') is not True or receipt.get('independent_test_used') is not False):
         raise ValueError('Seed receipt lacks approved training provenance or verified export')
+    if public and (receipt.get('source_sha256')!=spec['dataset']['sha256'] or receipt.get('lineage')!=spec['dataset']['lineage']):
+        raise ValueError('Seed receipt does not match its development source')
     score,elapsed,trials=receipt.get('training_cv_accuracy'),receipt.get('search_elapsed_s'),receipt.get('trials')
     if (type(score) not in (int,float) or not math.isfinite(score) or not 0<=score<=1 or
             type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed<0 or
@@ -125,6 +163,27 @@ class Queue:
             for jid,spec in jobs:
                 cursor=self.db.execute("INSERT OR IGNORE INTO jobs(job_id,spec_json,status) VALUES(?,?,'pending')",(jid,encode(spec).decode()))
                 added+=cursor.rowcount
+        return added
+
+    def enqueue_openml(self,data,*,budget,seeds=1,threads=1,max_datasets=None,excluded=()):
+        jobs,inputs=plan_openml_jobs(data,budget=budget,seeds=seeds,threads=threads,max_datasets=max_datasets,excluded=excluded)
+        directory=self.root/'development-inputs'
+        if directory.is_symlink():raise ValueError('Unsafe development input directory')
+        directory.mkdir(mode=0o700,exist_ok=True)
+        for identifier,raw in inputs.items():
+            path=directory/f'openml_{identifier}.arff'
+            if path.is_symlink():raise ValueError('Unsafe development input path')
+            try:
+                fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+            except FileExistsError:
+                from .openml_seed import read_checked
+                read_checked(directory,identifier)
+            else:
+                with os.fdopen(fd,'wb') as stream:stream.write(raw)
+        added=0
+        with self.db:
+            for jid,spec in jobs:
+                added+=self.db.execute("INSERT OR IGNORE INTO jobs(job_id,spec_json,status) VALUES(?,?,'pending')",(jid,encode(spec).decode())).rowcount
         return added
 
     def status(self):return {'counts':dict(self.db.execute('SELECT status,count(*) FROM jobs GROUP BY status').fetchall()),'jobs':[dict(r) for r in self.db.execute('SELECT job_id,status,attempts,elapsed_s,reason,receipt_sha256 FROM jobs ORDER BY rowid')]}

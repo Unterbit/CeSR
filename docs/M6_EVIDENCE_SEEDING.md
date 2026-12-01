@@ -47,4 +47,19 @@ From the source root, use fresh private directories:
 
 An exploratory leave-one-family-out comparison used the three-family ledger as a frozen read-only snapshot. For each target, neighbor guidance excluded its declared family and content fingerprint; two other families were eligible. Each cold and guided arm used the same 30-second search allowance, seed, thread count and candidate set, and the order was alternated. All six fits, confirmation audits and exported-model reload checks completed. Saved report hashes confirmed identical discovery and confirmation folds within each pair. Cold and guided selected the same model and confirmation-CV score for each dataset: Iris 0.9667, Wine 0.9831 and Seeds 0.9571. The frozen snapshot hash stayed unchanged. This is a small, previously observed development set, not an independent study or evidence of improvement; a matched allowance also does not establish identical physical compute. Receipt: `reports/collective_pilot/m6_openml_neighbor_development.json`.
 
+## Forge queue for reviewed public inputs
+
+Forge can now queue the same three pinned files without network access. It verifies the file SHA-256, schema and training fingerprint before enqueue and again in the worker. It copies approved inputs into a private workspace, binds the dataset, code and environment identities into each job, supports the existing idempotent enqueue and interruption recovery, and verifies each completed receipt. Jobs use isolated experience ledgers; automatic merging and a general-purpose public dataset importer remain unimplemented. These datasets are local development inputs and cannot use the pilot contribution preview.
+
+```powershell
+.\.venv\Scripts\python.exe -m forge.cli enqueue-openml --workspace .local-validation/NEW_FORGE --data .local-validation/NEW_OPENML_DATA --budget 12 --max-datasets 3 --dry-run
+.\.venv\Scripts\python.exe -m forge.cli enqueue-openml --workspace .local-validation/NEW_FORGE --data .local-validation/NEW_OPENML_DATA --budget 12 --max-datasets 3
+.\.venv\Scripts\python.exe -m forge.cli run --workspace .local-validation/NEW_FORGE --max-hours .04 --max-jobs 3
+.\.venv\Scripts\python.exe -m forge.cli status --workspace .local-validation/NEW_FORGE
+```
+
+Use `--exclude-lineage uci.iris` (repeat for other known families) to protect related development inputs. On 2026-12-01, all three jobs succeeded under 12-second search allowances, one thread and three folds, with 21 completed full training-CV trials and verified exported models. Receipts and ledger contents were checked locally; the sanitized summary is `reports/collective_pilot/m6_forge_openml_development.json`. The first new parser test failed because SciPy expected text rather than a bytes stream; it was corrected and the focused tests passed before the real jobs. These jobs are development checks, not independent evaluations.
+
+The Forge, contribution-projection, public-input and research regression run returned 32 passed. In a separate disposable workspace, modifying a staged input after enqueue made the worker fail its checksum before creating an experience database or receipt.
+
 The comparison retains failure and fallback outcomes and calculates paired differences only for verified confirmation scores on matching folds. The first test invocation after adding this check failed because an existing oversize-data assertion was accidentally placed in the new test without its fixture; the assertion was restored to its original test before rerunning.

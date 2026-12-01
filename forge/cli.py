@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse,json,os,hashlib
 from pathlib import Path
-from .queue import Queue,validate_manifest,plan_jobs
+from .queue import Queue,validate_manifest,plan_jobs,plan_openml_jobs
 from paretosignal.cortex.empirical import fit
 from paretosignal.collective.contracts import encode
 
@@ -17,6 +17,11 @@ def main(argv=None):
             q.add_argument('--dry-run',action='store_true',help='Validate and preview without creating or changing a workspace')
         if name=='run':q.add_argument('--max-hours',type=float,required=True);q.add_argument('--max-jobs',type=int,default=20);q.add_argument('--resume',action='store_true')
     valid=sub.add_parser('validate-manifest');valid.add_argument('--manifest',required=True,type=Path)
+    public=sub.add_parser('enqueue-openml',help='Queue reviewed local OpenML development inputs; never downloads or contributes')
+    public.add_argument('--workspace',required=True,type=Path);public.add_argument('--data',required=True,type=Path)
+    public.add_argument('--budget',type=float,default=20);public.add_argument('--seeds',type=int,default=1)
+    public.add_argument('--threads',type=int,default=1);public.add_argument('--max-datasets',type=int)
+    public.add_argument('--exclude-lineage',action='append',default=[]);public.add_argument('--dry-run',action='store_true')
     snapshot=sub.add_parser('snapshot');snapshot.add_argument('--endpoint',required=True);snapshot.add_argument('--out',required=True,type=Path);snapshot.add_argument('--allow-loopback-http',action='store_true')
     train=sub.add_parser('train-cortex',help='Fit a candidate from a local accepted export; this does not approve or publish it')
     train.add_argument('--snapshot',required=True,type=Path);train.add_argument('--out',required=True,type=Path);train.add_argument('--exclude-catalogue-id',action='append',default=[]);train.add_argument('--include-private-reviewed',action='store_true',help='Include only separately reviewed private aggregates meeting per-cell suppression thresholds');train.add_argument('--endpoint');train.add_argument('--allow-loopback-http',action='store_true')
@@ -45,7 +50,10 @@ def main(argv=None):
             try:
                 row=q.db.execute("SELECT * FROM jobs WHERE job_id=? AND status='succeeded'",(args.job_id,)).fetchone()
                 if not row:raise ValueError('Completed job not found')
-                spec=json.loads(row['spec_json']);db=q.root/'runs'/row['job_id']/('attempt-'+str(row['attempts']))/'experience.sqlite3'
+                spec=json.loads(row['spec_json'])
+                if spec['dataset'].get('kind')=='openml_development':
+                    raise ValueError('OpenML development jobs are local only and cannot be projected as pilot contributions')
+                db=q.root/'runs'/row['job_id']/('attempt-'+str(row['attempts']))/'experience.sqlite3'
                 with sqlite3.connect('file:'+quote(str(db))+'?mode=ro',uri=True) as connection:
                     rows=connection.execute('SELECT run_id FROM runs').fetchall()
                 if len(rows)!=1:raise ValueError('Expected one local training run')
@@ -114,6 +122,12 @@ def main(argv=None):
             if reader:reader.assert_current(snapshot)
             args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_bytes(encode({'format':1,'snapshot_sha256':hashlib.sha256(raw).hexdigest(),'exclusions':args.exclude_catalogue_id,'include_private':args.include_private_reviewed,'policy':policy}))
             result={'candidate':str(args.out),'source_counts':policy['source_counts'],'snapshot_sha256':hashlib.sha256(raw).hexdigest(),'release_approved':False,'privacy_epoch_verified':bool(reader)}
+        elif args.command=='enqueue-openml' and args.dry_run:
+            jobs,_=plan_openml_jobs(args.data,budget=args.budget,seeds=args.seeds,threads=args.threads,
+                                     max_datasets=args.max_datasets,excluded=args.exclude_lineage)
+            result={'dry_run':True,'planned_jobs':len(jobs),'openml_ids':list(dict.fromkeys(spec['dataset']['openml_id'] for _,spec in jobs)),
+                    'total_declared_search_budget_s':sum(spec['budget_s'] for _,spec in jobs),
+                    'note':'Local development only; worker startup, cleanup and saving may add time.'}
         elif args.command=='enqueue' and args.dry_run:
             jobs=plan_jobs(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads,
                            max_datasets=args.max_datasets,excluded=args.exclude_catalogue_id)
@@ -127,6 +141,7 @@ def main(argv=None):
             try:
                 if args.command=='init':result={'workspace':str(q.root),'status':'initialized'}
                 elif args.command=='enqueue':result={'new_jobs':q.enqueue(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_catalogue_id)}
+                elif args.command=='enqueue-openml':result={'new_jobs':q.enqueue_openml(args.data,budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_lineage)}
                 elif args.command=='run':result=q.run(max_hours=args.max_hours,resume=args.resume,max_jobs=args.max_jobs)
                 else:result=q.status()
             finally:q.close()
