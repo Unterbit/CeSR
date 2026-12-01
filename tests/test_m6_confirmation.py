@@ -355,9 +355,9 @@ def test_confirmation_rejects_unsupported_combinations():
     with pytest.raises(ValueError,match='Common confirmation'):
         confirmation_settings(ensemble=True).validate()
     confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3').validate()
+    confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3',meta_routing='neighbors').validate()
     for changed in (dict(experience_mode='read',experience_path='fixture.sqlite3'),
                     dict(experience_mode='read_write',experience_path='fixture.sqlite3',resume_mode='warm_start'),
-                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',meta_routing='neighbors'),
                     dict(experience_mode='read_write',experience_path='fixture.sqlite3',retain_checkpoints=True)):
         with pytest.raises(ValueError,match='Common confirmation'):
             confirmation_settings(**changed).validate()

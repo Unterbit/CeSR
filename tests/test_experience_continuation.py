@@ -83,6 +83,16 @@ def test_transfer_excludes_lineage_fingerprint_and_collapses_repeats(tmp_path):
     db.close()
 
 
+def test_transfer_can_exclude_legacy_with_unknown_fold_and_environment(tmp_path):
+    path=tmp_path/'legacy.jsonl';path.write_text(json.dumps(legacy_record())+'\n')
+    db=ExperienceStore(tmp_path/'db');db.import_legacy(path)
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    profile={'fingerprint':'b'*64,'n_rows':100,'n_features':4,'numeric_fraction':1.,'missing_fraction':0.}
+    assert len(db.transfer_snapshot(profile,task,lineage_id='target',expected_folds=3,expected_environment='env')[0])==1
+    assert not db.transfer_snapshot(profile,task,lineage_id='target',expected_folds=3,expected_environment='env',include_legacy=False)[0]
+    db.close()
+
+
 def test_recover_dead_owner_preserves_folds_and_rejects_live_owner(tmp_path):
     import subprocess, sys
     path=tmp_path/'db'

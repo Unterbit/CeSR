@@ -25,6 +25,13 @@ def test_manifest_binds_approved_catalogue_to_exact_generator():
             validate_manifest(changed)
 
 
+def test_seed_variants_are_one_conservative_generator_family():
+    from scripts.check_m6_seed_evidence import generator_family
+    one={'dataset':{'generator':'sklearn_make_classification','generator_seed':101,'rows':130,'features':6}}
+    two={'dataset':{'generator':'sklearn_make_classification','generator_seed':102,'rows':200,'features':8}}
+    assert generator_family(one)==generator_family(two)
+
+
 def test_seed_dry_run_is_read_only_and_respects_exclusions(tmp_path,capsys):
     from forge.cli import main
     from forge.queue import plan_jobs

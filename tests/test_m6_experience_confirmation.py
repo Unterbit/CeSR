@@ -93,3 +93,35 @@ def test_experience_write_failure_continues_cold_with_warning(tmp_path,monkeypat
     assert model.report_['confirmation']['status']=='complete'
     assert any('Experience unavailable' in warning for warning in model.report_['warnings'])
     assert model.experience_run_id_ is None
+
+
+def test_neighbor_confirmation_uses_frozen_prior_and_respects_exclusions(tmp_path):
+    path=tmp_path/'experience.sqlite3';task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    source_X,source_y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=7)
+    source=settings(path,confirmation_mode='off',confirmation_repeats=1,lineage_id='fixture-source')
+    prior=AutoML(task,source).fit(source_X,source_y)
+    assert sum(row['status']=='complete' and row['stage']!='screen' for row in prior.leaderboard_)>=2
+    from paretosignal.automl.experience import ExperienceStore
+    legacy={'schema_version':1,'evidence':'training_cv','task':'classification','input_kind':'tabular','metric':'accuracy','split':'iid',
+        'profile':{'fingerprint':'a'*64,'source_group':'legacy-unknown','n_rows':120,'n_features':5,'numeric_fraction':1.,'missing_fraction':0.},
+        'results':[{'id':'classification.tabular.raw.logistic','loss':-.8},{'id':'classification.tabular.raw.decision_tree','loss':-.6}]}
+    legacy_path=tmp_path/'legacy.jsonl';legacy_path.write_text(json.dumps(legacy)+'\n')
+    store=ExperienceStore(path);store.import_legacy(legacy_path);store.close()
+    with sqlite3.connect(path) as db:
+        incumbents=db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()
+    X,y=data()
+    blocked=settings(path,confirmation_repeats=1,meta_routing='neighbors',lineage_id='fixture-target',excluded_lineages=['fixture-source'])
+    excluded=AutoML(task,blocked).fit(X,y)
+    assert excluded.report_['confirmation']['status']=='complete'
+    assert excluded.report_['experience']['transfer_lineages']==0
+    assert all(row['history_datasets']==0 for row in excluded.routing_)
+    allowed=settings(path,confirmation_repeats=1,meta_routing='neighbors',lineage_id='fixture-target')
+    model=AutoML(task,allowed).fit(X,y)
+    assert model.report_['confirmation']['status']=='complete'
+    assert model.report_['experience']['transfer_lineages']==1
+    assert any(row['history_datasets']==1 for row in model.routing_)
+    assert model.report_['test_data_used_for_selection'] is False
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    with sqlite3.connect(path) as db:
+        assert db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()==incumbents
+        assert not db.execute("select count(*) from trials where evidence_kind like '%confirmation%'").fetchone()[0]

@@ -529,7 +529,7 @@ class ExperienceStore:
                 duplicates += 1 - cur.rowcount
         return {'inserted': inserted, 'duplicates': duplicates}
 
-    def transfer_snapshot(self, profile, task, *, lineage_id, excluded_lineages=(), excluded_fingerprints=(), expected_folds=None, expected_environment=None):
+    def transfer_snapshot(self, profile, task, *, lineage_id, excluded_lineages=(), excluded_fingerprints=(), expected_folds=None, expected_environment=None, include_legacy=True):
         """Return one matched training-CV portfolio per known unrelated lineage.
 
         Unknown lineage is excluded: semantic variants cannot safely be declared
@@ -556,9 +556,9 @@ class ExperienceStore:
                   AND t.loss IS NOT NULL AND t.export_verified=1
                 ORDER BY r.started_at DESC, r.run_id DESC, t.attempt_no ASC""",
                 (task.task,task.input_kind,task.metric,task.split,training_contract_digest(task,task.metric,task.split),expected_folds,expected_folds,expected_environment,expected_environment)).fetchall()
-            legacy = self.db.execute("""SELECT * FROM legacy_imports WHERE task=? AND input_kind=? AND metric=? AND split_strategy=?
+            legacy = (self.db.execute("""SELECT * FROM legacy_imports WHERE task=? AND input_kind=? AND metric=? AND split_strategy=?
                                       AND lineage_digest IS NOT NULL ORDER BY imported_at DESC, record_digest DESC""",
-                                     (task.task,task.input_kind,task.metric,task.split)).fetchall()
+                                     (task.task,task.input_kind,task.metric,task.split)).fetchall() if include_legacy else [])
             if own_transaction:
                 self.db.commit()
         except BaseException:

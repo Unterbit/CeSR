@@ -18,6 +18,12 @@ def readonly(path):
     return sqlite3.connect('file:'+quote(str(Path(path).resolve()))+'?mode=ro',uri=True)
 
 
+def generator_family(spec):
+    """Conservatively group seed variants of the same synthetic generator."""
+    data=spec['dataset']
+    return data['generator']
+
+
 def main():
     from forge.queue import validate_job,validate_receipt
     from paretosignal.automl import load_bundle
@@ -32,7 +38,7 @@ def main():
     with closing(readonly(root/'queue.sqlite3')) as db:
         db.row_factory=sqlite3.Row
         rows=db.execute("select job_id,spec_json,status,attempts,elapsed_s,reason,receipt_sha256 from jobs order by rowid").fetchall()
-    success=[];failures=[]
+    success=[];failures=[];families=set()
     for row in rows:
         if row['status'] != 'succeeded':
             failures.append({'status':row['status'],'reason':row['reason'],'attempts':row['attempts']})
@@ -44,6 +50,7 @@ def main():
         raw=(folder/'receipt.json').read_bytes()
         if hashlib.sha256(raw).hexdigest()!=row['receipt_sha256']:raise ValueError('Seed receipt hash changed.')
         receipt=validate_receipt(json.loads(raw),spec,row['job_id'])
+        families.add(generator_family(spec))
         with closing(readonly(folder/'experience.sqlite3')) as db:
             run=db.execute('select r.status,d.lineage_id,d.content_fingerprint from runs r join datasets d on d.dataset_id=r.dataset_id').fetchall()
             evidence=dict(db.execute('select evidence_kind,count(*) from trials group by evidence_kind').fetchall())
@@ -62,6 +69,10 @@ def main():
             'training_evidence_counts':evidence,'eligible_full_cv_trials':complete,'reload_predictions':len(predictions)})
     if not success:raise ValueError('No successful seed jobs to verify.')
     summary={'kind':'forge_synthetic_seed_development','successes':success,'other_jobs':failures,
+             'learned_controller_readiness':{'catalogue_ids':len({row['catalogue_id'] for row in success}),
+                 'conservative_generator_families':len(families),'suggested_minimum_families':50,
+                 'status':'insufficient_support' if len(families)<50 else 'requires_independent_validation',
+                 'note':'Grouping seed variants avoids counting them as independent; it does not establish scientific independence.'},
              'independent_test_used':False,'network_or_contribution_used':False,
              'limitation':'Approved synthetic development jobs only; no trained v2 controller or scientific performance claim.'}
     output.parent.mkdir(parents=True,exist_ok=True)

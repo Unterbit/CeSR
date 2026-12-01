@@ -305,7 +305,8 @@ class AutoML:
                     else:
                         experience_recipes, resume_digest, prior_incumbent = [], experience_digest([]), None
                     transfer_records, transfer_digest = reader.transfer_snapshot(self.profile_, task, lineage_id=self.settings.lineage_id,
-                        excluded_lineages=self.settings.excluded_lineages, excluded_fingerprints=self.settings.excluded_fingerprints, expected_folds=len(splits), expected_environment=environment_digest) if self.settings.meta_routing == "neighbors" else ([], experience_digest([]))
+                        excluded_lineages=self.settings.excluded_lineages, excluded_fingerprints=self.settings.excluded_fingerprints, expected_folds=len(splits), expected_environment=environment_digest,
+                        include_legacy=self.settings.confirmation_mode != 'common_cv') if self.settings.meta_routing == "neighbors" else ([], experience_digest([]))
                     reader.db.commit()
                     if snapshot_path and file_sha(snapshot_file) != self.settings.experience_snapshot_sha256:
                         raise ValueError("Reviewed experience snapshot changed during loading.")

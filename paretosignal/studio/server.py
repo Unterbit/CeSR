@@ -153,9 +153,9 @@ class RunManager:
         if mode == "off" and (resume != "off" or meta_routing != "heuristic"):
             raise ValueError("Warm starts and neighbor routing require local experience.")
         if options.get('confirmation_mode', 'off') == 'common_cv':
-            if mode != 'off' and (mode != 'read_write' or resume != 'off' or meta_routing != 'heuristic' or
+            if mode != 'off' and (mode != 'read_write' or resume != 'off' or
                     retain_checkpoints or options.get('confirmation_ensemble',False)):
-                raise ValueError('For confirmation, use Off or save discovery experience with Fresh search, standard priorities, no checkpoints and no ensemble.')
+                raise ValueError('For confirmation, use Off or save discovery experience with Fresh search, no checkpoints and no ensemble.')
             if contribute_run:
                 raise ValueError('Experimental finalist confirmation cannot contribute local experience in this run.')
         plan = inspect_plan(folder / metadata["source"], metadata["filename"], goal, options)
@@ -228,7 +228,8 @@ class RunManager:
             plan['plan']['experience'] = {'mode':mode, 'resume_mode':resume, 'snapshot_sha256':snapshot_sha,
                 'datasets':counts['datasets'], 'configurations':counts['configurations'], 'trials':counts['trials'],
                 'meta_routing':meta_routing, 'lineage_known':bool(lineage), 'retain_checkpoints':retain_checkpoints,
-                'explanation':('Fresh search; only discovery-CV observations are saved locally. Existing history does not guide this confirmation run.'
+                'explanation':(('Fresh search; compatible unrelated local discovery evidence may guide search priorities. Only discovery-CV observations are saved locally.'
+                    if settings.meta_routing == 'neighbors' else 'Fresh search; only discovery-CV observations are saved locally. Existing history does not guide this confirmation run.')
                     if settings.confirmation_mode == 'common_cv' else
                     'Local training-CV history is frozen for this plan. Evaluation data does not teach CeSR.')}
         else:

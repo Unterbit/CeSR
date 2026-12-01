@@ -1,0 +1,43 @@
+{
+  "kind": "synthetic_neighbor_confirmation_development",
+  "source_seed": 7,
+  "target_seed": 21,
+  "task": "classification",
+  "metric": "accuracy",
+  "rows_per_dataset": 120,
+  "budget_s": 45,
+  "max_trials": 10,
+  "folds": 3,
+  "threads": 1,
+  "source_completed_full_cv": 6,
+  "arms": [
+    {
+      "mode": "excluded",
+      "transfer_lineages": 0,
+      "pipelines_with_history": 0,
+      "selected_pipeline": "classification.tabular.raw.logistic",
+      "confirmation_score": 0.8333333333333334,
+      "confirmation_status": "complete",
+      "audit_status": "verified",
+      "incumbent_decision": "not_recorded_confirmation_selection",
+      "fit_and_save_elapsed_s": 10.735000000102445,
+      "reload_predictions": 120
+    },
+    {
+      "mode": "available",
+      "transfer_lineages": 1,
+      "pipelines_with_history": 5,
+      "selected_pipeline": "classification.tabular.raw.logistic",
+      "confirmation_score": 0.8333333333333334,
+      "confirmation_status": "complete",
+      "audit_status": "verified",
+      "incumbent_decision": "not_recorded_confirmation_selection",
+      "fit_and_save_elapsed_s": 10.219000000040978,
+      "reload_predictions": 120
+    }
+  ],
+  "incumbents_unchanged": true,
+  "confirmation_rows_in_ledger": 0,
+  "independent_test_used": false,
+  "limitation": "Related synthetic generator variants with fixture lineage labels; this checks exclusion mechanics, not independent transfer or performance."
+}

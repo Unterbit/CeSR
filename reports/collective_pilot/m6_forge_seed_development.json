@@ -52,6 +52,13 @@
       "attempts": 1
     }
   ],
+  "learned_controller_readiness": {
+    "catalogue_ids": 2,
+    "conservative_generator_families": 1,
+    "suggested_minimum_families": 50,
+    "status": "insufficient_support",
+    "note": "Grouping seed variants avoids counting them as independent; it does not establish scientific independence."
+  },
   "independent_test_used": false,
   "network_or_contribution_used": false,
   "limitation": "Approved synthetic development jobs only; no trained v2 controller or scientific performance claim."

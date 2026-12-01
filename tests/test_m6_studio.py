@@ -55,6 +55,11 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         assert recording.status_code==200,recording.text
         assert recording.json()['plan']['settings']['experience_mode']=='read_write'
         assert 'Only discovery-CV observations are saved' in recording.json()['plan']['confirmation_explanation']
+        neighbor=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write',resume_mode='off',meta_routing='neighbors',lineage_id='fixture-target')})
+        assert neighbor.status_code==200,neighbor.text
+        assert neighbor.json()['plan']['settings']['meta_routing']=='neighbors'
+        assert 'may guide search priorities' in neighbor.json()['plan']['experience']['explanation']
         weights={'accuracy':20,'latency':60,'size':20}
         reviewed_preferences=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(selection_mode='preferences',objective_weights=weights,accuracy_guardrail=.1)})
@@ -160,6 +165,40 @@ def test_studio_confirmation_can_save_discovery_experience(tmp_path):
         with sqlite3.connect(root/'experience'/'experience.sqlite3') as db:
             assert db.execute("select count(*) from trials where evidence_kind='full_training_cv' and status='complete'").fetchone()[0]>0
             assert db.execute('select count(*) from incumbents').fetchone()[0]==0
+
+
+def test_studio_neighbor_confirmation_uses_reviewed_snapshot(tmp_path):
+    from paretosignal.automl import AutoML,SearchSettings,TaskSpec
+    root=tmp_path/'workspace';path=root/'experience'/'experience.sqlite3';path.parent.mkdir(parents=True)
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    def seed_prior(seed,lineage):
+        X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=seed)
+        frame=pd.DataFrame(X,columns=[f'feature_{i}' for i in range(5)])
+        cfg=SearchSettings(time_budget_s=30,trial_timeout_s=10,max_trials=7,shortlist_size=5,finalists=2,folds=3,
+            symbolic='off',signal_backends=False,ensemble=False,experience_mode='read_write',experience_path=str(path),
+            lineage_id=lineage,candidate_ids=[f'classification.tabular.raw.{name}' for name in ('logistic','decision_tree','gaussian_nb')])
+        model=AutoML(task,cfg).fit(frame,y)
+        assert sum(row['status']=='complete' and row['stage']!='screen' for row in model.leaderboard_)>=2
+    seed_prior(7,'fixture-source')
+    with TestClient(create_app(root)) as client:
+        opts=options(experience_mode='read_write',resume_mode='off',meta_routing='neighbors',
+                     lineage_id='fixture-target',confirmation_repeats=1)
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(opts)})
+        assert response.status_code==200,response.text
+        plan=response.json();assert plan['ready'] and plan['plan']['experience']['snapshot_sha256']
+        seed_prior(9,'fixture-late')
+        started=client.post('/api/runs',json={'dataset_id':plan['dataset_id'],'plan_token':plan['plan_token']})
+        assert started.status_code==200,started.text
+        run_id=started.json()['run_id'];deadline=time.monotonic()+90
+        while time.monotonic()<deadline:
+            run=client.get('/api/runs/'+run_id).json()
+            if run['status']!='running':break
+            time.sleep(.15)
+        assert run['status']=='complete',run
+        assert run['result']['confirmation']['status']=='complete'
+        assert run['result']['experience']['transfer_lineages']==1
+        assert run['result']['audit']['selection']['confirmation_audit']['status']=='verified'
 
 
 def test_studio_explains_time_and_group_confirmation_boundaries(tmp_path):

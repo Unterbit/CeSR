@@ -162,8 +162,8 @@ class SearchSettings:
             raise ValueError("Common confirmation requires adaptive_multifidelity, zero selection tolerance, supported ensemble settings, no legacy history and no candidate retention.")
         if self.confirmation_mode == "common_cv" and self.experience_mode != "off" and (
                 self.experience_mode != "read_write" or self.resume_mode != "off" or self.retain_checkpoints or
-                self.meta_routing != "heuristic" or self.confirmation_ensemble):
-            raise ValueError("Common confirmation can save discovery experience only for fresh single-model searches with standard routing and no checkpoints.")
+                self.confirmation_ensemble):
+            raise ValueError("Common confirmation can save discovery experience only for fresh single-model searches without checkpoints.")
         if self.anchor_count < 1:
             raise ValueError("At least one protected anchor is required.")
         if not isinstance(self.retain_candidates, bool):
