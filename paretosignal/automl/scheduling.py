@@ -181,7 +181,7 @@ def reserve_transfer_exploration(ordered, shortlist, protected, *, limit, fracti
     return protected + exploration + priority, [item.id for item in exploration]
 
 
-def multifidelity_promotions(probes, *, limit, seed):
+def multifidelity_promotions(probes, *, limit, seed, rescue_time_limit=None, protected_families=()):
     """Rank complete common-fold probes and reserve a diverse challenger.
 
     All accepted probes must use the same full-recipe resource and the same
@@ -201,6 +201,23 @@ def multifidelity_promotions(probes, *, limit, seed):
             continue
         eligible.append((float(loss), spec)); seen.add(spec.id)
     ranked = [spec for _, spec in sorted(eligible, key=lambda item: (item[0], item[1].id))]
+    # A screen may receive a shorter limit than a full trial. Preserve one
+    # genuinely timed-out, otherwise unrepresented family only when another
+    # slot still protects the completed-probe leader and a longer trial fits.
+    if (limit >= 2 and ranked and isinstance(rescue_time_limit,(int,float)) and
+            not isinstance(rescue_time_limit,bool) and math.isfinite(rescue_time_limit)):
+        leaders = ranked[:min(len(ranked),limit-1)]
+        families = {spec.family for spec in leaders} | set(protected_families)
+        timeout_candidates = []
+        for result,spec in probes:
+            elapsed = result.get('elapsed_s')
+            if (result.get('status') == 'timeout' and spec.id not in seen and spec.family not in families and
+                    not isinstance(elapsed,bool) and isinstance(elapsed,(int,float)) and math.isfinite(elapsed) and
+                    0 < elapsed and elapsed + .1 < rescue_time_limit):
+                timeout_candidates.append(spec)
+        if timeout_candidates:
+            timeout_candidates.sort(key=lambda spec:spec.id)
+            return leaders + [random.Random(seed+191).choice(timeout_candidates)]
     if len(ranked) <= limit:
         return ranked
     if limit == 1:

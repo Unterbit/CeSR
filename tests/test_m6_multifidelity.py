@@ -24,6 +24,43 @@ def test_promotion_uses_only_completed_comparable_probes_and_keeps_diversity():
     assert not multifidelity_promotions(probes, limit=0, seed=42)
 
 
+def test_timeout_rescue_keeps_leader_and_requires_more_time_and_new_family():
+    a,b,c,d=[SimpleNamespace(id=str(i),family=f) for i,f in enumerate(('a','b','c','d'))]
+    probes=[({'status':'complete','fold_count':1,'loss':.1},a),
+            ({'status':'complete','fold_count':1,'loss':.2},b),
+            ({'status':'timeout','elapsed_s':2.},c),
+            ({'status':'memory_limit','elapsed_s':2.},d)]
+    assert [x.id for x in multifidelity_promotions(probes,limit=2,seed=42,rescue_time_limit=5.)]==['0','2']
+    assert [x.id for x in multifidelity_promotions(probes,limit=2,seed=42,rescue_time_limit=2.)]==['0','1']
+    assert [x.id for x in multifidelity_promotions(probes,limit=2,seed=42,rescue_time_limit=5.,protected_families=['c'])]==['0','1']
+    assert [x.id for x in multifidelity_promotions(probes,limit=1,seed=42,rescue_time_limit=5.)]==['0']
+    probes[2][0]['elapsed_s']=0.
+    assert [x.id for x in multifidelity_promotions(probes,limit=2,seed=42,rescue_time_limit=5.)]==['0','1']
+
+
+def test_timed_out_screen_is_remeasured_at_full_fidelity(monkeypatch):
+    from paretosignal.automl.resources import BoundedWorker
+    original=BoundedWorker.run
+    target='classification.tabular.raw.gaussian_nb'
+    def timeout_screen(self,request,**kwargs):
+        if request.get('op')=='evaluate' and not request.get('refit') and request['spec']['id']==target:
+            return {'status':'timeout','error':'Injected short screen timeout','elapsed_s':.5}
+        return original(self,request,**kwargs)
+    monkeypatch.setattr(BoundedWorker,'run',timeout_screen)
+    X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=31)
+    ids=[f'classification.tabular.raw.{name}' for name in ('logistic','decision_tree','gaussian_nb','lda','qda')]
+    cfg=SearchSettings(search_policy='adaptive_multifidelity',time_budget_s=30,trial_timeout_s=8,max_trials=10,
+        shortlist_size=5,finalists=2,folds=3,candidate_ids=ids,symbolic='off',signal_backends=False,ensemble=False)
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid'),cfg).fit(X,y)
+    trace=model.report_['search']['adaptive_multifidelity']
+    assert target in trace['timeout_rescue_planned'] and target in trace['timeout_rescue_attempted']
+    rows=[row for row in model.leaderboard_ if row['pipeline_id']==target]
+    assert any(row['stage']=='screen' and row['status']=='timeout' for row in rows)
+    assert any(row['stage']=='validate' and row['status']=='complete' and row['fold_count']==3 and row['export_verified'] for row in rows)
+    selected=next(row for row in model.leaderboard_ if row['trial']==model.report_['selected_pipeline']['trial'])
+    assert selected['stage']!='screen' and selected['export_verified']
+
+
 def test_cli_requires_explicit_opt_in():
     args = ['train', '--data', 'input.csv', '--goal', 'classify', '--out', 'result']
     assert parser().parse_args(args).search_policy == 'coverage_first'

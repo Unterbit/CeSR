@@ -796,18 +796,25 @@ class AutoML:
                                 if result.get("status") == "complete":
                                     probe_results.append((result["loss"], spec))
                         promotion_slots = max(0, trial_limit - len(self.leaderboard_))
-                        promoted = multifidelity_promotions(screened, limit=promotion_slots, seed=self.settings.seed)
+                        promoted = multifidelity_promotions(screened, limit=promotion_slots, seed=self.settings.seed,
+                            rescue_time_limit=min(effective_timeout,max(0.,search_deadline-time.monotonic())),
+                            protected_families=[spec.family for spec in anchors])
                         if not promoted and promotion_slots:
                             # A failed or unaffordable screen must not exclude every contender.
                             promoted = contenders[:promotion_slots]
                             adaptive_trace["fallback"] = "direct_full_cv_without_completed_screen"
                         adaptive_trace["promoted"] = [spec.id for spec in promoted]
+                        timeout_ids = {spec.id for result,spec in screened if result.get('status')=='timeout'}
+                        adaptive_trace["timeout_rescue_planned"] = [spec.id for spec in promoted if spec.id in timeout_ids]
+                        adaptive_trace["timeout_rescue_attempted"] = []
                         for spec in promoted:
                             remaining = search_deadline - time.monotonic()
                             if remaining <= .1:
                                 break
-                            evaluate(spec, screened_params.get(spec.id, parameters(spec)), "validate",
+                            outcome = evaluate(spec, screened_params.get(spec.id, parameters(spec)), "validate",
                                 timeout_cap=min(effective_timeout, remaining))
+                            if spec.id in timeout_ids and outcome is not None:
+                                adaptive_trace["timeout_rescue_attempted"].append(spec.id)
                         self.optuna_history_ = []
                     else:
                         # Complete several distinct, useful recipes before optimizing
