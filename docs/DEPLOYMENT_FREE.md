@@ -2,7 +2,7 @@
 
 ## Current live state
 
-The owner approved the synthetic Free-tier deployment and bounded live testing. The Worker `cesr-nexus-pilot` and D1 database are deployed; see `reports/collective_pilot/M5_DEPLOYMENT_VALIDATION.md` for revision, migrations, observed failures, actual tests, resource usage and remaining gates. All temporary test credentials are inactive. The preflight below is retained as the historical approved proposal, not a description of current inventory. The experimental `pilot-v1` intelligence release was subsequently approved and published. The reviewed source history through `d839eaa` was separately approved and pushed to the private source repository; further pushes require separate approval.
+The owner approved the synthetic Free-tier deployment and bounded live testing. The Worker `cesr-nexus-pilot` and D1 database are deployed; see `reports/collective_pilot/M5_DEPLOYMENT_VALIDATION.md` for revision, migrations, observed failures, actual tests, resource usage and remaining gates. All temporary test credentials are inactive. The preflight below is retained as the historical approved proposal, not a description of current inventory. The experimental `pilot-v1` intelligence release was subsequently approved and published. The reviewed source history through `c87ca2e` was separately approved and pushed to the private source repository; further pushes require separate approval.
 
 ## Windows preflight observations — 2026-11-30
 

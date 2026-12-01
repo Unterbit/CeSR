@@ -6,6 +6,8 @@ The owner subsequently approved the two new M6 commits, and `main` was advanced 
 
 The owner separately approved the confirmation commits; `main` was advanced without force to `d839eaaf5c8d9685f13b0a732ee092fcdd64b786` and the remote SHA was verified. Subsequent local Studio work is outside that approval.
 
+The owner separately approved the Studio commits; `main` was advanced without force to `c87ca2e6fe25264dda01ced1eb95f98c1a2110c9` and the remote SHA was verified. Subsequent local split-confirmation work is outside that approval.
+
 The intended destination is the existing private GitHub repository `Unterbit/CeSR`. It had no branch at the 2026-11-30 review. The proposed operation is a non-force push of the current local `m5-windows-continuation` HEAD and its full reachable history to `refs/heads/main`, establishing that branch in the private repository. It does not modify the public intelligence repository. Recheck repository visibility, emptiness and local HEAD immediately before pushing; stop if those conditions change. Owner approval is required separately before the push.
 
 The history contains the recovered baseline, Windows and collective fixes, the live deployment and publication records, and the initial M6 audit diagnostic. It includes tracked synthetic benchmark/example data and historical validation reports. Local workspaces, test credentials, databases, fitted models, validation output directories, the remote Wrangler configuration and signing vault are excluded by the existing ignore rules. This push is the tracked source and history, not an archive of ignored files.
