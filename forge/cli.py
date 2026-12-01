@@ -5,6 +5,7 @@ from pathlib import Path
 from .queue import Queue,validate_manifest,plan_jobs,plan_openml_jobs
 from paretosignal.cortex.empirical import fit
 from paretosignal.collective.contracts import encode
+from paretosignal.automl.audit_protocol import AuditProtocolError
 
 
 def main(argv=None):
@@ -25,6 +26,12 @@ def main(argv=None):
     seed_snapshot=sub.add_parser('snapshot-development',help='Build a local ledger from verified public development jobs')
     seed_snapshot.add_argument('--workspace',required=True,type=Path);seed_snapshot.add_argument('--out',required=True,type=Path)
     seed_snapshot.add_argument('--exclude-lineage',action='append',default=[]);seed_snapshot.add_argument('--max-jobs',type=int,default=100)
+    for action in ('study-register','study-train','study-seal','study-evaluate','study-close-interrupted'):
+        study=sub.add_parser(action,help='Use the existing local registered-study boundary')
+        study.add_argument('--out',type=Path,required=True)
+        if action=='study-register':study.add_argument('--config',type=Path,required=True)
+        if action=='study-train':study.add_argument('--run-id',action='append')
+        if action=='study-close-interrupted':study.add_argument('--run-id',required=True)
     snapshot=sub.add_parser('snapshot');snapshot.add_argument('--endpoint',required=True);snapshot.add_argument('--out',required=True,type=Path);snapshot.add_argument('--allow-loopback-http',action='store_true')
     train=sub.add_parser('train-cortex',help='Fit a candidate from a local accepted export; this does not approve or publish it')
     train.add_argument('--snapshot',required=True,type=Path);train.add_argument('--out',required=True,type=Path);train.add_argument('--exclude-catalogue-id',action='append',default=[]);train.add_argument('--include-private-reviewed',action='store_true',help='Include only separately reviewed private aggregates meeting per-cell suppression thresholds');train.add_argument('--endpoint');train.add_argument('--allow-loopback-http',action='store_true')
@@ -38,7 +45,26 @@ def main(argv=None):
     release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--vault-directory',type=Path,help='Windows DPAPI passphrase vault; otherwise use CESR_SIGNING_PASSPHRASE');release.add_argument('--reader-token-file',type=Path,help='Protected reader credential file; otherwise use CESR_FORGE_READER_TOKEN');release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
     args=p.parse_args(argv)
     try:
-        if args.command=='snapshot-development':
+        if args.command.startswith('study-'):
+            from paretosignal.automl import audit_protocol as audit
+            if args.command=='study-register':
+                plan=audit.register(audit.read_json(args.config),args.out,repo=Path(__file__).resolve().parents[1])
+                result={'plan_sha256':plan['plan_sha256'],'registered_runs':len(plan['jobs']),'test_opened':False}
+            elif args.command=='study-train':
+                rows=audit.train_registered(args.out,run_ids=args.run_id)
+                result={'runs':[{'run_id':row['run_id'],'status':row['status'],'wall_s':row.get('wall_s')} for row in rows],
+                        'test_opened':False}
+            elif args.command=='study-seal':
+                sealed=audit.seal(args.out)
+                result={'seal_sha256':sealed['seal_sha256'],'runs':len(sealed['runs']),'test_opened':False}
+            elif args.command=='study-evaluate':
+                summary=audit.evaluate_registered(args.out)
+                result={'completed_outcomes':summary.get('completed_outcomes'),'registered_runs':summary.get('registered_runs'),
+                        'variants':summary.get('variants'),'test_boundary':'evaluation_after_verified_seal'}
+            else:
+                row=audit.close_interrupted(args.out,args.run_id)
+                result={'run_id':row['run_id'],'status':row['status'],'test_opened':False}
+        elif args.command=='snapshot-development':
             from .development_snapshot import build_snapshot
             result=build_snapshot(args.workspace,args.out,excluded=args.exclude_lineage,max_jobs=args.max_jobs)
         elif args.command=='validate-cortex':
@@ -152,6 +178,6 @@ def main(argv=None):
                 else:result=q.status()
             finally:q.close()
         print(json.dumps(result,indent=2,allow_nan=False));return 0
-    except (ValueError,OSError,KeyError,json.JSONDecodeError) as exc:
+    except (AuditProtocolError,ValueError,OSError,KeyError,json.JSONDecodeError) as exc:
         print(json.dumps({'error':str(exc)}));return 2
 if __name__=='__main__':raise SystemExit(main())

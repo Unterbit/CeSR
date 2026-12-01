@@ -1,0 +1,14 @@
+{
+  "kind": "forge_synthetic_registered_study",
+  "registered_runs": 2,
+  "training_statuses": [
+    "complete",
+    "complete"
+  ],
+  "sealed_runs": 2,
+  "evaluation_outcomes": 2,
+  "budget_s_per_run": 25,
+  "threads": 1,
+  "test_boundary": "registered protocol requires sealing before evaluation",
+  "limitation": "Synthetic development workflow check; no independent performance claim."
+}

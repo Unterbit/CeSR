@@ -152,6 +152,33 @@ def test_register_never_opens_test_and_seal_requires_all_fits(small_plan, monkey
         protocol.evaluate_registered(output)
 
 
+def test_forge_study_commands_preserve_sealed_test_boundary(small_plan,monkeypatch,capsys):
+    from forge.cli import main
+    repo,config,output=small_plan
+    config_path=repo/'study.json';config_path.write_text(json.dumps(config))
+    original_register=protocol.register
+    monkeypatch.setattr(protocol,'register',lambda config,out,repo:original_register(config,out,repo=small_plan[0]))
+    test=Path(config['datasets'][0]['test']['path']);original_open=Path.open
+    def guard(self,*args,**kwargs):
+        if self.resolve()==test.resolve():raise AssertionError('TEST opened before seal')
+        return original_open(self,*args,**kwargs)
+    with monkeypatch.context() as context:
+        context.setattr(Path,'open',guard)
+        assert main(['study-register','--config',str(config_path),'--out',str(output)])==0
+        assert json.loads(capsys.readouterr().out)['registered_runs']==1
+        assert main(['study-evaluate','--out',str(output)])==2
+        assert 'seal' in json.loads(capsys.readouterr().out)['error']
+        assert main(['study-train','--out',str(output)])==0
+        assert json.loads(capsys.readouterr().out)['runs'][0]['status']=='complete'
+        assert main(['study-seal','--out',str(output)])==0
+        assert json.loads(capsys.readouterr().out)['test_opened'] is False
+    assert main(['study-evaluate','--out',str(output)])==0
+    result=json.loads(capsys.readouterr().out)
+    assert result['completed_outcomes']==1 and result['test_boundary']=='evaluation_after_verified_seal'
+    assert main(['study-train','--out',str(output)])==2
+    assert 'closed' in json.loads(capsys.readouterr().out)['error']
+
+
 def test_protocol_mutation_and_source_changes_are_rejected(small_plan):
     repo, config, output = small_plan
     protocol.register(config, output, repo=repo)
