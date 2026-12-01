@@ -57,3 +57,4 @@ def test_comparison_excludes_failed_fallback_or_different_folds():
                    {'confirmation_split_sha256':['other']},{'discovery_split_sha256':'other'},
                    {'discovery_split_sha256':None}):
         assert paired_results([cold,{**guided,**change}])[0]['neighbor_minus_cold'] is None
+    assert len(paired_results([cold,guided],datasets=DATASETS+EXTENSION_DATASETS))==8

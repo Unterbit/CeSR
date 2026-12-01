@@ -19,9 +19,9 @@ def file_sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def paired_results(rows):
+def paired_results(rows, *, datasets=DATASETS):
     pairs = []
-    for item in DATASETS:
+    for item in datasets:
         pair = [r for r in rows if r['openml_id'] == item['id']]
         cold = next((r for r in pair if r['arm'] == 'cold'),None)
         guided = next((r for r in pair if r['arm'] == 'neighbors'),None)
@@ -40,11 +40,17 @@ def paired_results(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--data',type=Path,required=True)
+    parser.add_argument('--data-extra',type=Path,help='Optional reviewed five-dataset extension directory')
     parser.add_argument('--experience',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--budget',type=int,default=30,choices=range(20,61))
     args = parser.parse_args()
-    items = [(item, *checked_data(args.data,item)) for item in DATASETS]
+    datasets=list(DATASETS)
+    items=[(item,*checked_data(args.data,item)) for item in DATASETS]
+    if args.data_extra is not None:
+        from acquire_m6_openml_extension import DATASETS as extension
+        datasets.extend(extension)
+        items.extend((item,*checked_data(args.data_extra,item)) for item in extension)
     args.out.mkdir(parents=True,exist_ok=False)
     snapshot = args.out/'experience_snapshot.sqlite3'
     store = ExperienceStore(args.experience,read_only=True)
@@ -55,7 +61,7 @@ def main():
     sha = file_sha(snapshot)
     result = {'kind':'openml_leave_one_family_out_development', 'budget_s':args.budget,
               'threads':1, 'folds':3, 'snapshot_sha256':sha, 'independent_test_used':False,
-              'limitations':'Three familiar development datasets, one seed, training CV only; no independent performance or speed claim. Lineage declarations cannot detect all related data.',
+              'limitations':f'{len(datasets)} familiar development datasets, one seed, training CV only; no independent performance or speed claim. Lineage declarations cannot detect all related data.',
               'runs':[]}
     task = TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
     for index,(item,X,y,source_sha) in enumerate(items):
@@ -85,7 +91,7 @@ def main():
                 check = audit['selection']['confirmation_audit']
                 if status == 'complete' and (not check or check['status'] != 'verified'):
                     raise ValueError('Confirmation audit failed')
-                if arm == 'neighbors' and report['experience']['transfer_lineages'] != len(DATASETS)-1:
+                if arm == 'neighbors' and report['experience']['transfer_lineages'] != len(datasets)-1:
                     raise ValueError('Unexpected eligible prior lineage count')
                 row.update(status='complete',confirmation_status=status,
                     score_kind=report['validation_score_kind'],score=report['validation_score'],
@@ -100,7 +106,7 @@ def main():
             (args.out/'receipt.json').write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8')
     if file_sha(snapshot) != sha:
         raise ValueError('Read-only experience snapshot changed')
-    result['pairs'] = paired_results(result['runs'])
+    result['pairs'] = paired_results(result['runs'],datasets=datasets)
     (args.out/'receipt.json').write_text(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8')
     print(json.dumps({'runs':len(result['runs']),'failed':sum(r['status']!='complete' for r in result['runs']),
                       'receipt':str(args.out/'receipt.json')}))
