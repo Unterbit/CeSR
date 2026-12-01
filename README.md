@@ -95,6 +95,9 @@ Live browser rendering and native Windows/macOS execution were unavailable in th
 
 ## Documentation
 
+- [Current collective pilot and Windows launch](README_COLLECTIVE_DEVELOPMENT.md)
+- [Experimental M6 Studio controls](docs/M6_STUDIO.md)
+- [Forge local development studies](docs/FORGE_DEVELOPMENT_STUDIES.md)
 - [v0.17 local experience and update guide](README_CESR_V0_17.md)
 - [v0.17 validation and limitations](VALIDATION_CESR_V0_17.md)
 - [Workflow and priorities](README_CESR_V0_16.md)
