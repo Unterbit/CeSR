@@ -1,0 +1,58 @@
+{
+  "kind": "forge_synthetic_seed_development",
+  "successes": [
+    {
+      "catalogue_id": "dev.synthetic.001",
+      "job_id": "79914a52df454b8a7f5dacae3eb781ee1c39cf0ae824bf4611ac4b96162b659a",
+      "attempts": 1,
+      "source_digest": "2745eff7e4eda2e05fe5e79ecd2d03273a216eea6e984921f2aaed84bdc48199",
+      "environment_digest": "57e3d0936055696b528b7ee2953c02aafed48b865f4ff42dbcfc10f3a7483065",
+      "registry_digest": "36d102d98deba72595edc591ae4122bbeb166dee1c214b6db3fc840396f83e01",
+      "training_fingerprint": "552524acf48f7bd1f060d97dd2609243184418cbdf569c3e19ad9fcda4b881a1",
+      "training_cv_accuracy": 0.8615384615384616,
+      "selected": "classification.tabular.raw.logistic",
+      "search_elapsed_s": 3.5620000001508743,
+      "queue_elapsed_s": 7.531999999890104,
+      "trials": 7,
+      "training_evidence_counts": {
+        "full_training_cv": 7
+      },
+      "eligible_full_cv_trials": 7,
+      "reload_predictions": 130
+    },
+    {
+      "catalogue_id": "dev.synthetic.002",
+      "job_id": "024c3384800540c920257a1a1ed1cdf7cc37006c2f214aa68f201e8d5058a27d",
+      "attempts": 1,
+      "source_digest": "2745eff7e4eda2e05fe5e79ecd2d03273a216eea6e984921f2aaed84bdc48199",
+      "environment_digest": "57e3d0936055696b528b7ee2953c02aafed48b865f4ff42dbcfc10f3a7483065",
+      "registry_digest": "36d102d98deba72595edc591ae4122bbeb166dee1c214b6db3fc840396f83e01",
+      "training_fingerprint": "54538f4f9ca330b87013c5e1395239c8eefbd1d087db211b11cd290611a7618a",
+      "training_cv_accuracy": 0.8923076923076924,
+      "selected": "classification.tabular.raw.gaussian_nb",
+      "search_elapsed_s": 3.375,
+      "queue_elapsed_s": 7.452999999979511,
+      "trials": 7,
+      "training_evidence_counts": {
+        "full_training_cv": 7
+      },
+      "eligible_full_cv_trials": 7,
+      "reload_predictions": 130
+    }
+  ],
+  "other_jobs": [
+    {
+      "status": "failed",
+      "reason": "worker_failed",
+      "attempts": 1
+    },
+    {
+      "status": "failed",
+      "reason": "worker_failed",
+      "attempts": 1
+    }
+  ],
+  "independent_test_used": false,
+  "network_or_contribution_used": false,
+  "limitation": "Approved synthetic development jobs only; no trained v2 controller or scientific performance claim."
+}

@@ -1,6 +1,7 @@
 """Integration gates for scheduling, validation and portable fitted models."""
 import hashlib
 import json
+import os
 import time
 
 import joblib
@@ -76,6 +77,19 @@ def test_manifest_catches_report_tampering_before_loading(trained_classifier, tm
     (folder / "report.json").write_text(json.dumps(report))
     with pytest.raises(ValueError, match="integrity.*report.json"):
         load_bundle(folder)
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Exercises Windows extended-length filesystem paths')
+def test_frozen_bundle_saves_and_loads_under_a_long_windows_path(trained_classifier, tmp_path):
+    engine,X,_,_,_=trained_classifier
+    needed=max(10,205-len(str(tmp_path)))
+    first=min(80,needed//2);second=min(80,needed-first)
+    destination=tmp_path/('a'*first)/('b'*second)/'bundle'
+    folder=engine.save(destination)
+    assert folder==destination.resolve() and engine.saved_path_==str(folder)
+    assert len(str(folder/'runtime'/'paretosignal'/'automl'/'experience_identity.py'))>=260
+    restored=load_bundle(folder)
+    np.testing.assert_array_equal(restored.predict(X),engine.predict(X))
 
 
 def test_worker_deadline_kills_work_and_recovers(tmp_path):

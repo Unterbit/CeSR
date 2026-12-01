@@ -7,6 +7,7 @@ import hashlib
 import importlib.metadata
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -107,8 +108,20 @@ class ModelBundle:
         return evaluate_model(self.model, X, y, positive_index=positive)
 
 
+def _filesystem_path(path):
+    """Use Windows extended-length paths for deep bundle contents."""
+    path = Path(path)
+    value = str(path)
+    if os.name != 'nt' or len(value) < 180 or value.startswith('\\\\?\\'):
+        return path
+    if value.startswith('\\\\'):
+        return Path('\\\\?\\UNC\\' + value[2:])
+    return Path('\\\\?\\' + value)
+
+
 def save_bundle(engine, path):
-    destination = Path(path).expanduser().resolve()
+    logical_destination = Path(path).expanduser().resolve()
+    destination = _filesystem_path(logical_destination)
     if destination.suffix.lower() == ".zip":
         import tempfile
         with tempfile.TemporaryDirectory(prefix="cesr-export-") as temp:
@@ -118,7 +131,7 @@ def save_bundle(engine, path):
                 for file in sorted(folder.rglob("*")):
                     if file.is_file():
                         archive.write(file, file.relative_to(folder).as_posix())
-        return destination
+        return logical_destination
     destination.mkdir(parents=True, exist_ok=True)
     report = json_safe(engine.report_)
     model_path = destination / "model.joblib"
@@ -196,13 +209,14 @@ def save_bundle(engine, path):
                 for p in sorted(destination.rglob("*")) if p.is_file() and p.name != "manifest.json"}
     write_json(destination / "manifest.json", {"format": "cesr-model-1", "model_sha256": model_hash, "files": manifest})
     engine.report_["model_sha256"] = model_hash
-    engine.saved_path_ = str(destination)
-    return destination
+    engine.saved_path_ = str(logical_destination)
+    return logical_destination
 
 
 def load_bundle(path):
     """Load a trusted CeSR bundle and verify its model hash before unpickling."""
-    path = Path(path).expanduser().resolve()
+    logical_path = Path(path).expanduser().resolve()
+    path = _filesystem_path(logical_path)
     if path.is_file() and path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as archive:
             names = set(archive.namelist())
@@ -231,7 +245,7 @@ def load_bundle(path):
         if hashlib.sha256(model_path.read_bytes()).hexdigest() != manifest["model_sha256"]:
             raise ValueError("Model hash does not match its saved manifest.")
         model = joblib.load(model_path)
-    return ModelBundle(model, report, path=str(path))
+    return ModelBundle(model, report, path=str(logical_path))
 
 
 _PREDICT_SCRIPT = '''"""Predict using this trusted, frozen CeSR model bundle."""

@@ -16,6 +16,111 @@ def test_queue_deduplicates_and_blocks_locked_tasks(tmp_path):
     q.close()
 
 
+def test_manifest_binds_approved_catalogue_to_exact_generator():
+    import copy
+    assert validate_manifest(copy.deepcopy(MANIFEST))
+    for key,value in (('generator_seed',102),('rows',131),('features',7),('generator_seed',True)):
+        changed=copy.deepcopy(MANIFEST);changed['datasets'][0][key]=value
+        with pytest.raises(ValueError,match='catalogue identity'):
+            validate_manifest(changed)
+
+
+def test_seed_dry_run_is_read_only_and_respects_exclusions(tmp_path,capsys):
+    from forge.cli import main
+    from forge.queue import plan_jobs
+    manifest=json.loads(json.dumps(MANIFEST))
+    manifest['datasets'].append({'catalogue_id':'dev.synthetic.002','generator':'sklearn_make_classification',
+                                 'generator_seed':102,'rows':130,'features':6,'role':'development'})
+    path=tmp_path/'manifest.json';path.write_text(json.dumps(manifest))
+    workspace=tmp_path/'not-created'
+    assert main(['enqueue','--workspace',str(workspace),'--manifest',str(path),'--budget','12',
+                 '--seeds','2','--exclude-catalogue-id','dev.synthetic.002','--dry-run'])==0
+    result=json.loads(capsys.readouterr().out)
+    assert result['dry_run'] and result['planned_jobs']==2 and result['catalogue_ids']==['dev.synthetic.001']
+    assert result['total_declared_search_budget_s']==24 and not workspace.exists()
+    assert len(plan_jobs(manifest,budget=12,max_datasets=1))==1
+    with pytest.raises(ValueError,match='Unknown excluded'):
+        plan_jobs(manifest,budget=12,excluded=['unknown'])
+
+
+@pytest.mark.parametrize('tamper,reason',[('environment','environment_changed'),('source','source_changed'),('job','invalid_spec')])
+def test_queue_rejects_changed_context_or_tampered_job(tmp_path,monkeypatch,tamper,reason):
+    import forge.queue as module
+    q=Queue(tmp_path/'forge');q.enqueue(MANIFEST,budget=12)
+    if tamper=='environment':
+        monkeypatch.setattr(module,'job_environment_identity',lambda:('0'*64,'1'*64))
+    elif tamper=='source':
+        monkeypatch.setattr(module,'source_digest',lambda:'0'*64)
+    else:
+        row=q.db.execute('select job_id,spec_json from jobs').fetchone();spec=json.loads(row['spec_json'])
+        spec['seed']+=1
+        with q.db:q.db.execute('update jobs set spec_json=? where job_id=?',(json.dumps(spec),row['job_id']))
+    result=q.run(max_hours=.01,max_jobs=1)
+    assert result['counts']=={'failed':1} and result['jobs'][0]['reason']==reason
+    assert not (q.root/'runs').exists()
+    q.close()
+
+
+def test_worker_rejects_invalid_catalogue_job_before_creating_experience(tmp_path,monkeypatch):
+    import sys
+    from forge.queue import plan_jobs
+    from forge.worker import main
+    spec=plan_jobs(MANIFEST,budget=12)[0][1];spec['dataset']['generator_seed']=102
+    job=tmp_path/'job.json';job.write_text(json.dumps(spec))
+    destination=tmp_path/'output';destination.mkdir()
+    monkeypatch.setattr(sys,'argv',['forge.worker','--job',str(job),'--out',str(destination)])
+    with pytest.raises(ValueError,match='catalogue identity'):main()
+    assert not (destination/'experience.sqlite3').exists()
+
+
+def test_worker_rejects_job_identity_change_before_training(tmp_path,monkeypatch):
+    import sys
+    from forge.queue import plan_jobs
+    from forge.worker import main
+    spec=plan_jobs(MANIFEST,budget=12)[0][1]
+    job=tmp_path/'job.json';job.write_text(json.dumps(spec))
+    destination=tmp_path/'output';destination.mkdir()
+    monkeypatch.setattr(sys,'argv',['forge.worker','--job',str(job),'--out',str(destination),'--job-id','0'*64])
+    with pytest.raises(ValueError,match='changed after it was queued'):main()
+    assert not (destination/'experience.sqlite3').exists()
+
+
+def test_seed_receipt_must_match_frozen_job_and_approved_content():
+    import copy
+    from forge.queue import plan_jobs,validate_receipt
+    from paretosignal.collective.public_data import approved_fingerprints
+    job_id,spec=plan_jobs(MANIFEST,budget=12)[0]
+    receipt={'job_type':'synthetic_development','job_id':job_id,'catalogue_id':spec['dataset']['catalogue_id'],
+        'seed':spec['seed'],'budget_s':spec['budget_s'],'source_digest':spec['source_digest'],
+        'environment_digest':spec['environment_digest'],'registry_digest':spec['registry_digest'],
+        'training_fingerprint':next(iter(approved_fingerprints('dev.synthetic.001'))),
+        'model_export_verified':True,'independent_test_used':False,'training_cv_accuracy':.8,
+        'search_elapsed_s':2.,'trials':3,'selected':'classification.tabular.raw.logistic'}
+    assert validate_receipt(receipt,spec,job_id)
+    for key,value in (('job_id','0'*64),('training_fingerprint','0'*64),('independent_test_used',True),
+                      ('training_cv_accuracy',float('nan')),('trials',8)):
+        altered=copy.deepcopy(receipt);altered[key]=value
+        with pytest.raises(ValueError):validate_receipt(altered,spec,job_id)
+
+
+def test_real_seed_job_records_approved_train_only_evidence(tmp_path):
+    import sqlite3
+    from paretosignal.collective.public_data import approved_fingerprints
+    q=Queue(tmp_path/'forge');assert q.enqueue(MANIFEST,budget=12)==1
+    result=q.run(max_hours=.03,max_jobs=1)
+    assert result['counts']=={'succeeded':1},result
+    row=result['jobs'][0];folder=q.root/'runs'/row['job_id']/'attempt-1'
+    receipt=json.loads((folder/'receipt.json').read_text())
+    assert receipt['training_fingerprint'] in approved_fingerprints('dev.synthetic.001')
+    assert receipt['model_export_verified'] and receipt['independent_test_used'] is False
+    assert len(receipt['source_digest'])==len(receipt['environment_digest'])==len(receipt['registry_digest'])==64
+    with sqlite3.connect(folder/'experience.sqlite3') as db:
+        evidence={row[0] for row in db.execute('select distinct evidence_kind from trials')}
+        assert evidence and evidence <= {'full_training_cv','not_evaluated','screening_cv','resource_only'}
+        assert db.execute("select count(*) from runs where status='complete'").fetchone()[0]==1
+    q.close()
+
+
 def test_recover_never_closes_live_other_owner(tmp_path,monkeypatch):
     import forge.queue as module
     q=Queue(tmp_path/'forge');q.enqueue(MANIFEST,budget=12)

@@ -2,7 +2,7 @@
 from __future__ import annotations
 import argparse,json,os,hashlib
 from pathlib import Path
-from .queue import Queue,validate_manifest
+from .queue import Queue,validate_manifest,plan_jobs
 from paretosignal.cortex.empirical import fit
 from paretosignal.collective.contracts import encode
 
@@ -11,7 +11,10 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     for name in ('init','enqueue','run','status'):
         q=sub.add_parser(name);q.add_argument('--workspace',required=True,type=Path)
-        if name=='enqueue':q.add_argument('--manifest',required=True,type=Path);q.add_argument('--budget',type=float,default=20);q.add_argument('--seeds',type=int,default=1);q.add_argument('--threads',type=int,default=1)
+        if name=='enqueue':
+            q.add_argument('--manifest',required=True,type=Path);q.add_argument('--budget',type=float,default=20);q.add_argument('--seeds',type=int,default=1);q.add_argument('--threads',type=int,default=1)
+            q.add_argument('--max-datasets',type=int);q.add_argument('--exclude-catalogue-id',action='append',default=[])
+            q.add_argument('--dry-run',action='store_true',help='Validate and preview without creating or changing a workspace')
         if name=='run':q.add_argument('--max-hours',type=float,required=True);q.add_argument('--max-jobs',type=int,default=20);q.add_argument('--resume',action='store_true')
     valid=sub.add_parser('validate-manifest');valid.add_argument('--manifest',required=True,type=Path)
     snapshot=sub.add_parser('snapshot');snapshot.add_argument('--endpoint',required=True);snapshot.add_argument('--out',required=True,type=Path);snapshot.add_argument('--allow-loopback-http',action='store_true')
@@ -111,11 +114,19 @@ def main(argv=None):
             if reader:reader.assert_current(snapshot)
             args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_bytes(encode({'format':1,'snapshot_sha256':hashlib.sha256(raw).hexdigest(),'exclusions':args.exclude_catalogue_id,'include_private':args.include_private_reviewed,'policy':policy}))
             result={'candidate':str(args.out),'source_counts':policy['source_counts'],'snapshot_sha256':hashlib.sha256(raw).hexdigest(),'release_approved':False,'privacy_epoch_verified':bool(reader)}
+        elif args.command=='enqueue' and args.dry_run:
+            jobs=plan_jobs(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads,
+                           max_datasets=args.max_datasets,excluded=args.exclude_catalogue_id)
+            result={'dry_run':True,'planned_jobs':len(jobs),'catalogue_ids':list(dict.fromkeys(spec['dataset']['catalogue_id'] for _,spec in jobs)),
+                    'total_declared_search_budget_s':sum(spec['budget_s'] for _,spec in jobs),
+                    'source_digest':jobs[0][1]['source_digest'] if jobs else None,
+                    'environment_digest':jobs[0][1]['environment_digest'] if jobs else None,
+                    'note':'Training, worker startup, cleanup and model saving can exceed the sum of search budgets.'}
         else:
             q=Queue(args.workspace)
             try:
                 if args.command=='init':result={'workspace':str(q.root),'status':'initialized'}
-                elif args.command=='enqueue':result={'new_jobs':q.enqueue(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads)}
+                elif args.command=='enqueue':result={'new_jobs':q.enqueue(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_catalogue_id)}
                 elif args.command=='run':result=q.run(max_hours=args.max_hours,resume=args.resume,max_jobs=args.max_jobs)
                 else:result=q.status()
             finally:q.close()
