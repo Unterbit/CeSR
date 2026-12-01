@@ -11,6 +11,7 @@
     "classification.tabular.raw.decision_tree"
   ],
   "weight_selection": "inner_oof_only",
+  "recipe_policy_sha256": "77da1915feac32414dc58d25babd3c0325101ce3833f9653fa0975743004aa1c",
   "recorded_evidence_audit": {
     "status": "verified",
     "scope": "Recorded split membership, fit counts, option ranking and score aggregation; model predictions and fits were not independently recomputed."
@@ -36,10 +37,26 @@
   ],
   "inner_member_fits": 18,
   "outer_member_refits": 6,
+  "full_train_refit": {
+    "weights": [
+      0.75,
+      0.25
+    ],
+    "inner_member_fits": 6,
+    "full_member_refits": 2,
+    "export_verified": true,
+    "reloaded_predictions": 120,
+    "recorded_evidence_audit": {
+      "status": "verified",
+      "scope": "Recorded TRAIN membership, fit counts and option ranking; model predictions and fits were not independently recomputed."
+    },
+    "elapsed_s": 0.1720000000204891,
+    "peak_rss_mb": 164.61328125
+  },
   "mean_fold_score": 0.7999999999999999,
-  "elapsed_s": 2.4370000001508743,
-  "peak_rss_mb": 164.1953125,
+  "elapsed_s": 1.702999999979511,
+  "peak_rss_mb": 164.4140625,
   "threads": 1,
   "timeout_s": 45,
-  "limitation": "Frozen-recipe training-only confirmation; no comparison, independent test or delivery integration."
+  "limitation": "Frozen-recipe training-only confirmation and isolated refit; no comparison, independent test or search integration."
 }

@@ -6,6 +6,8 @@ uses outer-validation labels to select the blend for that fold.
 from __future__ import annotations
 
 from itertools import combinations
+import hashlib
+import json
 
 import numpy as np
 
@@ -28,6 +30,68 @@ def _weight_options(count):
     return options
 
 
+def _policy_digest(request, data):
+    """Bind recorded evidence to the frozen recipes and scoring protocol."""
+    policy = {'version':1, 'members':request['members'], 'seed':request.get('seed',42),
+              'inner_folds':request.get('inner_folds',3), 'gap':request.get('gap',0),
+              'task':data['task'], 'metric':data['metric'], 'split':data['split'],
+              'n_classes':data.get('n_classes'), 'positive_index':data.get('positive_index',1)}
+    encoded=json.dumps(policy,sort_keys=True,separators=(',',':'),allow_nan=False).encode('utf-8')
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _fit_training_weights(X, y, members, specs, *, task, metric, split, groups, times, gap,
+                          folds, seed, model_seed, n_classes, positive, connection, outer_index):
+    """Fit the blend on OOF predictions made entirely within the supplied data."""
+    from .data import profile_data
+    from .metrics import loss_from_score, prediction_outputs, score_predictions
+    from .registry import build_pipeline
+    from .validation import make_splits, take_rows
+    inner, manifest = make_splits(y, task, folds=folds, seed=seed, split=split,
+                                  groups=groups, times=times, gap=gap)
+    if task == 'classification' and not np.array_equal(np.unique(y), np.arange(n_classes)):
+        raise ValueError('Every encoded class must be present in training.')
+    profiles = []
+    for train, _ in inner:
+        profile = profile_data(take_rows(X, train), y[train], task, specs[0].input_kind)
+        profile['split'] = split
+        profiles.append(profile)
+    predictions = []
+    for member_index, (member, spec) in enumerate(zip(members, specs)):
+        shape = (len(y), n_classes) if task == 'classification' else (len(y),)
+        oof = np.full(shape, np.nan)
+        for fold, (train, valid) in enumerate(inner):
+            connection.send({'event':'inner_fit', 'outer_fold':outer_index, 'member':member_index, 'fold':fold})
+            model = build_pipeline(spec, member.get('params', {}), profile=profiles[fold],
+                seed=int(member.get('seed', model_seed)), resource=1.0, cache_dir=None, split=split)
+            model.fit(take_rows(X, train), y[train])
+            pred, proba, _ = prediction_outputs(model, take_rows(X, valid), task=task, n_classes=n_classes)
+            if task == 'classification' and proba is None:
+                raise ValueError('Each classification ensemble member must provide probabilities.')
+            oof[valid] = proba if task == 'classification' else pred
+        predictions.append(oof)
+    options, best, evidence = _weight_options(len(members)), None, []
+    for weights in options:
+        blend = np.average(predictions, axis=0, weights=weights)
+        scores = []
+        for _, valid in inner:
+            values = blend[valid]
+            if not np.isfinite(values).all():
+                raise ValueError('Incomplete inner OOF evidence cannot select ensemble weights.')
+            pred = np.argmax(values, axis=1) if task == 'classification' else values
+            score = score_predictions(y[valid], pred, metric,
+                proba=values if task == 'classification' else None, positive_index=positive)
+            if not np.isfinite(score):
+                raise ValueError('Inner ensemble score must be finite.')
+            scores.append(score)
+        key = (loss_from_score(float(np.mean(scores)), metric), int(np.count_nonzero(weights)))
+        evidence.append({'weights':weights.tolist(), 'fold_scores':list(map(float, scores))})
+        if best is None or key < best[0]:
+            best = (key, weights, scores)
+    return {'pairs':inner, 'manifest':manifest, 'weights':best[1], 'fold_scores':best[2],
+            'weight_evidence':evidence, 'weight_configurations_evaluated':len(options)}
+
+
 def confirm_frozen_ensemble(request, data, connection):
     """Fit weights on inner OOF only, then score the untouched outer fold.
 
@@ -37,13 +101,14 @@ def confirm_frozen_ensemble(request, data, connection):
     """
     from .contracts import PipelineSpec
     from .data import profile_data
-    from .metrics import loss_from_score, prediction_outputs, score_predictions
+    from .metrics import prediction_outputs, score_predictions
     from .registry import build_pipeline
-    from .validation import make_splits, take_rows
+    from .validation import take_rows
 
     members = request['members']
     if not isinstance(members, list) or not 2 <= len(members) <= 4:
         raise ValueError('A frozen ensemble needs two to four member recipes.')
+    policy_digest = _policy_digest(request,data)
     specs = [PipelineSpec(**member['spec']) for member in members]
     task, metric = data['task'], data['metric']
     if task not in {'classification', 'regression'} or any(spec.task != task for spec in specs):
@@ -96,52 +161,12 @@ def confirm_frozen_ensemble(request, data, connection):
         train_X, train_y = take_rows(X, train), y[train]
         train_groups = None if groups is None else groups[train]
         train_times = None if times is None else times[train]
-        inner, manifest = make_splits(train_y, task, folds=inner_folds, seed=seed + outer_index,
-            split=split, groups=train_groups, times=train_times, gap=gap)
-        if task == 'classification' and not np.array_equal(np.unique(train_y), np.arange(n_classes)):
-            raise ValueError('Every encoded class must be present in outer training.')
         profile = profile_data(train_X, train_y, task, input_kind)
         profile['split'] = split
-        inner_profiles = []
-        for inner_train, _ in inner:
-            inner_profile = profile_data(take_rows(train_X, inner_train), train_y[inner_train], task, input_kind)
-            inner_profile['split'] = split
-            inner_profiles.append(inner_profile)
-        predictions = []
-        for member_index, (member, spec) in enumerate(zip(members, specs)):
-            shape = (len(train), n_classes) if task == 'classification' else (len(train),)
-            oof = np.full(shape, np.nan)
-            for fold, (inner_train, inner_valid) in enumerate(inner):
-                connection.send({'event':'inner_fit', 'outer_fold':outer_index, 'member':member_index, 'fold':fold})
-                model = build_pipeline(spec, member.get('params', {}), profile=inner_profiles[fold],
-                    seed=int(member.get('seed', seed)), resource=1.0, cache_dir=None, split=split)
-                model.fit(take_rows(train_X, inner_train), train_y[inner_train])
-                pred, proba, _ = prediction_outputs(model, take_rows(train_X, inner_valid), task=task, n_classes=n_classes)
-                if task == 'classification' and proba is None:
-                    raise ValueError('Each classification ensemble member must provide probabilities.')
-                oof[inner_valid] = proba if task == 'classification' else pred
-            predictions.append(oof)
-        options = _weight_options(len(members))
-        best = None
-        weight_evidence = []
-        for weights in options:
-            blend = np.average(predictions, axis=0, weights=weights)
-            scores = []
-            for _, inner_valid in inner:
-                values = blend[inner_valid]
-                if not np.isfinite(values).all():
-                    raise ValueError('Incomplete inner OOF evidence cannot select ensemble weights.')
-                pred = np.argmax(values, axis=1) if task == 'classification' else values
-                score = score_predictions(train_y[inner_valid], pred, metric,
-                    proba=values if task == 'classification' else None, positive_index=positive)
-                if not np.isfinite(score):
-                    raise ValueError('Inner ensemble score must be finite.')
-                scores.append(score)
-            key = (loss_from_score(float(np.mean(scores)), metric), int(np.count_nonzero(weights)))
-            weight_evidence.append({'weights':weights.tolist(), 'fold_scores':list(map(float, scores))})
-            if best is None or key < best[0]:
-                best = (key, weights, scores)
-        weights = best[1]
+        fitted = _fit_training_weights(train_X, train_y, members, specs, task=task, metric=metric, split=split,
+            groups=train_groups, times=train_times, gap=gap, folds=inner_folds, seed=seed + outer_index,
+            model_seed=seed, n_classes=n_classes, positive=positive, connection=connection, outer_index=outer_index)
+        inner, manifest, weights = fitted['pairs'], fitted['manifest'], fitted['weights']
         outer_predictions = []
         for member_index, (member, spec) in enumerate(zip(members, specs)):
             if weights[member_index] == 0:
@@ -162,9 +187,9 @@ def confirm_frozen_ensemble(request, data, connection):
         if not np.isfinite(score):
             raise ValueError('Outer ensemble score must be finite.')
         output.append({'fold':outer_index, 'score':float(score), 'weights':weights.tolist(),
-            'inner_fold_scores':list(map(float, best[2])), 'inner_folds':manifest['folds'],
-            'weight_evidence':weight_evidence,
-            'weight_configurations_evaluated':len(options),
+            'inner_fold_scores':list(map(float, fitted['fold_scores'])), 'inner_folds':manifest['folds'],
+            'weight_evidence':fitted['weight_evidence'],
+            'weight_configurations_evaluated':fitted['weight_configurations_evaluated'],
             'inner_member_fits':len(members) * len(inner), 'outer_member_refits':len(outer_predictions),
             'inner_oof_rows':len({int(row) for _, indices in inner for row in indices}),
             'outer_train':train.tolist(), 'outer_validation':valid.tolist(),
@@ -173,7 +198,116 @@ def confirm_frozen_ensemble(request, data, connection):
         connection.send({'event':'fold','fold':outer_index,'score':float(score)})
     return {'status':'complete','score':float(np.mean([row['score'] for row in output])),
             'folds':output,'weight_selection':'inner_oof_only',
+            'recipe_policy_sha256':policy_digest,
             'note':'Frozen recipes; training-only nested confirmation, not independent test evidence.'}
+
+
+def refit_frozen_ensemble(request, data, connection):
+    """Fit frozen ensemble weights on all TRAIN OOF, refit and verify export.
+
+    This primitive does not select the ensemble or compare it with other models.
+    The output score is the same OOF evidence used to fit the weights, not a
+    confirmation score or independent performance estimate.
+    """
+    from .contracts import PipelineSpec
+    from .data import profile_data
+    from .ensembles import WeightedEnsemble
+    from .registry import build_pipeline
+    from .worker import _save_model
+    members = request['members']
+    if not isinstance(members,list) or not 2 <= len(members) <= 4:
+        raise ValueError('A frozen ensemble needs two to four member recipes.')
+    policy_digest = _policy_digest(request,data)
+    specs = [PipelineSpec(**member['spec']) for member in members]
+    task, metric, split = data['task'], data['metric'], data['split']
+    if (task not in {'classification','regression'} or any(spec.task != task for spec in specs)
+            or any(spec.input_kind != specs[0].input_kind for spec in specs)):
+        raise ValueError('Ensemble member tasks and input kinds must match.')
+    if split not in {'iid','group','time'}:
+        raise ValueError('An explicit IID, group, or time split is required.')
+    X,y = data['X'],np.asarray(data['y'])
+    groups = None if data.get('groups') is None else np.asarray(data['groups'])
+    times = None if data.get('times') is None else np.asarray(data['times'])
+    if len(X) != len(y) or (groups is not None and len(groups) != len(y)) or (times is not None and len(times) != len(y)):
+        raise ValueError('Features, labels and split metadata must be aligned.')
+    if (split == 'group' and groups is None) or (split != 'group' and groups is not None):
+        raise ValueError('Group metadata must match the declared split.')
+    if split == 'time' and times is None:
+        raise ValueError('Chronological refitting requires timestamps.')
+    gap, folds = request.get('gap',0),request.get('inner_folds',3)
+    if isinstance(gap,bool) or not isinstance(gap,int) or gap < 0:
+        raise ValueError('Gap must be a nonnegative integer.')
+    if isinstance(folds,bool) or not isinstance(folds,int) or not 2 <= folds <= 5:
+        raise ValueError('Inner folds must be an integer from two to five.')
+    seed, n_classes, positive = int(request.get('seed',42)),data.get('n_classes'),data.get('positive_index',1)
+    if task == 'classification' and (isinstance(n_classes,bool) or not isinstance(n_classes,int) or n_classes < 2):
+        raise ValueError('Classification requires an encoded class count.')
+    fitted = _fit_training_weights(X,y,members,specs,task=task,metric=metric,split=split,groups=groups,times=times,
+        gap=gap,folds=folds,seed=seed,model_seed=seed,n_classes=n_classes,positive=positive,
+        connection=connection,outer_index=None)
+    weights = fitted['weights']
+    profile = profile_data(X,y,task,specs[0].input_kind);profile['split']=split
+    models, model_weights = [],[]
+    for index,(member,spec) in enumerate(zip(members,specs)):
+        if weights[index] == 0:
+            continue
+        connection.send({'event':'refit','member':index})
+        model = build_pipeline(spec,member.get('params',{}),profile=profile,
+            seed=int(member.get('seed',seed)),resource=1.0,cache_dir=None,split=split)
+        model.fit(X,y)
+        models.append(model);model_weights.append(float(weights[index]))
+    ensemble = WeightedEnsemble(models,task,n_classes,model_weights)
+    connection.send({'event':'export'})
+    saved = _save_model(ensemble,X,request['model_path'])
+    return {'status':'complete',**saved,'weights':weights.tolist(), 'recipe_policy_sha256':policy_digest,
+        'inner_folds':fitted['manifest']['folds'],'inner_membership':fitted['manifest']['membership'],
+        'weight_evidence':fitted['weight_evidence'],'weight_configurations_evaluated':fitted['weight_configurations_evaluated'],
+        'inner_member_fits':len(members)*len(fitted['pairs']),'full_member_refits':len(models),
+        'inner_oof_rows':len({int(index) for _,indices in fitted['pairs'] for index in indices}),
+        'weight_selection':'training_oof_only','weight_fit_fold_scores':list(map(float,fitted['fold_scores'])),
+        'note':'Weights were fitted to these training OOF scores; they are not confirmation or independent test scores.'}
+
+
+def audit_refit_evidence(result, request, data):
+    """Recompute the recorded TRAIN split and blend choice, without loading a model."""
+    from .metrics import loss_from_score
+    from .validation import make_splits
+    try:
+        if (result.get('status') != 'complete' or result.get('export_verified') is not True
+                or result.get('weight_selection') != 'training_oof_only'):
+            raise ValueError('Refit or export did not complete.')
+        if result.get('recipe_policy_sha256') != _policy_digest(request,data):
+            raise ValueError('Frozen recipes or scoring policy do not match the refit evidence.')
+        y=np.asarray(data['y']);split,task,metric=data['split'],data['task'],data['metric']
+        groups=None if data.get('groups') is None else np.asarray(data['groups'])
+        times=None if data.get('times') is None else np.asarray(data['times'])
+        if split not in {'iid','group','time'} or (split=='group') != (groups is not None) or (split=='time' and times is None):
+            raise ValueError('Split metadata do not match the declared policy.')
+        members=request['members']
+        if not isinstance(members,list) or not 2 <= len(members) <= 4:
+            raise ValueError('Ensemble member count is invalid.')
+        pairs,manifest=make_splits(y,task,folds=request.get('inner_folds',3),seed=int(request.get('seed',42)),
+            split=split,groups=groups,times=times,gap=request.get('gap',0))
+        if (result['inner_membership'] != manifest['membership'] or result['inner_folds'] != len(pairs)
+                or result['inner_member_fits'] != len(members)*len(pairs)
+                or result['inner_oof_rows'] != len({int(index) for _,indices in pairs for index in indices})):
+            raise ValueError('Recorded training folds or fit accounting do not match the protocol.')
+        options=_weight_options(len(members));evidence=result['weight_evidence']
+        if len(evidence) != len(options) or result['weight_configurations_evaluated'] != len(options):
+            raise ValueError('Weight option count is invalid.')
+        ranked=[]
+        for option,record in zip(options,evidence):
+            scores=np.asarray(record['fold_scores'],dtype=float)
+            if record['weights'] != option.tolist() or scores.shape != (len(pairs),) or not np.isfinite(scores).all():
+                raise ValueError('Weight option evidence is invalid.')
+            ranked.append((loss_from_score(float(scores.mean()),metric),int(np.count_nonzero(option))))
+        winner=min(range(len(options)),key=lambda index:ranked[index])
+        if (result['weights'] != options[winner].tolist() or result['weight_fit_fold_scores'] != evidence[winner]['fold_scores']
+                or result['full_member_refits'] != int(np.count_nonzero(options[winner]))):
+            raise ValueError('Recorded weights do not follow the declared training-OOF rule.')
+        return {'status':'verified','scope':'Recorded TRAIN membership, fit counts and option ranking; model predictions and fits were not independently recomputed.'}
+    except (KeyError,TypeError,ValueError,OverflowError,IndexError) as exc:
+        return {'status':'failed','reason':str(exc)}
 
 
 def audit_nested_evidence(result, request, data):
@@ -188,6 +322,8 @@ def audit_nested_evidence(result, request, data):
     try:
         if result.get('status') != 'complete' or result.get('weight_selection') != 'inner_oof_only':
             raise ValueError('Nested confirmation did not complete.')
+        if result.get('recipe_policy_sha256') != _policy_digest(request,data):
+            raise ValueError('Frozen recipes or scoring policy do not match the confirmation evidence.')
         y = np.asarray(data['y']); n = len(y)
         groups = None if data.get('groups') is None else np.asarray(data['groups'])
         times = None if data.get('times') is None else np.asarray(data['times'])

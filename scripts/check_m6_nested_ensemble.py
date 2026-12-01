@@ -13,10 +13,11 @@ sys.path.insert(0, str(ROOT))
 
 def main():
     import joblib
+    import numpy as np
     from sklearn.datasets import make_classification
     from paretosignal.automl.registry import list_pipelines
     from paretosignal.automl.resources import BoundedWorker
-    from paretosignal.automl.nested_ensemble import audit_nested_evidence
+    from paretosignal.automl.nested_ensemble import audit_nested_evidence, audit_refit_evidence
     from paretosignal.automl.validation import make_splits
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -37,6 +38,22 @@ def main():
         joblib.dump(data,path)
         with BoundedWorker(path,memory_limit_mb=2048,threads=1) as worker:
             result=worker.run(request,timeout_s=45)
+            if result['status'] != 'complete':
+                raise RuntimeError('Nested ensemble check failed: '+str(result.get('error')))
+            refit_request={**request,'op':'refit_frozen_ensemble','model_path':str(Path(temp)/'ensemble.joblib')}
+            refit=worker.run(refit_request,timeout_s=45)
+        if refit['status'] != 'complete':
+            raise RuntimeError('Ensemble refit failed: '+str(refit.get('error')))
+        refit_audit=audit_refit_evidence(refit,refit_request,data)
+        if refit_audit['status'] != 'verified':
+            raise RuntimeError('Refit recorded evidence could not be verified: '+refit_audit['reason'])
+        if refit['recipe_policy_sha256'] != result['recipe_policy_sha256']:
+            raise RuntimeError('Confirmation and refit use different frozen recipes or policies.')
+        model=joblib.load(refit['model_path'])
+        predictions=model.predict(X)
+        probabilities=model.predict_proba(X)
+        if len(predictions) != len(y) or not np.allclose(probabilities.sum(axis=1),1):
+            raise RuntimeError('Reloaded ensemble did not produce valid predictions.')
     if result['status'] != 'complete':
         raise RuntimeError('Nested ensemble check failed: '+str(result.get('error')))
     audit=audit_nested_evidence(result,request,data)
@@ -45,14 +62,19 @@ def main():
     receipt={'kind':'synthetic_nested_ensemble_development','data':'generated classification training data; no held-out TEST',
              'rows':len(y),'seed':21,'metric':'accuracy','outer_folds':3,'inner_folds':3,
              'member_ids':ids,'weight_selection':result['weight_selection'],
+             'recipe_policy_sha256':result['recipe_policy_sha256'],
              'recorded_evidence_audit':audit,
              'fold_scores':[row['score'] for row in result['folds']],
              'fold_weights':[row['weights'] for row in result['folds']],
              'inner_member_fits':sum(row['inner_member_fits'] for row in result['folds']),
              'outer_member_refits':sum(row['outer_member_refits'] for row in result['folds']),
+             'full_train_refit':{'weights':refit['weights'],'inner_member_fits':refit['inner_member_fits'],
+                 'full_member_refits':refit['full_member_refits'],'export_verified':refit['export_verified'],
+                 'reloaded_predictions':len(predictions),'recorded_evidence_audit':refit_audit,
+                 'elapsed_s':refit['elapsed_s'],'peak_rss_mb':refit['peak_rss_mb']},
              'mean_fold_score':result['score'],'elapsed_s':result['elapsed_s'],
              'peak_rss_mb':result['peak_rss_mb'],'threads':1,'timeout_s':45,
-             'limitation':'Frozen-recipe training-only confirmation; no comparison, independent test or delivery integration.'}
+             'limitation':'Frozen-recipe training-only confirmation and isolated refit; no comparison, independent test or search integration.'}
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(receipt,indent=2))
 

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from sklearn.datasets import make_classification
 
-from paretosignal.automl.nested_ensemble import audit_nested_evidence, confirm_frozen_ensemble
+from paretosignal.automl.nested_ensemble import audit_nested_evidence, audit_refit_evidence, confirm_frozen_ensemble
 from paretosignal.automl.registry import list_pipelines
 from paretosignal.automl.resources import BoundedWorker
 
@@ -85,6 +85,8 @@ def test_audit_recomputes_membership_weights_and_score_aggregation():
     assert audit_nested_evidence(altered,configuration,data)['status']=='failed'
     altered=copy.deepcopy(result);altered['folds'][0]['inner_member_fits'] += 1
     assert audit_nested_evidence(altered,configuration,data)['status']=='failed'
+    altered=copy.deepcopy(configuration);altered['members'][0]['seed']+=1
+    assert audit_nested_evidence(result,altered,data)['status']=='failed'
 
 
 @pytest.mark.parametrize('split',['group','time'])
@@ -142,3 +144,56 @@ def test_bounded_worker_runs_real_nested_confirmation_and_reports_failures(tmp_p
         worker.close()
         assert worker.run(request('classification'),timeout_s=.01)['status']=='timeout'
         assert worker.process is None
+
+
+@pytest.mark.parametrize('task',['classification','regression'])
+def test_bounded_worker_refits_training_only_blend_and_verifies_export(tmp_path,task):
+    if task=='classification':
+        data=iid_fixture()
+    else:
+        rng=np.random.default_rng(11);X=rng.normal(size=(120,4));y=X[:,0]*2+rng.normal(size=120)*.1
+        data={'X':X,'y':y,'task':'regression','metric':'rmse','split':'group',
+              'groups':np.repeat(np.arange(30),4)}
+    path=tmp_path/'data.joblib';joblib.dump(data,path)
+    destination=tmp_path/'ensemble.joblib'
+    configuration=request(task,op='refit_frozen_ensemble',model_path=str(destination))
+    with BoundedWorker(path,memory_limit_mb=2048,threads=1) as worker:
+        result=worker.run(configuration,timeout_s=25)
+    assert result['status']=='complete',result
+    assert result['export_verified'] is True and result['weight_selection']=='training_oof_only'
+    assert result['inner_member_fits']==6 and result['full_member_refits']==2
+    assert 'not confirmation' in result['note'] and destination.exists()
+    assert audit_refit_evidence(result,configuration,data)['status']=='verified'
+    altered=copy.deepcopy(result);altered['inner_membership'][0]['train'].append(999)
+    assert audit_refit_evidence(altered,configuration,data)['status']=='failed'
+    altered=copy.deepcopy(result);altered['full_member_refits']+=1
+    assert audit_refit_evidence(altered,configuration,data)['status']=='failed'
+    altered=copy.deepcopy(configuration);altered['members'][0]['params']['changed']=True
+    assert audit_refit_evidence(result,altered,data)['status']=='failed'
+    model=joblib.load(destination)
+    assert len(model.predict(data['X']))==len(data['y'])
+    if task=='classification':
+        probabilities=model.predict_proba(data['X'])
+        assert probabilities.shape==(len(data['y']),2)
+        np.testing.assert_allclose(probabilities.sum(axis=1),1)
+    else:
+        groups=data['groups']
+        for fold in result['inner_membership']:
+            assert set(groups[fold['train']]).isdisjoint(groups[fold['validation']])
+
+
+def test_chronological_refit_preserves_gap_and_failure_has_no_export(tmp_path):
+    rng=np.random.default_rng(17);X=rng.normal(size=(120,4));y=X[:,0]+rng.normal(size=120)*.1
+    data={'X':X,'y':y,'task':'regression','metric':'rmse','split':'time','times':np.arange(120)}
+    path=tmp_path/'time.joblib';joblib.dump(data,path)
+    destination=tmp_path/'time-ensemble.joblib'
+    configuration=request('regression',op='refit_frozen_ensemble',model_path=str(destination),gap=2)
+    with BoundedWorker(path,memory_limit_mb=2048,threads=1) as worker:
+        invalid=worker.run({**configuration,'inner_folds':1},timeout_s=10)
+        assert invalid['status']=='failed' and not destination.exists()
+        result=worker.run(configuration,timeout_s=25)
+    assert result['status']=='complete' and result['export_verified'],result
+    assert audit_refit_evidence(result,configuration,data)['status']=='verified'
+    assert result['inner_oof_rows'] < len(y)
+    for fold in result['inner_membership']:
+        assert max(fold['train'])+2 < min(fold['validation'])
