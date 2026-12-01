@@ -1,0 +1,15 @@
+# M6 inactive runtime and completion diagnostic
+
+This offline research diagnostic reads a frozen local experience backup and extracts one latest compatible run per declared lineage. It uses only full-resource, three-fold training-worker observations with matching task, metric, split contract and environment. It excludes screens, ensembles, reuse, unavailable methods, failures other than timeouts, incomplete unverified successes, legacy data and any explicitly protected lineage or fingerprint. It never reads predictive scores or independent evaluation outcomes.
+
+For each leave-one-lineage-out fold, profile scaling, missing-value handling and candidate encodings are fit only on source lineages. A regularized candidate-conditioned model minimizes squared log-runtime error for completed fits and a one-sided lower-bound penalty for timeouts. For a timeout the conservative bound is the smaller of recorded elapsed time and allocated limit; it is not treated as an exact duration. Repeated observations share one total weight per lineage. A separate completion model uses observed complete/timeout status and allocated limit; when training contains only one class it returns a smoothed constant. Its probabilities are uncalibrated.
+
+The receipt reports held-out known-candidate coverage, completed-fit log-runtime error and a source-median baseline, timeout lower-bound violations, completion Brier score and a smoothed-frequency baseline. These are descriptive training-worker diagnostics: elapsed time includes worker and transport overhead, budgets and candidate coverage are selected by prior searches, and repeated runs are not independent. Source-median weighting can reflect unequal attempt counts. There is no survival distribution, calibrated uncertainty, OOD handling, saved model, policy activation or evidence of improved actual search. No number of development lineages alone would satisfy those gates.
+
+Run from the source root with a fresh local output directory:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/check_m6_cost_research.py --experience .local-validation/NEW_DEVELOPMENT_SNAPSHOT/experience.sqlite3 --out .local-validation/NEW_COST_RESEARCH --exclude-lineage uci.iris
+```
+
+On 2026-12-01 the three-family Forge snapshot produced three completed research folds with seven observed completed workers each and **zero timeouts**. The three log-runtime mean absolute errors were approximately 0.133, 0.125 and 0.108, compared with 0.147, 0.145 and 0.132 for the source-median baseline. Each completion fold used the same one-class constant as its frequency baseline. This tiny development cross-validation exercise cannot validate timeout handling, calibration, transfer, speed or a learned router. The sanitized receipt is `reports/collective_pilot/m6_cost_research_development.json`. Twelve tests passed across synthetic censored-objective, protected lineage, SQLite projection, snapshot, quality and public-data checks; the combined cost, quality, snapshot and experience-continuation regression returned 23 passed.

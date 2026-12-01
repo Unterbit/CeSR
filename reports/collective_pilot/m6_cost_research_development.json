@@ -1,0 +1,73 @@
+{
+  "activated": false,
+  "diagnostic_module_sha256": "9cb00c1c83a7f76f41e65a5d6d7f08a14b0bfa66d55c9e492cf1d02b3d95bd04",
+  "diagnostic_script_sha256": "3c770b3c9981b36b44ca804132a1cbe0deb829624ef9adcaedf2c6f7a8189ff0",
+  "environment_digest": "bb58d0e1cce8e0be6a97c78b9b8ca3b2dfcf09afb397dd0206c148fc621e1fd8",
+  "fold_status_counts": {
+    "complete": 3
+  },
+  "folds": [
+    {
+      "completed": 7,
+      "completion_baseline_brier": 0.06250000000000006,
+      "completion_brier": 0.06250000000000006,
+      "completion_model": "smoothed_constant_one_class",
+      "known": 7,
+      "lineage": "7a4a7d1bb4f93844c40136875b9ab80f7813cb762bb8580473f4ce9d9a3cfb13",
+      "mean_absolute_log_runtime_error": 0.1334769054561601,
+      "median_baseline_log_runtime_error": 0.14668380193063008,
+      "observed": 7,
+      "status": "complete",
+      "timeout_count": 0,
+      "timeout_lower_bound_violations": 0
+    },
+    {
+      "completed": 7,
+      "completion_baseline_brier": 0.06250000000000006,
+      "completion_brier": 0.06250000000000006,
+      "completion_model": "smoothed_constant_one_class",
+      "known": 7,
+      "lineage": "734417ffdca7332913b544331c1601f656bcaa541ba863f17d175cc16776ac97",
+      "mean_absolute_log_runtime_error": 0.12545796332000245,
+      "median_baseline_log_runtime_error": 0.14520391430253282,
+      "observed": 7,
+      "status": "complete",
+      "timeout_count": 0,
+      "timeout_lower_bound_violations": 0
+    },
+    {
+      "completed": 7,
+      "completion_baseline_brier": 0.06250000000000006,
+      "completion_brier": 0.06250000000000006,
+      "completion_model": "smoothed_constant_one_class",
+      "known": 7,
+      "lineage": "74b9ccf83e3ea0d3080adeeba6726ea52764584c280463e40284ec0f40eefcee",
+      "mean_absolute_log_runtime_error": 0.10842358187889488,
+      "median_baseline_log_runtime_error": 0.13225907759829308,
+      "observed": 7,
+      "status": "complete",
+      "timeout_count": 0,
+      "timeout_lower_bound_violations": 0
+    }
+  ],
+  "folds_per_source": 3,
+  "independent_test_used": false,
+  "kind": "research_only_runtime_completion",
+  "limitations": [
+    "Right-censored timeouts are lower bounds, not exact durations.",
+    "Completion probabilities are uncalibrated; one-class folds use a smoothed constant.",
+    "Recorded elapsed includes worker transport and cleanup; hardware and load vary.",
+    "Candidate coverage and time limits are selected by prior searches, not randomized.",
+    "No OOD fallback, calibrated uncertainty, saved model or activation is provided."
+  ],
+  "metric": "accuracy",
+  "observed_timeouts": 0,
+  "projection_sha256": "13f73c233e662d47b7b6daea6ef590990ade9586e145951e076f2186004155ea",
+  "protected_fingerprint_exclusions": 0,
+  "protected_lineage_exclusions": 0,
+  "registry_digest": "36d102d98deba72595edc591ae4122bbeb166dee1c214b6db3fc840396f83e01",
+  "snapshot_sha256": "ddadd67364de18160f151867ff24583eb1beb30efeb616d1e24adf2ca4ad0177",
+  "source_lineages": 3,
+  "split": "iid",
+  "task": "classification"
+}

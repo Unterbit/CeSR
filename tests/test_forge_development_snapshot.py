@@ -70,3 +70,26 @@ def test_snapshot_refuses_tampered_frozen_ledger(one_job,tmp_path):
     out=tmp_path/'rejected'
     with pytest.raises(ValueError,match='experience changed'):build_snapshot(root,out)
     assert not (out/'experience.sqlite3').exists()
+
+
+def test_cost_projection_uses_training_worker_evidence_and_exclusions(one_job,tmp_path):
+    from paretosignal.automl.meta_cost_research import project_costs
+    root,_=one_job;out=tmp_path/'output'
+    build_snapshot(root,out)
+    store=ExperienceStore(out/'experience.sqlite3',read_only=True)
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    try:
+        records=project_costs(store,task,folds=3,environment='environment')
+        assert len(records)==1 and records[0]['observations'][0]['status']=='complete'
+        assert project_costs(store,task,folds=3,environment='environment',excluded_lineages=['uci.iris'])==[]
+        assert project_costs(store,task,folds=2,environment='environment')==[]
+    finally:store.close()
+    store=ExperienceStore(out/'experience.sqlite3')
+    try:
+        with store.db:
+            store.db.execute("update trials set status='timeout',n_folds_completed=0,export_verified=0,score=NULL,loss=NULL,allocated_timeout_s=1,elapsed_s=1")
+        records=project_costs(store,task,folds=3,environment='environment')
+        assert records[0]['observations']==[{'id':'classification.tabular.raw.logistic','status':'timeout','elapsed_s':1.,'limit_s':1.}]
+        with store.db:store.db.execute("update trials set stage='screen'")
+        assert project_costs(store,task,folds=3,environment='environment')==[]
+    finally:store.close()
