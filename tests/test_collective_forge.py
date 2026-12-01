@@ -52,6 +52,12 @@ def test_openml_queue_dry_run_exclusions_and_deduplication(tmp_path,monkeypatch,
     assert main(args)==0 and json.loads(capsys.readouterr().out)['new_jobs']==0
     with pytest.raises(ValueError,match='Unknown excluded'):
         plan_openml_jobs(folder,budget=12,excluded=['unknown'])
+    with pytest.raises(ValueError,match='Unknown excluded'):
+        plan_openml_jobs(folder,budget=12,excluded=[[]])
+    selected,_=plan_openml_jobs(folder,budget=12,identifiers=[11,41],excluded=['uci.glass-identification'])
+    assert [job[1]['dataset']['openml_id'] for job in selected]==[11]
+    for invalid in ([11,11],[999],['11'],[[]]):
+        with pytest.raises(ValueError,match='reviewed OpenML'):plan_openml_jobs(folder,budget=12,identifiers=invalid)
 
 
 def test_openml_input_checks_bytes_and_schema(tmp_path,monkeypatch):

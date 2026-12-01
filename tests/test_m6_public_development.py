@@ -7,6 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from acquire_m6_openml import DATASETS, check_url
+from acquire_m6_openml_extension import DATASETS as EXTENSION_DATASETS
 from seed_m6_openml import checked_data
 from check_m6_openml_neighbors import paired_results
 
@@ -19,6 +20,14 @@ def test_openml_download_host_allowlist():
             check_url(url)
     assert len(DATASETS) <= 10
     assert len({item['lineage'] for item in DATASETS}) == len(DATASETS)
+
+
+def test_reviewed_extension_stays_within_approved_dataset_limit():
+    from forge.openml_seed import CATALOGUE,DEFAULT_IDS
+    ids=[item['id'] for item in DATASETS+EXTENSION_DATASETS]
+    assert len(ids)==len(set(ids))==8 and len(ids)<=10
+    assert set(ids)==set(CATALOGUE) and set(DEFAULT_IDS)=={61,187,1499}
+    assert all(CATALOGUE[item['id']]['lineage']==item['lineage'] for item in DATASETS+EXTENSION_DATASETS)
 
 
 def test_checked_data_rejects_changes_and_incorrect_schema(tmp_path):

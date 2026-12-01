@@ -66,15 +66,20 @@ def plan_jobs(manifest, *, budget, seeds=1, threads=1, max_datasets=None, exclud
     return jobs
 
 
-def plan_openml_jobs(data, *, budget, seeds=1, threads=1, max_datasets=None, excluded=()):
-    from .openml_seed import CATALOGUE, dataset_spec, read_checked, parse_checked
+def plan_openml_jobs(data, *, budget, seeds=1, threads=1, max_datasets=None, excluded=(), identifiers=None):
+    from .openml_seed import CATALOGUE, DEFAULT_IDS, dataset_spec, read_checked, parse_checked
     if type(seeds) is not int or not 1<=seeds<=10 or type(threads) is not int or not 1<=threads<=8 or type(budget) not in (int,float) or not 5<=budget<=3600:
         raise ValueError('Invalid job limits')
     if max_datasets is not None and (type(max_datasets) is not int or not 1<=max_datasets<=len(CATALOGUE)):
         raise ValueError('Invalid maximum dataset count')
-    if not isinstance(excluded,(list,tuple)) or any(item not in {v['lineage'] for v in CATALOGUE.values()} for item in excluded):
+    if not isinstance(excluded,(list,tuple)) or any(not isinstance(item,str) or item not in {v['lineage'] for v in CATALOGUE.values()} for item in excluded):
         raise ValueError('Unknown excluded development lineage')
-    identifiers=[key for key,value in CATALOGUE.items() if value['lineage'] not in excluded]
+    if identifiers is None:identifiers=list(DEFAULT_IDS)
+    if (not isinstance(identifiers,(list,tuple)) or not identifiers or
+            any(type(identifier) is not int or identifier not in CATALOGUE for identifier in identifiers) or
+            len(identifiers)!=len(set(identifiers))):
+        raise ValueError('Choose unique reviewed OpenML dataset IDs')
+    identifiers=[key for key in identifiers if CATALOGUE[key]['lineage'] not in excluded]
     if max_datasets is not None:identifiers=identifiers[:max_datasets]
     inputs={}
     for identifier in identifiers:
@@ -169,8 +174,8 @@ class Queue:
                 added+=cursor.rowcount
         return added
 
-    def enqueue_openml(self,data,*,budget,seeds=1,threads=1,max_datasets=None,excluded=()):
-        jobs,inputs=plan_openml_jobs(data,budget=budget,seeds=seeds,threads=threads,max_datasets=max_datasets,excluded=excluded)
+    def enqueue_openml(self,data,*,budget,seeds=1,threads=1,max_datasets=None,excluded=(),identifiers=None):
+        jobs,inputs=plan_openml_jobs(data,budget=budget,seeds=seeds,threads=threads,max_datasets=max_datasets,excluded=excluded,identifiers=identifiers)
         directory=self.root/'development-inputs'
         if directory.is_symlink():raise ValueError('Unsafe development input directory')
         directory.mkdir(mode=0o700,exist_ok=True)

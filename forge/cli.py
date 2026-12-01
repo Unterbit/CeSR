@@ -22,6 +22,7 @@ def main(argv=None):
     public.add_argument('--workspace',required=True,type=Path);public.add_argument('--data',required=True,type=Path)
     public.add_argument('--budget',type=float,default=20);public.add_argument('--seeds',type=int,default=1)
     public.add_argument('--threads',type=int,default=1);public.add_argument('--max-datasets',type=int)
+    public.add_argument('--openml-id',type=int,action='append',help='Reviewed dataset ID; repeat to select specific inputs')
     public.add_argument('--exclude-lineage',action='append',default=[]);public.add_argument('--dry-run',action='store_true')
     seed_snapshot=sub.add_parser('snapshot-development',help='Build a local ledger from verified public development jobs')
     seed_snapshot.add_argument('--workspace',required=True,type=Path);seed_snapshot.add_argument('--out',required=True,type=Path)
@@ -156,7 +157,7 @@ def main(argv=None):
             result={'candidate':str(args.out),'source_counts':policy['source_counts'],'snapshot_sha256':hashlib.sha256(raw).hexdigest(),'release_approved':False,'privacy_epoch_verified':bool(reader)}
         elif args.command=='enqueue-openml' and args.dry_run:
             jobs,_=plan_openml_jobs(args.data,budget=args.budget,seeds=args.seeds,threads=args.threads,
-                                     max_datasets=args.max_datasets,excluded=args.exclude_lineage)
+                                     max_datasets=args.max_datasets,excluded=args.exclude_lineage,identifiers=args.openml_id)
             result={'dry_run':True,'planned_jobs':len(jobs),'openml_ids':list(dict.fromkeys(spec['dataset']['openml_id'] for _,spec in jobs)),
                     'total_declared_search_budget_s':sum(spec['budget_s'] for _,spec in jobs),
                     'note':'Local development only; worker startup, cleanup and saving may add time.'}
@@ -173,7 +174,7 @@ def main(argv=None):
             try:
                 if args.command=='init':result={'workspace':str(q.root),'status':'initialized'}
                 elif args.command=='enqueue':result={'new_jobs':q.enqueue(json.loads(args.manifest.read_text()),budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_catalogue_id)}
-                elif args.command=='enqueue-openml':result={'new_jobs':q.enqueue_openml(args.data,budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_lineage)}
+                elif args.command=='enqueue-openml':result={'new_jobs':q.enqueue_openml(args.data,budget=args.budget,seeds=args.seeds,threads=args.threads,max_datasets=args.max_datasets,excluded=args.exclude_lineage,identifiers=args.openml_id)}
                 elif args.command=='run':result=q.run(max_hours=args.max_hours,resume=args.resume,max_jobs=args.max_jobs)
                 else:result=q.status()
             finally:q.close()

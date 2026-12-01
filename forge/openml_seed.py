@@ -14,7 +14,23 @@ CATALOGUE = {
     1499: {'sha256':'046bdfe0e5fd61facc8866ed04cece5720f23827290cb3a1461c53155e746847',
            'fingerprint':'1adfdbbe75991ec5cab368e5973a62c3aa1d3f938441b29481295fec4b78a31f',
            'lineage':'uci.wheat-seeds','target':'Class','rows':210,'features':7},
+    11: {'sha256':'87d3943cea423bb376be52b5dfec17f79c63108dddcf40e0a46e5ba7196a5c24',
+         'fingerprint':'225ea3c7ca97c3bab63126e8692f4cbc483cca3a989a39cdf7705f4f91739bb0',
+         'lineage':'uci.balance-scale','target':'class','rows':625,'features':4},
+    41: {'sha256':'1a25ef32fda9f5dac5b1e4222a4e7b3e76005d9785f3751e877ce900d84600b1',
+         'fingerprint':'ade30a6fded32a64aaa2762a143922ec63cf982a51558142afe158a3b8260a5b',
+         'lineage':'uci.glass-identification','target':'Type','rows':214,'features':9},
+    59: {'sha256':'bcbf8c656fe9a44a87df76003b9b2b6b36bfc52c01f0e316014cebbce9ccb701',
+         'fingerprint':'01fe0e25a2b72a757f58ad3ba062f000b91c8bfdce33ee55b187220eefe9a014',
+         'lineage':'uci.ionosphere','target':'class','rows':351,'features':34},
+    1462: {'sha256':'ba23e986caffafbdce29c651278bb0455cdae5c2274e86afe4716c47a4fb278d',
+           'fingerprint':'b96d2640c6873ee73ebaf06797970871d7741e8c591d48ae24dea38ec3f71124',
+           'lineage':'uci.banknote-authentication','target':'Class','rows':1372,'features':4},
+    1494: {'sha256':'959bdf9d436405525d63b01c85d8d5f6f9d5f8ff90f9b1d163ef8b5d7255722c',
+           'fingerprint':'efdca17aa0a8912db52c79904a9f2d2d906bf660f7f6e557c28daf816b88dd34',
+           'lineage':'uci.qsar-biodegradation','target':'Class','rows':1055,'features':41},
 }
+DEFAULT_IDS=(61,187,1499)
 MAX_BYTES = 1024 * 1024
 
 
