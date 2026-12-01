@@ -34,6 +34,9 @@ def worker_main(connection, dataset_path, threads):
                         result = {"status": "complete"}
                     elif request.get("op") == "ensemble":
                         result = _ensemble(request, data)
+                    elif request.get("op") == "confirm_frozen_ensemble":
+                        from .nested_ensemble import confirm_frozen_ensemble
+                        result = confirm_frozen_ensemble(request, data, connection)
                     elif request.get("op") == "verify_checkpoint":
                         # The parent authenticated the private receipt and bytes.
                         model = joblib.load(request["checkpoint_path"])

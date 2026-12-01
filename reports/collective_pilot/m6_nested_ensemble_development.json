@@ -1,0 +1,45 @@
+{
+  "kind": "synthetic_nested_ensemble_development",
+  "data": "generated classification training data; no held-out TEST",
+  "rows": 120,
+  "seed": 21,
+  "metric": "accuracy",
+  "outer_folds": 3,
+  "inner_folds": 3,
+  "member_ids": [
+    "classification.tabular.raw.logistic",
+    "classification.tabular.raw.decision_tree"
+  ],
+  "weight_selection": "inner_oof_only",
+  "recorded_evidence_audit": {
+    "status": "verified",
+    "scope": "Recorded split membership, fit counts, option ranking and score aggregation; model predictions and fits were not independently recomputed."
+  },
+  "fold_scores": [
+    0.875,
+    0.775,
+    0.75
+  ],
+  "fold_weights": [
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      0.75,
+      0.25
+    ]
+  ],
+  "inner_member_fits": 18,
+  "outer_member_refits": 6,
+  "mean_fold_score": 0.7999999999999999,
+  "elapsed_s": 2.4370000001508743,
+  "peak_rss_mb": 164.1953125,
+  "threads": 1,
+  "timeout_s": 45,
+  "limitation": "Frozen-recipe training-only confirmation; no comparison, independent test or delivery integration."
+}
