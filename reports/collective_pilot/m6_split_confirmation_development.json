@@ -1,0 +1,83 @@
+{
+  "scope": "synthetic development TRAIN-CV; no independent test; score protocols differ",
+  "matching": {
+    "budget_s": 35,
+    "max_trials": 10,
+    "folds": 3,
+    "seed": 42,
+    "threads": 1,
+    "repeats": 2
+  },
+  "runs": [
+    {
+      "dataset": "time_classification",
+      "mode": "off",
+      "selected": "classification.tabular.raw.lda",
+      "score": 0.6666666666666666,
+      "score_kind": "selection_cv",
+      "confirmation_status": "not_requested",
+      "protocols": [],
+      "trials": 9,
+      "fit_and_save_s": 7.327999999979511,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset": "time_classification",
+      "mode": "common_cv",
+      "selected": "classification.tabular.raw.logistic",
+      "score": 0.6749999999999999,
+      "score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "protocols": [
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 20
+        },
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 10
+        }
+      ],
+      "trials": 10,
+      "fit_and_save_s": 11.687000000150874,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset": "group_regression",
+      "mode": "off",
+      "selected": "regression.tabular.raw.huber",
+      "score": 0.3290580120046174,
+      "score_kind": "selection_cv",
+      "confirmation_status": "not_requested",
+      "protocols": [],
+      "trials": 9,
+      "fit_and_save_s": 7.547000000020489,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    },
+    {
+      "dataset": "group_regression",
+      "mode": "common_cv",
+      "selected": "regression.tabular.raw.huber",
+      "score": 0.3365137573553956,
+      "score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "protocols": [
+        {
+          "rule": "shuffled_groups",
+          "time_test_size": null
+        },
+        {
+          "rule": "shuffled_groups",
+          "time_test_size": null
+        }
+      ],
+      "trials": 10,
+      "fit_and_save_s": 10.5,
+      "reload_verified": true,
+      "test_data_used_for_selection": false
+    }
+  ]
+}

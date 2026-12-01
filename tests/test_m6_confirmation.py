@@ -35,9 +35,49 @@ def test_repeated_iid_protocol_and_group_time_boundaries():
             assert set(groups[train]).isdisjoint(set(groups[valid]))
     times=np.arange(len(y))
     _, time_discovery=make_splits(y,'classification',folds=3,seed=42,split='time',times=times,gap=2)
+    time=confirmation_protocol(y,'classification',split='time',folds=3,seed=42,repeats=2,times=times,gap=2,
+                               exclude_digests=[time_discovery['split_sha256']],exclude_memberships=[time_discovery['membership']])
+    assert len(time)==2 and [p['time_test_size'] for p in time]==[20,10]
+    for repeat in time:
+        assert repeat['rule']=='rolling_origin'
+        for train,valid in repeat['pairs']:
+            assert max(train)+2 < min(valid) and max(times[train]) < min(times[valid])
+    tiny_y=np.tile([0,1],4)
     with pytest.raises(ValueError,match='No valid confirmation'):
-        confirmation_protocol(y,'classification',split='time',folds=3,seed=42,repeats=2,times=times,gap=2,
-                              exclude_digests=[time_discovery['split_sha256']])
+        confirmation_protocol(tiny_y,'classification',split='time',folds=3,seed=42,repeats=2,times=np.arange(8))
+
+
+def test_group_regression_confirmation_shuffles_whole_groups():
+    y=np.linspace(-1,1,120);groups=np.repeat(np.arange(30),4)
+    _, discovery=make_splits(y,'regression',folds=3,seed=42,split='group',groups=groups)
+    protocols=confirmation_protocol(y,'regression',split='group',folds=3,seed=42,repeats=2,groups=groups,
+                                    exclude_digests=[discovery['split_sha256']],exclude_memberships=[discovery['membership']])
+    assert len(protocols)==2 and all(p['rule']=='shuffled_groups' for p in protocols)
+    assert len({p['split_sha256'] for p in protocols})==2
+    for p in protocols:
+        for train,valid in p['pairs']:
+            assert set(groups[train]).isdisjoint(set(groups[valid]))
+
+
+def test_time_confirmation_respects_equal_timestamps_and_rejects_missing_classes():
+    y=np.tile([0,1],60);times=np.repeat(np.arange(60),2)
+    protocols=confirmation_protocol(y,'classification',split='time',folds=3,seed=42,repeats=2,times=times,gap=1)
+    for p in protocols:
+        for train,valid in p['pairs']:
+            assert max(train)+1 < min(valid)
+            assert max(times[train]) < min(times[valid])
+    y=np.r_[np.zeros(90),np.ones(30)]
+    with pytest.raises(ValueError,match='No valid confirmation'):
+        confirmation_protocol(y,'classification',split='time',folds=3,seed=42,repeats=2,times=np.arange(120))
+
+
+def test_discovery_split_defaults_remain_unchanged():
+    y=np.linspace(-1,1,120);groups=np.repeat(np.arange(30),4)
+    _,before=make_splits(y,'regression',folds=3,seed=42,split='group',groups=groups)
+    confirmation_protocol(y,'regression',split='group',folds=3,seed=42,repeats=2,groups=groups,
+                          exclude_memberships=[before['membership']])
+    _,after=make_splits(y,'regression',folds=3,seed=42,split='group',groups=groups)
+    assert before['membership']==after['membership'] and before['split_sha256']==after['split_sha256']
 
 
 def test_reordered_folds_do_not_fabricate_a_new_protocol(monkeypatch):
@@ -101,6 +141,10 @@ def test_real_confirmation_selects_only_complete_common_cv(tmp_path):
     assert audit['selection']['confirmation_audit']['status']=='verified'
     assert audit['selection']['selection_policy_satisfied'] is True
     assert 'separate confirmation folds' in next(item['detail'] for item in audit['findings'] if item['code']=='independent_evaluation')
+    legacy=copy.deepcopy(report);legacy['confirmation'].pop('aggregation',None)
+    for protocol in legacy['confirmation']['protocols']:
+        protocol.pop('rule',None);protocol.pop('time_test_size',None)
+    assert summarize_run(legacy,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
     altered=copy.deepcopy(report);altered['confirmation']['attempts'][0]['fold_scores'][0] += .1
     tampered=summarize_run(altered,model.leaderboard_,model.routing_)
     assert tampered['selection']['confirmation_audit']['status']=='failed'
@@ -116,14 +160,67 @@ def test_real_confirmation_selects_only_complete_common_cv(tmp_path):
     np.testing.assert_array_equal(model.predict(X),load_bundle(saved).predict(X))
 
 
-def test_time_confirmation_uses_explicit_discovery_fallback():
+def test_time_confirmation_uses_distinct_rolling_blocks():
+    import copy
     from paretosignal.automl import AutoML, TaskSpec
     rng=np.random.default_rng(14);X=rng.normal(size=(120,5));y=np.tile([0,1],60)
     model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='time',gap=1),
                  confirmation_settings()).fit(X,y,times=np.arange(len(y)))
-    assert model.report_['confirmation']['status']=='fallback'
-    assert model.report_['validation_score_kind']=='selection_cv'
-    assert 'No valid confirmation split' in model.report_['confirmation']['reason']
+    assert model.report_['confirmation']['status']=='complete'
+    assert model.report_['validation_score_kind']=='confirmation_cv'
+    assert model.report_['confirmation']['aggregation']=='unweighted_mean_of_all_recorded_fold_scores'
+    for protocol in model.report_['confirmation']['protocols']:
+        assert protocol['rule']=='rolling_origin'
+        for fold in protocol['membership']:
+            assert max(fold['train'])+1 < min(fold['validation'])
+    from paretosignal.automl.audits import summarize_run
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    altered=copy.deepcopy(model.report_);altered['confirmation']['protocols'][0]['time_test_size'] += 1
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    altered=copy.deepcopy(model.report_);altered['confirmation']['aggregation']='weighted_by_rows'
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    import hashlib
+    altered=copy.deepcopy(model.report_);protocol=altered['confirmation']['protocols'][0]
+    protocol['membership'][0]['validation'].reverse()
+    digest=hashlib.sha256(repr(protocol['membership']).encode()).hexdigest();protocol['split_sha256']=digest
+    for attempt in altered['confirmation']['attempts']:
+        if attempt['repeat']==protocol['repeat']:attempt['split_sha256']=digest
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+
+
+def test_invalid_second_time_repeat_is_reported_as_reduced(monkeypatch):
+    from paretosignal.automl import AutoML, TaskSpec, confirmation
+    original=confirmation.make_splits
+    def skip_small_block(*args,**kwargs):
+        if kwargs.get('time_test_size') == 10:
+            raise ValueError('synthetic invalid second block')
+        return original(*args,**kwargs)
+    monkeypatch.setattr(confirmation,'make_splits',skip_small_block)
+    rng=np.random.default_rng(14);X=rng.normal(size=(120,5));y=np.tile([0,1],60)
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='time',gap=1),
+                 confirmation_settings()).fit(X,y,times=np.arange(len(y)))
+    report=model.report_['confirmation']
+    assert report['status']=='complete' and report['requested_repeats']==2 and report['effective_repeats']==1, report
+    assert report['repeat_reduction_reason']=='invalid_duplicate_or_discovery_identical_split'
+
+
+def test_group_regression_confirmation_runs_full_common_protocol():
+    import copy
+    from paretosignal.automl import AutoML, TaskSpec
+    rng=np.random.default_rng(31);X=rng.normal(size=(120,5));y=X[:,0]-.3*X[:,1]+rng.normal(scale=.1,size=120)
+    groups=np.repeat(np.arange(30),4)
+    ids=[f'regression.tabular.raw.{name}' for name in ('ridge','decision_tree','huber','elastic_net','bayesian_ridge')]
+    model=AutoML(TaskSpec(task='regression',input_kind='tabular',metric='rmse',split='group'),
+                 confirmation_settings(candidate_ids=ids)).fit(X,y,groups=groups)
+    assert model.report_['confirmation']['status']=='complete'
+    for protocol in model.report_['confirmation']['protocols']:
+        assert protocol['rule']=='shuffled_groups'
+        for fold in protocol['membership']:
+            assert set(groups[fold['train']]).isdisjoint(set(groups[fold['validation']]))
+    from paretosignal.automl.audits import summarize_run
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    altered=copy.deepcopy(model.report_);altered['confirmation']['protocols'][0]['rule']='seeded_folds'
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
 
 
 def test_group_confirmation_keeps_entities_disjoint():

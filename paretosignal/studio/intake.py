@@ -419,8 +419,10 @@ def inspect_plan(path, filename, goal, options):
     if settings.confirmation_mode == 'common_cv':
         confirmation_explanation = (f'Experimental confirmation requests up to {settings.confirmation_repeats} common-fold repeat(s) for frozen finalists. '
             'It uses training data, reserves budget, and falls back to discovery CV if incomplete. No ensemble or local experience is used.')
-        if spec.split == 'time' or (spec.split == 'group' and spec.task == 'regression'):
-            confirmation_explanation += ' This validation boundary currently cannot produce a distinct confirmation split, so discovery-CV fallback is expected.'
+        if spec.split == 'time':
+            confirmation_explanation += ' Confirmation uses distinct rolling time blocks and retains the declared gap; invalid blocks are skipped or fall back.'
+        elif spec.split == 'group' and spec.task == 'regression':
+            confirmation_explanation += ' Confirmation rearranges whole groups without mixing them across each fold; invalid partitions are skipped or fall back.'
         steps.insert(-1,{'title':'Confirm finalists','description':'Use common training folds; if any finalist is incomplete, fall back to discovery CV.'})
     payload = {"ready": not questions and data is not None and bool(available),
         "dataset": {"name": filename, "rows": len(frame), "columns": columns,

@@ -10,7 +10,8 @@ def take_rows(X, indices):
     return X.iloc[indices] if hasattr(X, "iloc") else np.asarray(X)[indices]
 
 
-def make_splits(y, task, *, folds=3, seed=42, split="iid", groups=None, times=None, gap=0):
+def make_splits(y, task, *, folds=3, seed=42, split="iid", groups=None, times=None, gap=0,
+                shuffle_regression_groups=False, time_test_size=None):
     y = np.asarray(y)
     n = len(y)
     if n < 8:
@@ -21,6 +22,10 @@ def make_splits(y, task, *, folds=3, seed=42, split="iid", groups=None, times=No
         split = "iid"
     if split not in {"iid", "group", "time"}:
         raise ValueError("Split must be iid, group, or time.")
+    if not isinstance(shuffle_regression_groups, bool) or (shuffle_regression_groups and (split != 'group' or task != 'regression')):
+        raise ValueError('Group shuffling is available only for grouped regression.')
+    if time_test_size is not None and (split != 'time' or isinstance(time_test_size,bool) or not isinstance(time_test_size,int) or time_test_size < 2):
+        raise ValueError('A chronological validation block must contain at least two rows.')
     if split == "time" and groups is not None:
         raise ValueError("Combined new-group and chronological prediction needs a dedicated split; choose one deployment question explicitly.")
     if split == "iid" and groups is not None:
@@ -43,14 +48,16 @@ def make_splits(y, task, *, folds=3, seed=42, split="iid", groups=None, times=No
     if effective != folds:
         warnings.append(f"Validation uses {effective} folds because the requested {folds} are unsupported by these labels/groups.")
     if split == "group":
-        splitter = StratifiedGroupKFold(n_splits=effective, shuffle=True, random_state=seed) if task == "classification" else GroupKFold(n_splits=effective)
+        splitter = (StratifiedGroupKFold(n_splits=effective, shuffle=True, random_state=seed) if task == "classification"
+                    else GroupKFold(n_splits=effective, shuffle=shuffle_regression_groups,
+                                    random_state=seed if shuffle_regression_groups else None))
         pairs = list(splitter.split(np.zeros((n, 1)), y, groups))
     elif split == "time":
         if times is not None:
             times = np.asarray(times)
             if np.any(times[1:] < times[:-1]):
                 raise ValueError("Chronological data must be sorted by prediction time.")
-        pairs = list(TimeSeriesSplit(n_splits=effective, gap=int(gap)).split(np.arange(n)))
+        pairs = list(TimeSeriesSplit(n_splits=effective, gap=int(gap), test_size=time_test_size).split(np.arange(n)))
         if times is not None:
             pairs = [(a[times[a] < times[b].min()], b) for a, b in pairs]
     else:

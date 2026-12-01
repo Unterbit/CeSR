@@ -87,3 +87,17 @@ def test_studio_runs_reviewed_confirmation_and_exports_reviewed_plan(tmp_path):
             reviewed=json.loads(bundle.read('training_plan.json'))
             assert reviewed['plan']['settings']['confirmation_mode']=='common_cv'
             assert reviewed['plan']['settings']['confirmation_repeats']==2
+
+
+def test_studio_explains_time_and_group_confirmation_boundaries(tmp_path):
+    with TestClient(create_app(tmp_path/'workspace')) as client:
+        timed=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(options(split='time',gap=1))})
+        assert timed.status_code==200,timed.text
+        assert 'rolling time blocks' in timed.json()['plan']['confirmation_explanation']
+        sample=client.get('/api/samples/groups').content
+        grouped_options=options(target='output',task='regression',metric='rmse',split='group',group_column='machine_id')
+        grouped=client.post('/api/inspect',files={'dataset':('groups.csv',sample)},
+            data={'goal':'Predict output for new machines','options':json.dumps(grouped_options)})
+        assert grouped.status_code==200,grouped.text
+        assert 'whole groups' in grouped.json()['plan']['confirmation_explanation']

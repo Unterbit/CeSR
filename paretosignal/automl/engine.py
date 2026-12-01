@@ -953,6 +953,7 @@ class AutoML:
                         confirmation_report = {'status':'fallback', 'reason':'insufficient_finalists_or_budget',
                             'attempts':[], 'candidates':[], 'protocols':[], 'fallback_policy':'full_discovery_cv',
                             'requested_repeats':self.settings.confirmation_repeats, 'effective_repeats':0,
+                            'aggregation':'unweighted_mean_of_all_recorded_fold_scores',
                             'note':'TRAIN-only confirmation; repeated folds are not independent test evidence. Per-repeat predictions are not retained.'}
                         remaining_slots = self.settings.max_trials - len(self.leaderboard_)
                         frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots))
@@ -963,10 +964,11 @@ class AutoML:
                                     groups=groups, times=times, gap=task.gap,
                                     exclude_digests=[split_report['split_sha256']], exclude_memberships=[split_report['membership']])
                                 confirmation_report['effective_repeats'] = len(protocols)
-                                confirmation_report['repeat_reduction_reason'] = ('duplicate_or_discovery_identical_split'
+                                confirmation_report['repeat_reduction_reason'] = ('invalid_duplicate_or_discovery_identical_split'
                                     if len(protocols) < self.settings.confirmation_repeats else None)
                                 confirmation_report['protocols'] = [
                                     {'repeat':p['repeat'], 'seed':p['seed'], 'split_sha256':p['split_sha256'],
+                                     'rule':p['rule'], 'time_test_size':p['time_test_size'],
                                      'folds':p['folds'], 'membership':[{'fold':i,'train':a.tolist(),'validation':b.tolist()}
                                          for i,(a,b) in enumerate(p['pairs'])]} for p in protocols]
                                 confirmation_report['frozen_trials'] = [item['row']['trial'] for item in frozen]

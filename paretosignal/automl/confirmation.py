@@ -15,11 +15,22 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
     """Create repeat-specific common folds, suppressing duplicate protocols."""
     protocols, seen = [], set(exclude_digests)
     seen_partitions = {partition_signature(membership) for membership in exclude_memberships}
+    default_time_block = len(y) // (folds + 1) if split == 'time' else None
+    time_stride = max(1, default_time_block // (repeats + 1)) if default_time_block is not None else None
     for repeat in range(repeats):
         repeat_seed = (seed + 1009 + repeat) % (2**32 - 1)
-        pairs, info = make_splits(y, task, folds=folds, seed=repeat_seed,
-                                  split=split,
-                                  groups=groups, times=times, gap=gap)
+        time_block = default_time_block - time_stride * (repeat + 1) if split == 'time' else None
+        if time_block is not None and time_block < 2:
+            continue
+        shuffled_groups = split == 'group' and task == 'regression'
+        try:
+            pairs, info = make_splits(y, task, folds=folds, seed=repeat_seed, split=split,
+                groups=groups, times=times, gap=gap, shuffle_regression_groups=shuffled_groups,
+                time_test_size=time_block)
+        except ValueError:
+            # Invalid class coverage or an unaffordable time/group partition is
+            # skipped, never repaired by weakening the validation boundary.
+            continue
         if info['folds'] != folds:
             raise ValueError('Confirmation could not retain the discovery fold count.')
         partition = partition_signature(info['membership'])
@@ -28,7 +39,9 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
         seen.add(info['split_sha256'])
         seen_partitions.add(partition)
         protocols.append({'repeat':len(protocols), 'seed':repeat_seed, 'pairs':pairs,
-                          'split_sha256':info['split_sha256'], 'folds':info['folds']})
+                          'split_sha256':info['split_sha256'], 'folds':info['folds'],
+                          'rule':'rolling_origin' if split == 'time' else 'shuffled_groups' if shuffled_groups else 'seeded_folds',
+                          'time_test_size':time_block})
     if not protocols:
         raise ValueError('No valid confirmation split was available.')
     return protocols

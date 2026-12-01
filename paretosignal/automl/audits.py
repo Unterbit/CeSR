@@ -118,6 +118,8 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         return {'status':'not_completed', 'reason':evidence.get('reason')}
     try:
         protocols = evidence['protocols']; ids = evidence['frozen_trials']
+        if evidence.get('aggregation') not in (None,'unweighted_mean_of_all_recorded_fold_scores'):
+            raise ValueError('Unsupported confirmation score aggregation.')
         if len(ids) < 2 or len(ids) != len(set(ids)) or not protocols:
             raise ValueError('Invalid frozen finalists or confirmation protocols.')
         by_trial = {row['trial']:row for row in eligible}
@@ -135,9 +137,30 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         for index, protocol in enumerate(protocols):
             if protocol['repeat'] != index or protocol['folds'] != len(protocol['membership']):
                 raise ValueError('Invalid repeat or fold count.')
+            strategy = validation.get('strategy')
+            expected_rule = ('rolling_origin' if strategy == 'time' else
+                             'shuffled_groups' if strategy == 'group' and report.get('task',{}).get('task') == 'regression' else 'seeded_folds')
+            if 'rule' in protocol and (protocol['rule'] != expected_rule or
+                    (strategy != 'time' and protocol.get('time_test_size') is not None)):
+                raise ValueError('Confirmation split-rule metadata do not match the task.')
             checked = audit_split_membership({'strategy':validation.get('strategy'), 'gap':validation.get('gap',0),
                 'split_sha256':protocol['split_sha256'], 'membership':protocol['membership']},
                 n_rows=report.get('profile',{}).get('n_rows'))
+            if validation.get('strategy') == 'time' and 'rule' in protocol:
+                block = protocol.get('time_test_size')
+                if (protocol['rule'] != 'rolling_origin' or isinstance(block,bool) or not isinstance(block,int) or block < 2 or
+                        any(len(fold.get('validation',[])) != block for fold in protocol['membership'])):
+                    raise ValueError('Chronological confirmation block metadata do not match its folds.')
+                rows = report.get('profile',{}).get('n_rows')
+                if isinstance(rows,bool) or not isinstance(rows,int) or rows < protocol['folds'] * block:
+                    raise ValueError('Chronological confirmation has an invalid row count.')
+                first = rows - protocol['folds'] * block
+                for fold_index, fold in enumerate(protocol['membership']):
+                    valid = fold.get('validation',[]); train = fold.get('train',[])
+                    if (fold.get('fold') != fold_index or
+                            any(value != first + fold_index * block + index for index,value in enumerate(valid)) or
+                            any(value != index for index,value in enumerate(train))):
+                        raise ValueError('Chronological confirmation is not the declared rolling-origin protocol.')
             partition = partition_signature(protocol['membership'])
             if checked['status'] != 'passed' or protocol['split_sha256'] in hashes or protocol['split_sha256'] == validation.get('split_sha256') or partition in partitions:
                 raise ValueError('Invalid, duplicate, or discovery-identical confirmation split.')
