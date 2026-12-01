@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import errno
 import hashlib
 import base64
 import io
@@ -49,7 +50,18 @@ def valid_id(value):
 
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    path=Path(path)
+    # Atomic replacement can briefly conflict with readers on Windows. Match
+    # the existing bounded writer retry; never mask other errors or invalid JSON.
+    for attempt in range(21):
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except PermissionError as exc:
+            code=getattr(exc,'winerror',None)
+            transient=code in (5,32,33) or (code is None and exc.errno in (errno.EACCES,errno.EPERM))
+            if os.name != 'nt' or not transient or attempt == 20:
+                raise
+            time.sleep(.05)
 
 
 def public_plan(plan):
@@ -153,8 +165,8 @@ class RunManager:
         if mode == "off" and (resume != "off" or meta_routing != "heuristic"):
             raise ValueError("Warm starts and neighbor routing require local experience.")
         if options.get('confirmation_mode', 'off') == 'common_cv':
-            if mode != 'off' and (retain_checkpoints or options.get('confirmation_ensemble',False)):
-                raise ValueError('For confirmation, use no checkpoints and no ensemble with local experience.')
+            if mode != 'off' and ((retain_checkpoints and resume != 'warm_start') or options.get('confirmation_ensemble',False)):
+                raise ValueError('For confirmation, checkpoint reuse requires Warm start and no ensemble.')
             if contribute_run:
                 raise ValueError('Experimental finalist confirmation cannot contribute local experience in this run.')
         plan = inspect_plan(folder / metadata["source"], metadata["filename"], goal, options)
@@ -227,6 +239,8 @@ class RunManager:
                     'Only discovery-CV observations are saved locally; confirmation scores and the selected incumbent are not recorded as experience.')
                 if resume == 'warm_start':
                     plan['plan']['confirmation_explanation'] += ' Prior recipes are re-evaluated; a revalidated incumbent is included when sufficient finalist slots remain.'
+                if retain_checkpoints:
+                    plan['plan']['confirmation_explanation'] += ' An authenticated compatible existing checkpoint may be reused; this confirmation run saves no new checkpoint.'
             plan['plan']['experience'] = {'mode':mode, 'resume_mode':resume, 'snapshot_sha256':snapshot_sha,
                 'datasets':counts['datasets'], 'configurations':counts['configurations'], 'trials':counts['trials'],
                 'meta_routing':meta_routing, 'lineage_known':bool(lineage), 'retain_checkpoints':retain_checkpoints,

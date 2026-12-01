@@ -82,6 +82,11 @@ def public_result(engine, run_id, audit):
         explanation = 'The prior model was restored from a verified private checkpoint after its recipe could not be revalidated. Its score is earlier training-CV selection evidence on the same task and folds.'
     if report.get("status") == "baseline_only":
         explanation = "The delivered model is the simple baseline. Review its selection details, completed alternatives, and failures to understand why a more capable candidate was not selected."
+    if any(row.get('selected') and row.get('stage')=='incumbent_reuse' for row in rows):
+        explanation = (f"{selected['name']} was restored from a verified private checkpoint trained on the same supplied data. " +
+            ('Its recipe was evaluated on common confirmation folds; this remains training evidence.'
+             if report.get('validation_score_kind')=='confirmation_cv' else
+             'Its score is prior discovery-CV evidence on the same task and folds.'))
     confirmation = report.get('confirmation',{})
     public_confirmation = {k:confirmation.get(k) for k in ('status','requested_repeats','effective_repeats','ensemble_candidate_status') if k in confirmation}
     return json_safe({"selected": selected, "metric": report["metric"], "metric_label": METRIC_LABELS.get(report["metric"], report["metric"]),

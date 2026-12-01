@@ -195,12 +195,16 @@ def settings_from_options(options):
     values = dict(PRESETS[preset], folds=3, selection_tolerance=0.0, symbolic="auto", history_path=None,
                   selection_mode="accuracy")
     allowed = {"time_budget_s", "trial_timeout_s", "max_trials", "folds", "seed", "memory_limit_mb", "threads_per_trial", "symbolic",
-               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail", "search_policy", "confirmation_mode", "confirmation_repeats", "confirmation_ensemble"}
+               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail", "search_policy", "confirmation_mode", "confirmation_repeats", "confirmation_ensemble", "ensemble"}
     for name in allowed:
         if options.get(name) not in (None, ""):
             values[name] = options[name]
+    if 'ensemble' in values and type(values['ensemble']) is not bool:
+        raise ValueError('Ensemble choice must be true or false.')
     if values.get('confirmation_mode') == 'common_cv':
         # Ensemble confirmation is explicit; existing plans retain single-model confirmation.
+        if 'ensemble' in values and values['ensemble'] != values.get('confirmation_ensemble',False):
+            raise ValueError('Confirmation ensemble choice conflicts with the ordinary-search ensemble setting.')
         values['ensemble'] = values.get('confirmation_ensemble', False)
     settings = SearchSettings(**values)
     settings.validate()

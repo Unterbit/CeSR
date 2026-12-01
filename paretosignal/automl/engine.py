@@ -945,6 +945,11 @@ class AutoML:
                         self.leaderboard_.append(prior_row)
                         successes.append(preserved_incumbent)
                         checkpoint_reused = True
+                        if confirmation_enabled:
+                            if incumbent_revalidated_trial is not None:
+                                self.leaderboard_[incumbent_revalidated_trial].pop('revalidated_incumbent',None)
+                            incumbent_revalidated_trial=prior_row['trial']
+                            prior_row['revalidated_incumbent']=True
                         if experience is not None and experience_run is not None:
                             try:
                                 ledger_trials[prior_row['trial']] = experience.record_reuse(experience_run,prior_row['trial'],prior_incumbent['trial_id'],prior_row['elapsed_s'])

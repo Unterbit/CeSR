@@ -137,9 +137,14 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         marked_incumbents = [row['trial'] for row in eligible if row.get('revalidated_incumbent') is True]
         if incumbent_trial is not None:
             incumbent_info = report.get('experience',{}).get('incumbent',{})
+            incumbent_row=by_trial.get(incumbent_trial,{})
+            reuse=(incumbent_row.get('stage')=='incumbent_reuse' and incumbent_info.get('reused') and
+                   incumbent_info.get('checkpoint_status')=='verified' and
+                   incumbent_row.get('evidence_origin')=='prior_training_cv_reused' and
+                   bool(incumbent_row.get('reused_from_trial_id')))
             if (settings.get('resume_mode') != 'warm_start' or marked_incumbents != [incumbent_trial] or
-                    not incumbent_info.get('prior_found') or not incumbent_info.get('revalidated') or
-                    by_trial[incumbent_trial].get('stage') not in ('baseline','warm_start')):
+                    not incumbent_info.get('prior_found') or
+                    not (reuse or (incumbent_info.get('revalidated') and incumbent_row.get('stage') in ('baseline','warm_start')))):
                 raise ValueError('Revalidated incumbent metadata do not match discovery evidence.')
         elif marked_incumbents:
             raise ValueError('Revalidated incumbent is missing from confirmation metadata.')

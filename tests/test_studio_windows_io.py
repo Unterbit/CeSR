@@ -29,6 +29,36 @@ def test_atomic_json_retries_transient_windows_sharing_error(tmp_path, monkeypat
     assert list(tmp_path.glob('*.tmp')) == []
 
 
+@pytest.mark.skipif(os.name != 'nt', reason='Windows sharing errors')
+def test_studio_json_read_retries_only_transient_sharing_error(tmp_path,monkeypatch):
+    from paretosignal.studio.server import read_json
+    path=tmp_path/'state.json';path.write_text('{"status":"running"}',encoding='utf-8')
+    original=Path.read_text;calls=[]
+    def temporarily_blocked(self,*args,**kwargs):
+        calls.append(1)
+        if len(calls)<3:
+            error=PermissionError('sharing violation');error.winerror=32
+            raise error
+        return original(self,*args,**kwargs)
+    monkeypatch.setattr(Path,'read_text',temporarily_blocked)
+    assert read_json(path)=={'status':'running'} and len(calls)==3
+    calls.clear()
+    def errno_only(self,*args,**kwargs):
+        calls.append(1)
+        if len(calls)==1:raise PermissionError(13,'transient Windows access error')
+        return original(self,*args,**kwargs)
+    monkeypatch.setattr(Path,'read_text',errno_only)
+    assert read_json(path)=={'status':'running'} and len(calls)==2
+    calls.clear()
+    def denied(self,*args,**kwargs):
+        calls.append(1)
+        error=PermissionError('non-sharing failure');error.winerror=123
+        raise error
+    monkeypatch.setattr(Path,'read_text',denied)
+    with pytest.raises(PermissionError):read_json(path)
+    assert len(calls)==1
+
+
 @pytest.mark.skipif(os.name != 'nt', reason='Windows path length limit')
 def test_experience_review_in_nested_workspace(tmp_path):
     from fastapi.testclient import TestClient

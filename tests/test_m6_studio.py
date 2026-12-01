@@ -45,10 +45,16 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         assert 'one training fold' in plan['plan']['search_explanation']
         assert any(step['title']=='Confirm finalists' for step in plan['plan']['steps'])
         assert plan['plan_token'] != prior['plan_token']
+        invalid_ensemble=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(confirmation_mode='off',ensemble='false')})
+        assert invalid_ensemble.status_code==422 and 'true or false' in invalid_ensemble.json()['detail']
+        conflict=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(ensemble=True,confirmation_ensemble=False)})
+        assert conflict.status_code==422 and 'conflicts' in conflict.json()['detail']
         assert client.post('/api/runs',json={'dataset_id':prior['dataset_id'],'plan_token':prior['plan_token']}).status_code==409
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
-            'options':options(experience_mode='read_write',resume_mode='warm_start',retain_checkpoints=True)})
-        assert invalid.status_code==422 and 'no checkpoints' in invalid.json()['detail']
+            'options':options(experience_mode='read_write',resume_mode='off',retain_checkpoints=True)})
+        assert invalid.status_code==422 and 'requires Warm start' in invalid.json()['detail']
         assert not (root/'experience'/'experience.sqlite3').exists()
         recording=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(experience_mode='read_write',resume_mode='off',meta_routing='heuristic')})
@@ -60,6 +66,10 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         assert warmed.status_code==200,warmed.text
         assert warmed.json()['plan']['settings']['resume_mode']=='warm_start'
         assert 'revalidated incumbent' in warmed.json()['plan']['confirmation_explanation']
+        checkpoint=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write',resume_mode='warm_start',retain_checkpoints=True)})
+        assert checkpoint.status_code==200,checkpoint.text
+        assert 'saves no new checkpoint' in checkpoint.json()['plan']['confirmation_explanation']
         neighbor=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(experience_mode='read_write',resume_mode='off',meta_routing='neighbors',lineage_id='fixture-target')})
         assert neighbor.status_code==200,neighbor.text
@@ -176,7 +186,8 @@ def test_studio_warm_confirmation_reuses_reviewed_recipes(tmp_path):
     root=tmp_path/'workspace'
     with TestClient(create_app(root)) as client:
         seed_options=options(experience_mode='read_write',resume_mode='off',
-                             confirmation_mode='off',confirmation_repeats=1)
+                             confirmation_mode='off',confirmation_repeats=1,
+                             ensemble=False,retain_checkpoints=True)
         response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
             data={'goal':'Predict outcome','options':json.dumps(seed_options)})
         assert response.status_code==200,response.text
@@ -191,14 +202,21 @@ def test_studio_warm_confirmation_reuses_reviewed_recipes(tmp_path):
                 time.sleep(.15)
             assert run['status']=='complete',run
             return run['result']
-        run_plan(plan)
+        initial=run_plan(plan)
+        assert initial['experience']['incumbent']['checkpoint_status']=='saved'
         warm=client.post('/api/interpret',json={'dataset_id':plan['dataset_id'],'goal':'Predict outcome',
-            'options':options(experience_mode='read_write',resume_mode='warm_start',confirmation_repeats=1)})
+            'options':options(experience_mode='read_write',resume_mode='warm_start',retain_checkpoints=True,confirmation_repeats=1)})
         assert warm.status_code==200,warm.text
         result=run_plan(warm.json())
         assert result['confirmation']['status']=='complete'
         assert result['experience']['compatible_prior_recipes']>0
         assert result['experience']['counts']['warm_started']>0
+        assert result['experience']['incumbent']['prior_found']
+        assert result['experience']['incumbent']['checkpoint_status']=='verified'
+        report=client.get(result['downloads']['report'])
+        assert report.status_code==200
+        evidence=report.json()['confirmation']
+        assert evidence['incumbent_trial'] in evidence['frozen_trials']
         assert result['audit']['selection']['confirmation_audit']['status']=='verified'
 
 

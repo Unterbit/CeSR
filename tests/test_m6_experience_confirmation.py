@@ -144,6 +144,76 @@ def test_read_only_warm_confirmation_fallback_preserves_history(tmp_path,monkeyp
     assert model.experience_run_id_ is None and dump()==before
 
 
+def test_authenticated_checkpoint_participates_in_common_confirmation(tmp_path,monkeypatch):
+    from paretosignal.automl.resources import BoundedWorker
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    opts={'confirmation_repeats':1,'finalists':3,'retain_checkpoints':True}
+    first=AutoML(task,settings(path,confirmation_mode='off',**opts)).fit(X,y)
+    assert first.report_['experience']['incumbent']['checkpoint_status']=='saved'
+    prior=first.report_['selected_pipeline']['id']
+    assert first.report_['selected_pipeline']['family']!='baseline'
+    with sqlite3.connect(path) as db:
+        before=db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()
+        receipt=before[0][3]
+    real=BoundedWorker.run;verified_calls=[]
+    def fail_discovery_prior(self,request,**kwargs):
+        if request.get('op')=='verify_checkpoint':verified_calls.append(True)
+        if (request.get('op')=='evaluate' and request.get('spec',{}).get('id')==prior and
+                'confirmation-' not in str(self.dataset_path)):
+            return {'status':'timeout','elapsed_s':.01,'error':'Injected discovery timeout'}
+        return real(self,request,**kwargs)
+    monkeypatch.setattr(BoundedWorker,'run',fail_discovery_prior)
+    model=AutoML(task,settings(path,resume_mode='warm_start',**opts)).fit(X,y)
+    experience=model.report_['experience']['incumbent'];evidence=model.report_['confirmation']
+    assert verified_calls and experience['reused'] and experience['checkpoint_status']=='verified'
+    assert evidence['status']=='complete' and evidence['incumbent_trial'] in evidence['frozen_trials']
+    audit=summarize_run(model.report_,model.leaderboard_,model.routing_)
+    assert audit['selection']['confirmation_audit']['status']=='verified'
+    from paretosignal.studio.job import public_result
+    public=public_result(model,'fixture',audit)
+    selected_row=next(row for row in model.leaderboard_ if row['trial']==model.report_['selected_pipeline']['trial'])
+    if selected_row['stage']=='incumbent_reuse':
+        assert 'restored from a verified private checkpoint' in public['explanation']
+    from paretosignal.automl.artifacts import load_bundle
+    bundle=model.save(tmp_path/'checkpoint-confirmed-model')
+    assert np.array_equal(model.predict(X),load_bundle(bundle).predict(X))
+    assert summarize_run(json.loads((bundle/'report.json').read_text()),
+        json.loads((bundle/'search_trace.json').read_text()),json.loads((bundle/'routing.json').read_text()))['selection']['confirmation_audit']['status']=='verified'
+    with sqlite3.connect(path) as db:
+        assert db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()==before
+    artifact=tmp_path/'experience.sqlite3.checkpoints'/receipt/'model.joblib'
+    artifact.write_bytes(artifact.read_bytes()+b'corrupt');verified_calls.clear()
+    fallback=AutoML(task,settings(path,resume_mode='warm_start',**opts)).fit(X,y)
+    assert not verified_calls
+    assert fallback.report_['experience']['incumbent']['checkpoint_status']=='invalid_or_unavailable'
+    assert not fallback.report_['experience']['incumbent']['reused']
+
+
+def test_read_only_confirmation_can_use_existing_checkpoint_without_writes(tmp_path,monkeypatch):
+    from paretosignal.automl.resources import BoundedWorker
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    opts={'confirmation_repeats':1,'finalists':3,'retain_checkpoints':True}
+    first=AutoML(task,settings(path,confirmation_mode='off',**opts)).fit(X,y)
+    prior=first.report_['selected_pipeline']['id']
+    assert first.report_['experience']['incumbent']['checkpoint_status']=='saved'
+    def dump():
+        with sqlite3.connect(path) as db:return list(db.iterdump())
+    before=dump();real=BoundedWorker.run
+    def fail_discovery_prior(self,request,**kwargs):
+        if (request.get('op')=='evaluate' and request.get('spec',{}).get('id')==prior and
+                'confirmation-' not in str(self.dataset_path)):
+            return {'status':'timeout','elapsed_s':.01,'error':'Injected discovery timeout'}
+        return real(self,request,**kwargs)
+    monkeypatch.setattr(BoundedWorker,'run',fail_discovery_prior)
+    model=AutoML(task,settings(path,experience_mode='read',resume_mode='warm_start',**opts)).fit(X,y)
+    assert model.report_['experience']['incumbent']['reused']
+    assert model.report_['confirmation']['status']=='complete'
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    assert model.experience_run_id_ is None and dump()==before
+
+
 def test_experience_write_failure_continues_cold_with_warning(tmp_path,monkeypatch):
     from paretosignal.automl.experience import ExperienceStore
     def fail(*args,**kwargs):
