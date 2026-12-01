@@ -418,3 +418,14 @@ def test_registered_read_only_confirmation_seals_only_delivered_model(small_plan
     assert result['selector_regret']['pool']=='not_retained'
     assert result['feasible_selector_regret']['value'] is None
     assert protocol.file_hash(snapshot)==before
+
+
+def test_registered_confirmation_requires_verified_evidence():
+    report={'confirmation':{'status':'complete'},'validation_score_kind':'confirmation_cv'}
+    for audit in ({}, {'selection':{'confirmation_audit':{'status':'failed'}}}):
+        with pytest.raises(protocol.AuditProtocolError,match='confirmation failed'):
+            protocol._require_verified_confirmation(report,audit)
+    protocol._require_verified_confirmation(report,{'selection':{'confirmation_audit':{'status':'verified'}}})
+    # A documented fallback remains an intention-to-evaluate outcome.
+    protocol._require_verified_confirmation({'confirmation':{'status':'fallback'},
+                                             'validation_score_kind':'selection_cv'}, {})

@@ -336,6 +336,15 @@ def _verify_artifacts(folder, receipt):
             raise AuditProtocolError("Frozen artifact changed: " + str(path))
 
 
+def _require_verified_confirmation(report, audit):
+    """A completed confirmation cannot enter a sealed study with invalid evidence."""
+    confirmation = report.get("confirmation", {})
+    if confirmation.get("status") == "complete" or report.get("validation_score_kind") == "confirmation_cv":
+        result = audit.get("selection", {}).get("confirmation_audit") or {}
+        if result.get("status") != "verified":
+            raise AuditProtocolError("Completed confirmation failed its training evidence audit.")
+
+
 def train_registered(output, *, run_ids=None, progress_callback=None):
     """Complete each requested predeclared fit once; never open TEST."""
     from .contracts import SearchSettings, TaskSpec
@@ -389,6 +398,7 @@ def train_registered(output, *, run_ids=None, progress_callback=None):
             engine.fit(ds.X, ds.y, groups=ds.groups, times=ds.times, feature_names=ds.feature_names,
                        output_dir=folder / "bundle", progress_callback=progress)
             audit = summarize_run(engine.report_, engine.leaderboard_, engine.routing_)
+            _require_verified_confirmation(engine.report_, audit)
             order = getattr(engine, "_training_order", np.arange(len(ds.y)))
             audit["validation_integrity"] = audit_split_membership(engine.report_["validation"], n_rows=len(ds.y),
                 groups=None if ds.groups is None else np.asarray(ds.groups)[order],
