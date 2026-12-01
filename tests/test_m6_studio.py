@@ -47,14 +47,19 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         assert plan['plan_token'] != prior['plan_token']
         assert client.post('/api/runs',json={'dataset_id':prior['dataset_id'],'plan_token':prior['plan_token']}).status_code==409
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
-            'options':options(experience_mode='read_write',resume_mode='warm_start')})
-        assert invalid.status_code==422 and 'Fresh search' in invalid.json()['detail']
+            'options':options(experience_mode='read_write',resume_mode='warm_start',retain_checkpoints=True)})
+        assert invalid.status_code==422 and 'no checkpoints' in invalid.json()['detail']
         assert not (root/'experience'/'experience.sqlite3').exists()
         recording=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(experience_mode='read_write',resume_mode='off',meta_routing='heuristic')})
         assert recording.status_code==200,recording.text
         assert recording.json()['plan']['settings']['experience_mode']=='read_write'
         assert 'Only discovery-CV observations are saved' in recording.json()['plan']['confirmation_explanation']
+        warmed=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write',resume_mode='warm_start',meta_routing='heuristic')})
+        assert warmed.status_code==200,warmed.text
+        assert warmed.json()['plan']['settings']['resume_mode']=='warm_start'
+        assert 'revalidated incumbent' in warmed.json()['plan']['confirmation_explanation']
         neighbor=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(experience_mode='read_write',resume_mode='off',meta_routing='neighbors',lineage_id='fixture-target')})
         assert neighbor.status_code==200,neighbor.text
@@ -165,6 +170,36 @@ def test_studio_confirmation_can_save_discovery_experience(tmp_path):
         with sqlite3.connect(root/'experience'/'experience.sqlite3') as db:
             assert db.execute("select count(*) from trials where evidence_kind='full_training_cv' and status='complete'").fetchone()[0]>0
             assert db.execute('select count(*) from incumbents').fetchone()[0]==0
+
+
+def test_studio_warm_confirmation_reuses_reviewed_recipes(tmp_path):
+    root=tmp_path/'workspace'
+    with TestClient(create_app(root)) as client:
+        seed_options=options(experience_mode='read_write',resume_mode='off',
+                             confirmation_mode='off',confirmation_repeats=1)
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset())},
+            data={'goal':'Predict outcome','options':json.dumps(seed_options)})
+        assert response.status_code==200,response.text
+        plan=response.json()
+        def run_plan(plan):
+            started=client.post('/api/runs',json={'dataset_id':plan['dataset_id'],'plan_token':plan['plan_token']})
+            assert started.status_code==200,started.text
+            deadline=time.monotonic()+90
+            while time.monotonic()<deadline:
+                run=client.get('/api/runs/'+started.json()['run_id']).json()
+                if run['status']!='running':break
+                time.sleep(.15)
+            assert run['status']=='complete',run
+            return run['result']
+        run_plan(plan)
+        warm=client.post('/api/interpret',json={'dataset_id':plan['dataset_id'],'goal':'Predict outcome',
+            'options':options(experience_mode='read_write',resume_mode='warm_start',confirmation_repeats=1)})
+        assert warm.status_code==200,warm.text
+        result=run_plan(warm.json())
+        assert result['confirmation']['status']=='complete'
+        assert result['experience']['compatible_prior_recipes']>0
+        assert result['experience']['counts']['warm_started']>0
+        assert result['audit']['selection']['confirmation_audit']['status']=='verified'
 
 
 def test_studio_discloses_read_only_confirmation(tmp_path):

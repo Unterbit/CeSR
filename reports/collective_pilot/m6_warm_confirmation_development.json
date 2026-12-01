@@ -1,0 +1,20 @@
+{
+  "kind": "warm_confirmation_synthetic_development",
+  "rows": 120,
+  "seed": 21,
+  "search_allowance_s": 45,
+  "threads": 1,
+  "folds": 3,
+  "trials_limit": 10,
+  "initial_discovery_cv": 0.8416666666666668,
+  "warm_confirmation_cv": 0.8333333333333334,
+  "selected": "classification.tabular.raw.logistic",
+  "incumbent_revalidated": true,
+  "incumbent_frozen": true,
+  "incumbent_unchanged": true,
+  "audit_verified": true,
+  "reload_verified": true,
+  "fit_save_wall_s": 8.405999999959022,
+  "independent_test_used": false,
+  "limitation": "Different training folds; no independent performance or transfer claim."
+}

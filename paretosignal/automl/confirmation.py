@@ -47,7 +47,7 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
     return protocols
 
 
-def freeze_finalists(candidates, *, limit, preferred_trial=None, ensemble_trial=None):
+def freeze_finalists(candidates, *, limit, preferred_trial=None, ensemble_trial=None, incumbent_trial=None):
     """Freeze full-CV feasible recipes before any confirmation is evaluated."""
     eligible = [item for item in candidates if (item.get('spec') is not None or
                 (ensemble_trial is not None and item['row'].get('trial') == ensemble_trial))
@@ -67,13 +67,18 @@ def freeze_finalists(candidates, *, limit, preferred_trial=None, ensemble_trial=
             if trial not in seen and len(chosen) < limit:
                 chosen.append(item); seen.add(trial)
         return chosen
-    if preferred_trial is not None:
-        preferred = next((item for item in ranked if item['row']['trial'] == preferred_trial), None)
-        if preferred is None:
-            raise ValueError('The discovery preference winner is not eligible for confirmation.')
-        # Keep both the accuracy leader and the provisional preference winner;
-        # protect a baseline only when another slot remains.
-        ordered = [ranked[0], preferred]
+    if preferred_trial is not None or incumbent_trial is not None:
+        required = [ranked[0]] if ranked else []
+        for trial in (preferred_trial,incumbent_trial):
+            if trial is None:continue
+            item = next((item for item in ranked if item['row']['trial'] == trial), None)
+            if item is None:
+                raise ValueError('The required discovery finalist is not eligible for confirmation.')
+            if all(other['row']['trial'] != trial for other in required):
+                required.append(item)
+        if len(required)>limit:
+            raise ValueError('Insufficient slots for required confirmation finalists.')
+        ordered = list(required)
         baseline = next((item for item in ranked if item['row'].get('family') == 'baseline'), None)
         if baseline is not None:
             ordered.append(baseline)

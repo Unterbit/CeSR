@@ -82,6 +82,68 @@ def test_existing_incumbent_is_not_changed_by_confirmation(tmp_path):
     assert model.report_['experience']['incumbent']['decision']=='not_recorded_confirmation_selection'
 
 
+def test_warm_confirmation_revalidates_and_protects_existing_incumbent(tmp_path):
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    seed=settings(path,confirmation_mode='off',confirmation_repeats=1,finalists=3)
+    AutoML(task,seed).fit(X,y)
+    with sqlite3.connect(path) as db:
+        before=db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()
+        assert before
+    warm=settings(path,confirmation_repeats=1,finalists=3,resume_mode='warm_start')
+    model=AutoML(task,warm).fit(X,y)
+    evidence=model.report_['confirmation'];incumbent=model.report_['experience']['incumbent']
+    assert incumbent['prior_found'] and incumbent['revalidated']
+    assert evidence['status']=='complete' and evidence['incumbent_trial'] in evidence['frozen_trials']
+    assert evidence['freeze_rule']=='incumbent_v1'
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+    bundle=model.save(tmp_path/'warm-model')
+    report=json.loads((bundle/'report.json').read_text())
+    trace=json.loads((bundle/'search_trace.json').read_text())
+    routing=json.loads((bundle/'routing.json').read_text())
+    assert summarize_run(report,trace,routing)['selection']['confirmation_audit']['status']=='verified'
+    import copy
+    changed=copy.deepcopy(model.report_);changed['confirmation']['incumbent_trial']=999
+    assert summarize_run(changed,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    with sqlite3.connect(path) as db:
+        assert db.execute('select evaluation_signature,policy_signature,trial_id,checkpoint_digest from incumbents').fetchall()==before
+
+
+def test_warm_preference_confirmation_audits_required_finalists(tmp_path):
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    weights={'accuracy':20,'latency':60,'size':20}
+    opts={'finalists':3,'selection_mode':'preferences','objective_weights':weights,'accuracy_guardrail':.1,
+          'confirmation_repeats':1}
+    AutoML(task,settings(path,confirmation_mode='off',**opts)).fit(X,y)
+    model=AutoML(task,settings(path,resume_mode='warm_start',**opts)).fit(X,y)
+    evidence=model.report_['confirmation']
+    assert evidence['status']=='complete' and evidence['freeze_rule']=='preference_incumbent_v1'
+    assert evidence['incumbent_trial'] in evidence['frozen_trials']
+    assert summarize_run(model.report_,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='verified'
+
+
+def test_read_only_warm_confirmation_fallback_preserves_history(tmp_path,monkeypatch):
+    from paretosignal.automl.resources import BoundedWorker
+    X,y=data();path=tmp_path/'experience.sqlite3'
+    task=TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid')
+    AutoML(task,settings(path,confirmation_mode='off',confirmation_repeats=1,finalists=3)).fit(X,y)
+    def dump():
+        with sqlite3.connect(path) as db:return list(db.iterdump())
+    before=dump();original=BoundedWorker.run
+    def fail_confirmation(self,request,**kwargs):
+        if 'confirmation-' in self.dataset_path:
+            return {'status':'timeout','error':'Injected timeout','elapsed_s':0.0}
+        return original(self,request,**kwargs)
+    monkeypatch.setattr(BoundedWorker,'run',fail_confirmation)
+    model=AutoML(task,settings(path,experience_mode='read',resume_mode='warm_start',
+                               confirmation_repeats=1,finalists=3)).fit(X,y)
+    assert model.report_['experience']['incumbent']['revalidated']
+    assert model.report_['confirmation']['status']=='fallback'
+    assert model.report_['validation_score_kind']=='selection_cv'
+    assert model.experience_run_id_ is None and dump()==before
+
+
 def test_experience_write_failure_continues_cold_with_warning(tmp_path,monkeypatch):
     from paretosignal.automl.experience import ExperienceStore
     def fail(*args,**kwargs):

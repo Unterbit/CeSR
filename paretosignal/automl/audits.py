@@ -133,6 +133,16 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         limit = min(settings['finalists'],available_slots)
         preference_mode = settings.get('selection_mode', 'accuracy') == 'preferences'
         preferred_trial = None
+        incumbent_trial = evidence.get('incumbent_trial')
+        marked_incumbents = [row['trial'] for row in eligible if row.get('revalidated_incumbent') is True]
+        if incumbent_trial is not None:
+            incumbent_info = report.get('experience',{}).get('incumbent',{})
+            if (settings.get('resume_mode') != 'warm_start' or marked_incumbents != [incumbent_trial] or
+                    not incumbent_info.get('prior_found') or not incumbent_info.get('revalidated') or
+                    by_trial[incumbent_trial].get('stage') not in ('baseline','warm_start')):
+                raise ValueError('Revalidated incumbent metadata do not match discovery evidence.')
+        elif marked_incumbents:
+            raise ValueError('Revalidated incumbent is missing from confirmation metadata.')
         ensembles = [row for row in eligible if row.get('family') == 'ensemble'] if settings.get('confirmation_ensemble') else []
         if len(ensembles) > 1:
             raise ValueError('Multiple experimental ensembles are not supported.')
@@ -143,15 +153,17 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
             raise ValueError('Missing or unsupported ensemble finalist rule.')
         if preference_mode:
             from .selection import candidate_preferences
-            if evidence.get('freeze_rule') != 'preference_v1':
+            if evidence.get('freeze_rule') != ('preference_incumbent_v1' if incumbent_trial is not None else 'preference_v1'):
                 raise ValueError('Missing or unsupported preference finalist rule.')
             discovery = candidate_preferences([{'row':row} for row in eligible], metric=report['metric'],
                 weights=settings['objective_weights'], guardrail=settings['accuracy_guardrail'])
             if not discovery['ranked_indices']:
                 raise ValueError('No eligible discovery preference winner.')
             preferred_trial = eligible[discovery['ranked_indices'][0]]['trial']
+        if incumbent_trial is not None and not preference_mode and evidence.get('freeze_rule') != 'incumbent_v1':
+            raise ValueError('Missing or unsupported incumbent finalist rule.')
         expected = freeze_finalists([{'spec':True,'row':row} for row in eligible],limit=limit,
-                                    preferred_trial=preferred_trial,ensemble_trial=ensemble_trial)
+                                    preferred_trial=preferred_trial,ensemble_trial=ensemble_trial,incumbent_trial=incumbent_trial)
         if ids != [item['row']['trial'] for item in expected]:
             raise ValueError('Recorded finalists differ from the frozen discovery-CV rule.')
         validation = report.get('validation', {})

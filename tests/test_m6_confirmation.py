@@ -31,6 +31,14 @@ def test_preference_finalists_protect_accuracy_and_provisional_winners():
         freeze_finalists(rows,limit=2,preferred_trial=99)
 
 
+def test_revalidated_incumbent_is_protected_or_confirmation_falls_back():
+    rows = [candidate(0,-.5,'baseline'),candidate(1,-.9),candidate(2,-.8),candidate(3,-.7)]
+    assert [x['row']['trial'] for x in freeze_finalists(rows,limit=2,incumbent_trial=3)] == [1,3]
+    assert [x['row']['trial'] for x in freeze_finalists(rows,limit=3,preferred_trial=2,incumbent_trial=3)] == [1,2,3]
+    with pytest.raises(ValueError,match='Insufficient slots'):
+        freeze_finalists(rows,limit=2,preferred_trial=2,incumbent_trial=3)
+
+
 def test_audit_accepts_only_the_confirmed_weighted_tradeoff():
     import copy
     from paretosignal.automl.audits import audit_common_confirmation
@@ -357,9 +365,8 @@ def test_confirmation_rejects_unsupported_combinations():
     confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3').validate()
     confirmation_settings(experience_mode='read_write',experience_path='fixture.sqlite3',meta_routing='neighbors').validate()
     confirmation_settings(experience_mode='read',experience_path='fixture.sqlite3',meta_routing='neighbors').validate()
-    for changed in (dict(experience_mode='read',experience_path='fixture.sqlite3',resume_mode='warm_start'),
-                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',resume_mode='warm_start'),
-                    dict(experience_mode='read_write',experience_path='fixture.sqlite3',retain_checkpoints=True)):
+    confirmation_settings(experience_mode='read',experience_path='fixture.sqlite3',resume_mode='warm_start').validate()
+    for changed in (dict(experience_mode='read_write',experience_path='fixture.sqlite3',retain_checkpoints=True),):
         with pytest.raises(ValueError,match='Common confirmation'):
             confirmation_settings(**changed).validate()
     with pytest.raises(ValueError,match='Confirmation'):

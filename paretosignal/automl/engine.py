@@ -245,6 +245,7 @@ class AutoML:
         prior_incumbent = None
         incumbent_revalidated = False
         incumbent_revalidated_loss = None
+        incumbent_revalidated_trial = None
         incumbent_decision = "no_prior"
         checkpoint_status = "disabled" if not self.settings.retain_checkpoints else "unavailable"
         checkpoint_strict_identity = None
@@ -659,6 +660,8 @@ class AutoML:
                         if prior_incumbent['pipeline_id'] == baseline.id and json.loads(prior_incumbent['params_json']) == parameters(baseline) and baseline_result and baseline_result.get('status') == 'complete' and self._feasible(baseline_result):
                             incumbent_revalidated = True
                             incumbent_revalidated_loss = baseline_result['loss']
+                            incumbent_revalidated_trial = next((item['row']['trial'] for item in successes if item['result'] is baseline_result),None)
+                            if incumbent_revalidated_trial is not None:self.leaderboard_[incumbent_revalidated_trial]['revalidated_incumbent']=True
                     # Recipes are always evaluated on the current folds; historic
                     # scores never enter this run's selection. Start with the best
                     # eligible compatible prior, while retaining protected anchors.
@@ -682,6 +685,8 @@ class AutoML:
                                     if prior_incumbent and prior['trial_id'] == prior_incumbent['trial_id'] and warm_params == json.loads(prior_incumbent['params_json']) and result.get('status') == 'complete' and self._feasible(result):
                                         incumbent_revalidated = True
                                         incumbent_revalidated_loss = result['loss']
+                                        incumbent_revalidated_trial = next((item['row']['trial'] for item in successes if item['result'] is result),None)
+                                        if incumbent_revalidated_trial is not None:self.leaderboard_[incumbent_revalidated_trial]['revalidated_incumbent']=True
                                 seen_warm.add(identifier)
                             except (ValueError, TypeError):
                                 continue
@@ -975,8 +980,17 @@ class AutoML:
                             confirmation_report['freeze_rule'] = 'preference_v1'
                         elif ensemble_trial is not None:
                             confirmation_report['freeze_rule'] = 'ensemble_v1'
-                        frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots),
-                                                  preferred_trial=preferred_trial, ensemble_trial=ensemble_trial)
+                        if incumbent_revalidated_trial is not None:
+                            confirmation_report['incumbent_trial'] = incumbent_revalidated_trial
+                            confirmation_report['freeze_rule'] = 'preference_incumbent_v1' if preferred_trial is not None else 'incumbent_v1'
+                        try:
+                            frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots),
+                                                      preferred_trial=preferred_trial, ensemble_trial=ensemble_trial,
+                                                      incumbent_trial=incumbent_revalidated_trial)
+                        except ValueError as exc:
+                            if 'Insufficient slots' not in str(exc):raise
+                            confirmation_report['reason']='insufficient_slots_for_required_finalists'
+                            frozen=[]
                         if len(frozen) >= 2 and remaining_slots >= len(frozen):
                             try:
                                 protocols = confirmation_protocol(y, task.task, split=task.split, folds=len(splits),
