@@ -381,3 +381,40 @@ def test_registered_snapshot_freeze_and_evaluation_isolation(small_plan, monkeyp
     with snapshot.open('ab') as stream:stream.write(b'tampered')
     with pytest.raises(protocol.AuditProtocolError,match='snapshot changed'):
         protocol.verify_seal(output)
+
+
+def test_registered_read_only_confirmation_seals_only_delivered_model(small_plan, monkeypatch):
+    from paretosignal.automl.experience import ExperienceStore
+    repo,config,output=small_plan
+    database=repo/'experience.sqlite3';store=ExperienceStore(database);store.close()
+    config['experience_snapshot']={'path':str(database)}
+    config['datasets'][0]['lineage_id']='held-out-lineage'
+    config['variants'][0]={'name':'confirmation','role':'blind_search','settings':{
+        'experience_mode':'read','meta_routing':'neighbors','search_policy':'adaptive_multifidelity',
+        'confirmation_mode':'common_cv','confirmation_repeats':1,'time_budget_s':35.,'trial_timeout_s':10.,
+        'max_trials':8,'shortlist_size':4,'finalists':2,'folds':2,'ensemble':False,
+        'symbolic':'off','signal_backends':False,'selection_tolerance':0.}}
+    test=Path(config['datasets'][0]['test']['path'])
+    original=Path.open
+    def guard(self,*args,**kwargs):
+        if self.resolve()==test.resolve():raise AssertionError('TEST opened before sealing')
+        return original(self,*args,**kwargs)
+    with monkeypatch.context() as context:
+        context.setattr(Path,'open',guard)
+        plan=protocol.register(config,output,repo=repo)
+        assert plan['jobs'][0]['settings']['retain_candidates'] is False
+        snapshot=output/plan['experience_snapshot']['path'];before=protocol.file_hash(snapshot)
+        receipt=protocol.train_registered(output)[0]
+        assert receipt['status']=='complete',receipt
+        assert receipt['candidate_count']==0
+        assert receipt['audit']['selection']['confirmation_audit']['status']=='verified'
+        protocol.seal(output)
+    summary=protocol.evaluate_registered(output)
+    assert summary['runs'][0]['status']=='complete',summary['runs'][0]
+    result=protocol.read_json(output/'runs'/receipt['run_id']/'evaluation.json')
+    assert result['score_source']=='frozen_delivered_model'
+    assert result['model_refitted'] is False and result['selection_changed'] is False
+    assert result['selector_regret']['status']=='not_measurable'
+    assert result['selector_regret']['pool']=='not_retained'
+    assert result['feasible_selector_regret']['value'] is None
+    assert protocol.file_hash(snapshot)==before

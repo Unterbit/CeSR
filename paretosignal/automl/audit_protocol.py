@@ -263,7 +263,11 @@ def register(config, output, *, repo):
                 settings.update(experience_path=str(snapshot_path),experience_snapshot_path=str(snapshot_path),
                     experience_snapshot_sha256=frozen_experience['sha256'],lineage_id=d['lineage_id'],
                     excluded_lineages=frozen_experience['excluded_lineages'],excluded_fingerprints=frozen_experience['excluded_fingerprints'])
-            settings.update(history_path=None, retain_candidates=True)
+            # Common confirmation currently delivers one verified model and
+            # deliberately cannot retain discovery candidates. Seal that model
+            # for evaluation without pretending there is an audited pool.
+            retain_candidates = settings.get('confirmation_mode', 'off') != 'common_cv'
+            settings.update(history_path=None, retain_candidates=retain_candidates)
             candidates, parameters = _resolve_candidates(v, d)
             if candidates is not None:
                 settings.update(candidate_ids=candidates, candidate_parameters=parameters,
@@ -596,10 +600,17 @@ def evaluate_registered(output):
                 result["candidates"] = candidate_rows
                 regret_rows = ([r for r in candidate_rows if r.get("pipeline_id") in set(job["settings"].get("candidate_ids") or [])]
                                if is_reference else candidate_rows)
-                result["selector_regret"] = selector_regret(score, regret_rows, d["metric"])
-                result["selector_regret"]["pool"] = "requested_reference_recipes" if is_reference else "retained_completed_candidates"
-                feasible_rows = [r for r in regret_rows if r.get("feasible", True)]
-                result["feasible_selector_regret"] = selector_regret(score, feasible_rows, d["metric"])
+                if not job["settings"]["retain_candidates"]:
+                    unavailable = {"value": None, "status": "not_measurable", "evaluated_candidates": 0,
+                                   "use": "diagnostic_only", "pool": "not_retained",
+                                   "reason": "This registered confirmation run sealed only the delivered model."}
+                    result["selector_regret"] = dict(unavailable)
+                    result["feasible_selector_regret"] = dict(unavailable)
+                else:
+                    result["selector_regret"] = selector_regret(score, regret_rows, d["metric"])
+                    result["selector_regret"]["pool"] = "requested_reference_recipes" if is_reference else "retained_completed_candidates"
+                    feasible_rows = [r for r in regret_rows if r.get("feasible", True)]
+                    result["feasible_selector_regret"] = selector_regret(score, feasible_rows, d["metric"])
                 result["reference_uncertainty"] = {"available": False,
                     "reason": "Only a scalar publication point is supplied; per-example published predictions and repeated training outcomes are unavailable."}
                 if job["role"] == "reference_reproduction":
