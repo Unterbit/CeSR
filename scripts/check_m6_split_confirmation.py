@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded development checks for time and grouped-regression confirmation."""
+"""Bounded development checks for chronological and grouped confirmation."""
 from __future__ import annotations
 
 import argparse
@@ -31,7 +31,11 @@ def main():
     datasets=[('time_classification',TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='time',gap=1),
                labels,None,np.arange(120),('logistic','decision_tree','gaussian_nb','lda','qda')),
               ('group_regression',TaskSpec(task='regression',input_kind='tabular',metric='rmse',split='group'),
-               regression,groups,None,('ridge','decision_tree','huber','elastic_net','bayesian_ridge'))]
+               regression,groups,None,('ridge','decision_tree','huber','elastic_net','bayesian_ridge')),
+              ('group_classification',TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='group'),
+               labels,groups,None,('logistic','decision_tree','gaussian_nb','lda','qda')),
+              ('time_regression',TaskSpec(task='regression',input_kind='tabular',metric='rmse',split='time',gap=1),
+               regression,None,np.arange(120),('ridge','decision_tree','huber','elastic_net','bayesian_ridge'))]
     result={'scope':'synthetic development TRAIN-CV; no independent test; score protocols differ',
             'matching':{'budget_s':35,'max_trials':10,'folds':3,'seed':42,'threads':1,'repeats':2},'runs':[]}
     for name,task,y,group,time_values,families in datasets:

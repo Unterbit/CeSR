@@ -1,0 +1,154 @@
+{
+  "matching": {
+    "budget_s": 35,
+    "folds": 3,
+    "max_trials": 10,
+    "repeats": 2,
+    "seed": 42,
+    "threads": 1
+  },
+  "prior_attempt": "The first expanded run stopped at grouped-classification confirmation fallback because equally balanced groups produced discovery-identical partitions for every seed. The split fix and rerun are recorded in the documentation.",
+  "runs": [
+    {
+      "confirmation_status": "not_requested",
+      "dataset": "time_classification",
+      "fit_and_save_s": 5.577999999979511,
+      "mode": "off",
+      "protocols": [],
+      "reload_verified": true,
+      "score": 0.6666666666666666,
+      "score_kind": "selection_cv",
+      "selected": "classification.tabular.raw.lda",
+      "test_data_used_for_selection": false,
+      "trials": 9
+    },
+    {
+      "confirmation_status": "complete",
+      "dataset": "time_classification",
+      "fit_and_save_s": 8.843999999808148,
+      "mode": "common_cv",
+      "protocols": [
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 20
+        },
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 10
+        }
+      ],
+      "reload_verified": true,
+      "score": 0.6749999999999999,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.logistic",
+      "test_data_used_for_selection": false,
+      "trials": 10
+    },
+    {
+      "confirmation_status": "not_requested",
+      "dataset": "group_regression",
+      "fit_and_save_s": 4.234000000171363,
+      "mode": "off",
+      "protocols": [],
+      "reload_verified": true,
+      "score": 0.3290580120046174,
+      "score_kind": "selection_cv",
+      "selected": "regression.tabular.raw.huber",
+      "test_data_used_for_selection": false,
+      "trials": 9
+    },
+    {
+      "confirmation_status": "complete",
+      "dataset": "group_regression",
+      "fit_and_save_s": 8.594000000040978,
+      "mode": "common_cv",
+      "protocols": [
+        {
+          "rule": "shuffled_groups",
+          "time_test_size": null
+        },
+        {
+          "rule": "shuffled_groups",
+          "time_test_size": null
+        }
+      ],
+      "reload_verified": true,
+      "score": 0.3365137573553956,
+      "score_kind": "confirmation_cv",
+      "selected": "regression.tabular.raw.huber",
+      "test_data_used_for_selection": false,
+      "trials": 10
+    },
+    {
+      "confirmation_status": "not_requested",
+      "dataset": "group_classification",
+      "fit_and_save_s": 5.1100000001024455,
+      "mode": "off",
+      "protocols": [],
+      "reload_verified": true,
+      "score": 0.6333333333333333,
+      "score_kind": "selection_cv",
+      "selected": "classification.tabular.raw.logistic",
+      "test_data_used_for_selection": false,
+      "trials": 9
+    },
+    {
+      "confirmation_status": "complete",
+      "dataset": "group_classification",
+      "fit_and_save_s": 9.188000000081956,
+      "mode": "common_cv",
+      "protocols": [
+        {
+          "rule": "seeded_folds",
+          "time_test_size": null
+        },
+        {
+          "rule": "seeded_folds",
+          "time_test_size": null
+        }
+      ],
+      "reload_verified": true,
+      "score": 0.6,
+      "score_kind": "confirmation_cv",
+      "selected": "classification.tabular.raw.logistic",
+      "test_data_used_for_selection": false,
+      "trials": 10
+    },
+    {
+      "confirmation_status": "not_requested",
+      "dataset": "time_regression",
+      "fit_and_save_s": 6.125,
+      "mode": "off",
+      "protocols": [],
+      "reload_verified": true,
+      "score": 0.26993357185308714,
+      "score_kind": "selection_cv",
+      "selected": "regression.tabular.raw.huber",
+      "test_data_used_for_selection": false,
+      "trials": 9
+    },
+    {
+      "confirmation_status": "complete",
+      "dataset": "time_regression",
+      "fit_and_save_s": 8.843000000109896,
+      "mode": "common_cv",
+      "protocols": [
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 20
+        },
+        {
+          "rule": "rolling_origin",
+          "time_test_size": 10
+        }
+      ],
+      "reload_verified": true,
+      "score": 0.17113042465427397,
+      "score_kind": "confirmation_cv",
+      "selected": "regression.tabular.raw.huber",
+      "test_data_used_for_selection": false,
+      "trials": 10
+    }
+  ],
+  "scope": "synthetic development TRAIN-CV; no independent test; score protocols differ"
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import numpy as np
 from .metrics import loss_from_score
 from .validation import make_splits
 
@@ -23,9 +24,15 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
         if time_block is not None and time_block < 2:
             continue
         shuffled_groups = split == 'group' and task == 'regression'
+        split_groups = groups
+        if split == 'group' and task == 'classification' and groups is not None:
+            # Equal class distributions can yield identical partitions for
+            # every seed. Relabel whole groups bijectively to vary tie order.
+            _, inverse = np.unique(np.asarray(groups), return_inverse=True)
+            split_groups = np.random.default_rng(repeat_seed).permutation(inverse.max() + 1)[inverse]
         try:
             pairs, info = make_splits(y, task, folds=folds, seed=repeat_seed, split=split,
-                groups=groups, times=times, gap=gap, shuffle_regression_groups=shuffled_groups,
+                groups=split_groups, times=times, gap=gap, shuffle_regression_groups=shuffled_groups,
                 time_test_size=time_block)
         except ValueError:
             # Invalid class coverage or an unaffordable time/group partition is

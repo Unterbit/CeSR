@@ -130,6 +130,24 @@ def test_repeated_iid_protocol_and_group_time_boundaries():
         confirmation_protocol(tiny_y,'classification',split='time',folds=3,seed=42,repeats=2,times=np.arange(8))
 
 
+def test_balanced_group_classification_has_distinct_confirmation_partitions():
+    y=np.tile([0,1],60);groups=np.repeat(np.arange(30),4)
+    _, discovery=make_splits(y,'classification',folds=3,seed=42,split='group',groups=groups)
+    kwargs=dict(split='group',folds=3,seed=42,repeats=2,groups=groups,
+                exclude_digests=[discovery['split_sha256']],exclude_memberships=[discovery['membership']])
+    protocols=confirmation_protocol(y,'classification',**kwargs)
+    again=confirmation_protocol(y,'classification',**kwargs)
+    assert len(protocols)==2
+    assert len({p['split_sha256'] for p in protocols})==2
+    assert [p['split_sha256'] for p in protocols]==[p['split_sha256'] for p in again]
+    for protocol in protocols:
+        for train,valid in protocol['pairs']:
+            assert set(groups[train]).isdisjoint(set(groups[valid]))
+            assert set(y[train])==set(y[valid])=={0,1}
+    _, after=make_splits(y,'classification',folds=3,seed=42,split='group',groups=groups)
+    assert after['membership']==discovery['membership']
+
+
 def test_group_regression_confirmation_shuffles_whole_groups():
     y=np.linspace(-1,1,120);groups=np.repeat(np.arange(30),4)
     _, discovery=make_splits(y,'regression',folds=3,seed=42,split='group',groups=groups)
