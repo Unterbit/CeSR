@@ -35,6 +35,19 @@ def public_result(engine, run_id, audit):
     report = engine.report_
     selected = report["selected_pipeline"]
     rows = [compact_candidate(row) for row in engine.leaderboard_]
+    if report.get('validation_score_kind') == 'confirmation_cv':
+        confirmed = {row['trial']:row for row in report.get('confirmation',{}).get('candidates',[])}
+        preferences = {row['trial']:row for row in report.get('selection',{}).get('candidates',[])}
+        preference_keys = ('within_accuracy_guardrail','preference_eligible','pareto_optimal',
+                           'preference_score','preference_components','preference_rank')
+        for row in rows:
+            for key in preference_keys:
+                row.pop(key, None)
+            if row.get('trial') in confirmed:
+                row['confirmation_score'] = confirmed[row['trial']]['score']
+            if row.get('trial') in preferences:
+                row.update({key:preferences[row['trial']][key] for key in preference_keys
+                            if key in preferences[row['trial']]})
     matched = False
     for row in rows:
         chosen = (not matched and row.get("status") == "complete" and row.get("stage") != "screen"
@@ -55,6 +68,9 @@ def public_result(engine, run_id, audit):
         explanation = (f"{selected['name']} was selected using your predictive-performance, prediction-speed, and compactness priorities "
                        "among eligible completed models inside your accuracy guardrail. Its preprocessing and model "
                        "were refitted on all supplied training examples and saved together. The tradeoff details show the CV gap and measured costs.")
+        if report.get('validation_score_kind') == 'confirmation_cv':
+            explanation = (f"{selected['name']} was selected using your priorities and quality guardrail on common confirmation folds. "
+                           "Confirmation uses training data; the model was refitted on all supplied training examples.")
     if report.get('experience',{}).get('incumbent',{}).get('decision') == 'prior_checkpoint_retained':
         explanation = 'The prior model was restored from a verified private checkpoint after its recipe could not be revalidated. Its score is earlier training-CV selection evidence on the same task and folds.'
     if report.get("status") == "baseline_only":

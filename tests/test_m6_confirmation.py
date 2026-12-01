@@ -22,6 +22,81 @@ def test_finalist_set_is_frozen_and_baseline_is_retained():
     assert rows[1]['row']['score'] == .9
 
 
+def test_preference_finalists_protect_accuracy_and_provisional_winners():
+    rows = [candidate(0,-.5,'baseline'),candidate(1,-.9),candidate(2,-.8),candidate(3,-.7)]
+    assert [x['row']['trial'] for x in freeze_finalists(rows,limit=2,preferred_trial=3)] == [1,3]
+    assert [x['row']['trial'] for x in freeze_finalists(rows,limit=3,preferred_trial=3)] == [1,3,0]
+    assert [x['row']['trial'] for x in freeze_finalists(rows,limit=2,preferred_trial=1)] == [1,0]
+    with pytest.raises(ValueError,match='not eligible'):
+        freeze_finalists(rows,limit=2,preferred_trial=99)
+
+
+def test_audit_accepts_only_the_confirmed_weighted_tradeoff():
+    import copy
+    from paretosignal.automl.audits import audit_common_confirmation
+    from paretosignal.automl.confirmation import paired_loss_differences
+    y=np.tile([0,1],30)
+    _,validation=make_splits(y,'classification',folds=3,seed=42,split='iid')
+    protocol=confirmation_protocol(y,'classification',split='iid',folds=3,seed=42,repeats=1,
+                                   exclude_memberships=[validation['membership']])[0]
+    protocol={**protocol,'membership':[{'fold':i,'train':a.tolist(),'validation':b.tolist()}
+                                      for i,(a,b) in enumerate(protocol['pairs'])]}
+    rows=[candidate(1,-.9)['row'],candidate(2,-.89)['row']]
+    for row,latency in zip(rows,[10.,1.]):
+        row.update(params={},latency_ms_per_row=latency,model_bytes=1000)
+    frozen=[{'row':row} for row in rows]
+    attempts=[{'trial':row['trial'],'repeat':0,'split_sha256':protocol['split_sha256'],
+               'status':'complete','fold_scores':[score]*3} for row,score in zip(rows,[.9,.85])]
+    evidence=evaluate_confirmation(frozen,[protocol],attempts,metric='accuracy')
+    evidence.update(protocols=[protocol],attempts=attempts,frozen_trials=[1,2],freeze_rule='preference_v1',
+                    selected_trial=2,paired_loss_differences=paired_loss_differences(evidence['candidates'],2,metric='accuracy'))
+    report={'metric':'accuracy','settings':{'selection_mode':'preferences','objective_weights':{'accuracy':0,'latency':100,'size':0},
+             'accuracy_guardrail':.1,'max_trials':4,'finalists':2},'confirmation':evidence,
+            'selected_pipeline':{'trial':2,'pipeline_id':'2','params':{}},'validation_score':.85,
+            'validation':validation,'profile':{'n_rows':len(y)},'task':{'task':'classification'}}
+    assert audit_common_confirmation(report,rows,discovery_trials=2)['status']=='verified'
+    bogus_loss=copy.deepcopy(rows);bogus_loss[1]['loss']=-99
+    assert audit_common_confirmation(report,bogus_loss,discovery_trials=2)['status']=='verified'
+    altered=copy.deepcopy(report);altered['settings']['accuracy_guardrail']=.01
+    assert audit_common_confirmation(altered,rows,discovery_trials=2)['status']=='failed'
+    missing=copy.deepcopy(rows);missing[1]['latency_ms_per_row']=None
+    assert audit_common_confirmation(report,missing,discovery_trials=2)['status']=='failed'
+
+
+def test_preference_confirmation_recomputes_policy_and_public_scores(tmp_path):
+    import copy
+    from sklearn.datasets import make_classification
+    from paretosignal.automl import AutoML, TaskSpec, load_bundle
+    from paretosignal.automl.audits import summarize_run
+    from paretosignal.studio.job import public_result
+    X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=21)
+    settings=confirmation_settings(selection_mode='preferences',objective_weights={'accuracy':0,'latency':100,'size':0},
+                                   accuracy_guardrail=1)
+    model=AutoML(TaskSpec(task='classification',input_kind='tabular',metric='accuracy',split='iid'),settings).fit(X,y)
+    report=model.report_; evidence=report['confirmation']
+    assert evidence['status']=='complete' and evidence['freeze_rule']=='preference_v1'
+    assert report['selection']['mode']=='preferences'
+    audit=summarize_run(report,model.leaderboard_,model.routing_)
+    assert audit['selection']['confirmation_audit']['status']=='verified'
+    assert audit['selection']['selection_policy_satisfied'] is True
+    assert audit['selection']['guardrail']==report['selection']['guardrail']
+    public=public_result(model,'test',audit)
+    confirmed={row['trial']:row['score'] for row in evidence['candidates']}
+    for row in public['leaderboard']:
+        if row['trial'] in confirmed:
+            assert row['confirmation_score']==confirmed[row['trial']]
+        else:
+            assert 'confirmation_score' not in row and 'preference_rank' not in row
+    altered=copy.deepcopy(report);altered['confirmation']['freeze_rule']='unknown'
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    altered=copy.deepcopy(report);altered['settings']['objective_weights']={'accuracy':0,'latency':0,'size':0}
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    altered=copy.deepcopy(report);altered['confirmation']['selected_trial']=-1
+    assert summarize_run(altered,model.leaderboard_,model.routing_)['selection']['confirmation_audit']['status']=='failed'
+    saved=model.save(tmp_path/'preference-model')
+    np.testing.assert_array_equal(model.predict(X),load_bundle(saved).predict(X))
+
+
 def test_repeated_iid_protocol_and_group_time_boundaries():
     y=np.tile([0,1],60)
     _, discovery=make_splits(y,'classification',folds=3,seed=42,split='iid')

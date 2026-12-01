@@ -155,8 +155,6 @@ class RunManager:
         if options.get('confirmation_mode', 'off') == 'common_cv':
             if mode != 'off':
                 raise ValueError('For experimental finalist confirmation, set local experience to Off; your existing history is kept.')
-            if options.get('selection_mode', 'accuracy') != 'accuracy':
-                raise ValueError('Experimental finalist confirmation currently requires Accuracy first.')
             if contribute_run:
                 raise ValueError('Experimental finalist confirmation cannot contribute local experience in this run.')
         plan = inspect_plan(folder / metadata["source"], metadata["filename"], goal, options)

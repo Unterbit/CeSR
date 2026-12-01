@@ -47,12 +47,30 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
     return protocols
 
 
-def freeze_finalists(candidates, *, limit):
+def freeze_finalists(candidates, *, limit, preferred_trial=None):
     """Freeze full-CV feasible recipes before any confirmation is evaluated."""
     eligible = [item for item in candidates if item.get('spec') is not None
                 and item['row'].get('status') == 'complete' and item['row'].get('feasible')
                 and item['row'].get('stage') != 'screen' and item['row'].get('export_verified')]
     ranked = sorted(eligible, key=lambda item:(item['row']['loss'], item['row']['trial']))
+    if preferred_trial is not None:
+        preferred = next((item for item in ranked if item['row']['trial'] == preferred_trial), None)
+        if preferred is None:
+            raise ValueError('The discovery preference winner is not eligible for confirmation.')
+        # Keep both the accuracy leader and the provisional preference winner;
+        # protect a baseline only when another slot remains.
+        ordered = [ranked[0], preferred]
+        baseline = next((item for item in ranked if item['row'].get('family') == 'baseline'), None)
+        if baseline is not None:
+            ordered.append(baseline)
+        ordered.extend(ranked)
+        chosen, seen = [], set()
+        for item in ordered:
+            trial = item['row']['trial']
+            if trial not in seen and len(chosen) < limit:
+                chosen.append(item)
+                seen.add(trial)
+        return chosen
     chosen = ranked[:limit]
     baseline = next((item for item in ranked if item['row'].get('family') == 'baseline'), None)
     if baseline is not None and all(item['row']['trial'] != baseline['row']['trial'] for item in chosen) and len(chosen) >= 2:

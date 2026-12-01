@@ -122,13 +122,28 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
             raise ValueError('Unsupported confirmation score aggregation.')
         if len(ids) < 2 or len(ids) != len(set(ids)) or not protocols:
             raise ValueError('Invalid frozen finalists or confirmation protocols.')
+        # Discovery loss is derived from the recorded score, not trusted from
+        # a mutable leaderboard annotation when reconstructing the freeze.
+        eligible = [dict(row, loss=loss_from_score(row['score'], report['metric'])) for row in eligible]
         by_trial = {row['trial']:row for row in eligible}
         if any(trial not in by_trial for trial in ids):
             raise ValueError('A finalist lacks eligible full discovery CV.')
         settings = report.get('settings',{})
         available_slots = settings['max_trials'] - discovery_trials
         limit = min(settings['finalists'],available_slots)
-        expected = freeze_finalists([{'spec':True,'row':row} for row in eligible],limit=limit)
+        preference_mode = settings.get('selection_mode', 'accuracy') == 'preferences'
+        preferred_trial = None
+        if preference_mode:
+            from .selection import candidate_preferences
+            if evidence.get('freeze_rule') != 'preference_v1':
+                raise ValueError('Missing or unsupported preference finalist rule.')
+            discovery = candidate_preferences([{'row':row} for row in eligible], metric=report['metric'],
+                weights=settings['objective_weights'], guardrail=settings['accuracy_guardrail'])
+            if not discovery['ranked_indices']:
+                raise ValueError('No eligible discovery preference winner.')
+            preferred_trial = eligible[discovery['ranked_indices'][0]]['trial']
+        expected = freeze_finalists([{'spec':True,'row':row} for row in eligible],limit=limit,
+                                    preferred_trial=preferred_trial)
         if ids != [item['row']['trial'] for item in expected]:
             raise ValueError('Recorded finalists differ from the frozen discovery-CV rule.')
         validation = report.get('validation', {})
@@ -188,21 +203,31 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         selected_row = next((row for row in recomputed['candidates'] if row['trial'] == selected), None)
         if selected_row is None or not _finite(report.get('validation_score')) or not math.isclose(selected_row['score'],float(report['validation_score']),rel_tol=0,abs_tol=1e-12):
             raise ValueError('Selected score does not match confirmation evidence.')
-        best_loss = min(row['loss'] for row in recomputed['candidates'])
-        if selected_row['loss'] != best_loss:
-            raise ValueError('Selected candidate does not minimize common confirmation loss.')
-        ties = [row for row in recomputed['candidates'] if row['loss'] == best_loss]
-        prefer_equation = report.get('task',{}).get('prefer_equation',False)
-        expected_winner = min(ties,key=lambda row:(
-            0 if prefer_equation and by_trial[row['trial']].get('equation') else 1,
-            by_trial[row['trial']].get('complexity',100), by_trial[row['trial']].get('model_bytes',10**12),
-            row['loss'], row['pipeline_id']))
-        if selected != expected_winner['trial']:
-            raise ValueError('Selected candidate does not satisfy the declared deterministic tie rule.')
+        preference = None
+        if preference_mode:
+            confirmed = [{'row':dict(by_trial[row['trial']], score=row['score'], loss=row['loss'])}
+                         for row in recomputed['candidates']]
+            preference = candidate_preferences(confirmed, metric=report['metric'],
+                weights=settings['objective_weights'], guardrail=settings['accuracy_guardrail'])
+            if not preference['ranked_indices'] or confirmed[preference['ranked_indices'][0]]['row']['trial'] != selected:
+                raise ValueError('Selected candidate does not satisfy the confirmation preference policy.')
+        else:
+            best_loss = min(row['loss'] for row in recomputed['candidates'])
+            if selected_row['loss'] != best_loss:
+                raise ValueError('Selected candidate does not minimize common confirmation loss.')
+            ties = [row for row in recomputed['candidates'] if row['loss'] == best_loss]
+            prefer_equation = report.get('task',{}).get('prefer_equation',False)
+            expected_winner = min(ties,key=lambda row:(
+                0 if prefer_equation and by_trial[row['trial']].get('equation') else 1,
+                by_trial[row['trial']].get('complexity',100), by_trial[row['trial']].get('model_bytes',10**12),
+                row['loss'], row['pipeline_id']))
+            if selected != expected_winner['trial']:
+                raise ValueError('Selected candidate does not satisfy the declared deterministic tie rule.')
         paired = paired_loss_differences(recomputed['candidates'],selected,metric=report['metric'])
         if evidence.get('paired_loss_differences') != paired:
             raise ValueError('Paired confirmation differences do not match the recorded folds.')
         return {'status':'verified', 'candidates':recomputed['candidates'], 'selected_trial':selected,
+                'preference_audit':preference,
                 'scope':'Recomputed recorded TRAIN-CV scores and index boundaries; group/time identity requires separate source metadata.'}
     except (KeyError,TypeError,ValueError,OverflowError) as exc:
         return {'status':'failed', 'reason':str(exc)}
@@ -294,8 +319,14 @@ def summarize_run(report, trace=None, routing=None):
             gap = selected['loss'] - best['loss']
             fold_scores = selected['fold_scores']
             policy_satisfied = True
+            if selection_mode == 'preferences':
+                preference_audit = confirmation_audit['preference_audit']
+                preference_error = None
         else:
             best = None; gap = None; fold_scores = []; policy_satisfied = False
+            if selection_mode == 'preferences':
+                preference_audit = None
+                preference_error = confirmation_audit.get('reason')
     findings = []
     def finding(code, severity, title, detail, action):
         findings.append(dict(code=code, severity=severity, title=title, detail=detail, action=action))

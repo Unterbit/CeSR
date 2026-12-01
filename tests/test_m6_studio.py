@@ -50,9 +50,13 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
             'options':options(experience_mode='read_write')})
         assert invalid.status_code==422 and 'experience to Off' in invalid.json()['detail']
         assert not (root/'experience'/'experience.sqlite3').exists()
-        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
-            'options':options(selection_mode='preferences')})
-        assert invalid.status_code==422 and 'Accuracy first' in invalid.json()['detail']
+        weights={'accuracy':20,'latency':60,'size':20}
+        reviewed_preferences=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(selection_mode='preferences',objective_weights=weights,accuracy_guardrail=.1)})
+        assert reviewed_preferences.status_code==200,reviewed_preferences.text
+        preferred_settings=reviewed_preferences.json()['plan']['settings']
+        assert preferred_settings['selection_mode']=='preferences' and preferred_settings['objective_weights']==weights
+        assert preferred_settings['accuracy_guardrail']==.1 and preferred_settings['confirmation_mode']=='common_cv'
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(confirmation_repeats=4)})
         assert invalid.status_code==422

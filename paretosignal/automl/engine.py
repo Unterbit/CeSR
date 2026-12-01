@@ -956,7 +956,11 @@ class AutoML:
                             'aggregation':'unweighted_mean_of_all_recorded_fold_scores',
                             'note':'TRAIN-only confirmation; repeated folds are not independent test evidence. Per-repeat predictions are not retained.'}
                         remaining_slots = self.settings.max_trials - len(self.leaderboard_)
-                        frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots))
+                        preferred_trial = chosen['row']['trial'] if self.settings.selection_mode == 'preferences' else None
+                        if preferred_trial is not None:
+                            confirmation_report['freeze_rule'] = 'preference_v1'
+                        frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots),
+                                                  preferred_trial=preferred_trial)
                         if len(frozen) >= 2 and remaining_slots >= len(frozen):
                             try:
                                 protocols = confirmation_protocol(y, task.task, split=task.split, folds=len(splits),
@@ -1015,12 +1019,15 @@ class AutoML:
                                                    loss=by_trial[item['row']['trial']]['loss'],
                                                    fold_scores=by_trial[item['row']['trial']]['fold_scores'])} for item in frozen]
                                     chosen, tie_band = self._choose(confirmed, y, task)
-                                    self.selection_details_['rule'] = 'Strictly minimize completed common confirmation-CV loss; break exact ties by simplicity.'
+                                    self.selection_details_['rule'] = (
+                                        'Maximize the weighted preference score inside the common confirmation-CV quality guardrail.'
+                                        if self.settings.selection_mode == 'preferences' else
+                                        'Strictly minimize completed common confirmation-CV loss; break exact ties by simplicity.')
                                     confirmation_report['selected_trial'] = chosen['row']['trial']
                                     confirmation_report['paired_loss_differences'] = paired_loss_differences(
                                         evidence['candidates'], chosen['row']['trial'], metric=task.metric)
                                     confirmation_report['paired_variation_note'] = 'Descriptive fold differences; repeated folds are not independent observations or a confidence interval.'
-                            except (ValueError, OSError) as exc:
+                            except (ValueError, OSError, RuntimeError) as exc:
                                 chosen, tie_band, self.selection_details_ = discovery_chosen, discovery_tie, discovery_selection
                                 for key in ('selected_trial','paired_loss_differences','paired_variation_note'):
                                     confirmation_report.pop(key,None)

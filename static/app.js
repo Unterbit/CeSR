@@ -431,7 +431,7 @@ function renderExperimentalControls(disabled=state.running) {
   const experienceOff=$('experience-mode').value==='off';for(const id of ['resume-mode','meta-routing','retain-checkpoints'])$(id).disabled=disabled||experienceOff;
   $('confirmation-repeats').disabled=disabled||mode!=='common_cv';
   if(mode!=='common_cv'){$('experimental-search-note').textContent=policy==='adaptive_multifidelity'?'Experimental screening is enabled; finalist confirmation is off.':'Standard search and selection are active.';return;}
-  const needs=[];if(policy!=='adaptive_multifidelity')needs.push('choose experimental multi-fidelity');if($('experience-mode').value!=='off')needs.push('set local experience to Off');if(state.priorityMode!=='accuracy')needs.push('choose Accuracy first');if($('public-catalogue-id').value)needs.push('turn off contribution for this run');
+  const needs=[];if(policy!=='adaptive_multifidelity')needs.push('choose experimental multi-fidelity');if($('experience-mode').value!=='off')needs.push('set local experience to Off');if($('public-catalogue-id').value)needs.push('turn off contribution for this run');
   $('experimental-search-note').textContent=needs.length?`To use confirmation, ${needs.join(', ')}. Existing local history is kept.`:'Confirmation reserves budget, uses training data, and falls back to discovery CV if incomplete. This mode does not use ensembles or local experience.';
 }
 function feedback(node,kind='shine') {
@@ -478,7 +478,7 @@ function renderCandidateRows(result) {
     const tr=el('tr',c.selected?'selected':'');const name=el('td');name.append(el('span','candidate-name',c.name||human(c.family)||c.pipeline_id||'Candidate'));
     const sub=el('span','candidate-sub',`${c.selected?'SELECTED · ':''}${human(c.representation||'')}${c.stage==='screen'?' · screening only':''}`);
     if(c.pareto_optimal===true){const tag=el('span','pareto-label','PARETO');tag.title='No other measured resource-feasible candidate is as good or better on all three objectives and better on at least one.';sub.append(tag);}name.append(sub);
-    const score=el('td');score.append(el('span','candidate-score',formatScore(c.score,metric)));if(candidateComplete(c)&&finite(c.score)&&max>min){const track=el('div','score-bar'),fill=el('span');fill.style.width=`${Math.max(0,Math.min(100,15+85*(lower?(max-c.score)/(max-min):(c.score-min)/(max-min))))}%`;track.append(fill);score.append(track);}
+    const score=el('td');score.append(el('span','candidate-score',formatScore(c.score,metric)));if(result.score_kind==='confirmation_cv'&&finite(c.confirmation_score))score.append(el('div','small muted',`Confirmation CV: ${formatScore(c.confirmation_score,metric)}`));if(candidateComplete(c)&&finite(c.score)&&max>min){const track=el('div','score-bar'),fill=el('span');fill.style.width=`${Math.max(0,Math.min(100,15+85*(lower?(max-c.score)/(max-min):(c.score-min)/(max-min))))}%`;track.append(fill);score.append(track);}
     const status=el('td'),guardExcluded=mode==='preferences'&&c.within_accuracy_guardrail===false,isScreen=c.stage==='screen';status.append(el('span',`pill ${isScreen?(c.status==='complete'?'neutral':'warn'):c.feasible===false||guardExcluded?'warn':candidateComplete(c)?'success':'warn'}`,isScreen?(c.status==='complete'?'Screen':`Screen · ${human(c.status||'unfinished')}`):c.feasible===false?'Limit exceeded':guardExcluded?'Quality guardrail':candidateComplete(c)?'Full CV':human(c.status||'Unfinished')));
     const resource=candidateResources(c);tr.append(name,score,el('td','resource-value',finite(resource.latency)?`${precise.format(resource.latency)} ms`:'—'),el('td','resource-value',formatBytes(resource.size)),status,el('td','small muted',prettySeconds(c.elapsed_s)));return tr;
   }));
@@ -490,13 +490,14 @@ function renderSelectionSummary(result) {
   const strict=selection.mode!=='preferences';node.append(el('strong','',strict?'Accuracy first. ':'Your priorities were applied. '));
   const w=selection.weights_normalized||{};if(!strict)node.append(document.createTextNode(`${Math.round((w.accuracy||0)*100)}% predictive quality · ${Math.round((w.latency||0)*100)}% prediction speed · ${Math.round((w.size||0)*100)}% compactness. `));
   const guard=selection.guardrail||{};
-  if(!strict&&finite(guard.best_cv_score)&&finite(guard.score_limit))node.append(document.createTextNode(`Best eligible CV: ${formatScore(guard.best_cv_score,result.metric)}. Quality boundary: ${formatScore(guard.score_limit,result.metric)}. `));
+  if(!strict&&finite(guard.best_cv_score)&&finite(guard.score_limit))node.append(document.createTextNode(`Best ${result.score_kind==='confirmation_cv'?'confirmation':'eligible'} CV: ${formatScore(guard.best_cv_score,result.metric)}. Quality boundary: ${formatScore(guard.score_limit,result.metric)}. `));
   if(typeof selection.selected_within_guardrail==='boolean'&&!strict)node.append(document.createTextNode(selection.selected_within_guardrail?'The selected model is inside that boundary. ':'No eligible choice met the requested quality boundary. '));
   if(selection.rule)node.append(el('div','small muted',selection.rule));
-  if(result.confirmation?.status==='complete')node.append(el('div','small muted',`Common-fold confirmation completed ${result.confirmation.effective_repeats} repeat(s). Candidate table scores use discovery CV.`));
+  if(result.confirmation?.status==='complete')node.append(el('div','small muted',`Common-fold confirmation completed ${result.confirmation.effective_repeats} repeat(s). Candidate table scores use discovery CV, with confirmation CV shown for finalists.`));
   else if(result.confirmation?.status==='fallback')node.append(el('div','small muted','Confirmation did not complete. The original discovery CV was used for selection.'));
 }
 function renderTradeoffChart(result,rows) {
+  if(result.score_kind==='confirmation_cv'){const holder=$('tradeoff-chart');holder.hidden=true;holder.replaceChildren();return;}
   const points=rows.filter(c=>candidateComplete(c)&&c.feasible!==false&&finite(c.score)&&finite(candidateResources(c).latency)&&finite(candidateResources(c).size));
   const holder=$('tradeoff-chart');holder.hidden=points.length<2;holder.replaceChildren();if(points.length<2)return;
   const metric=result.metric,lower=['rmse','mae','log_loss'].includes(metric),width=600,height=205,left=70,right=21,top=20,bottom=40;

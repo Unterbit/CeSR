@@ -152,9 +152,9 @@ class SearchSettings:
             raise ValueError("Confirmation must be off or common_cv with one to three repeats.")
         if self.confirmation_mode == "common_cv" and (
                 self.search_policy != "adaptive_multifidelity" or self.ensemble or
-                self.selection_mode != "accuracy" or self.selection_tolerance != 0 or
+                self.selection_tolerance != 0 or
                 self.experience_mode != "off" or self.history_path or self.retain_candidates):
-            raise ValueError("Common confirmation currently requires adaptive_multifidelity, strict accuracy selection, no ensemble, no experience/history and no candidate retention.")
+            raise ValueError("Common confirmation currently requires adaptive_multifidelity, zero selection tolerance, no ensemble, no experience/history and no candidate retention.")
         if self.anchor_count < 1:
             raise ValueError("At least one protected anchor is required.")
         if not isinstance(self.retain_candidates, bool):
