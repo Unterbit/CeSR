@@ -45,7 +45,15 @@ def main():
             'environment_digest':spec['environment_digest'],'registry_digest':spec['registry_digest'],'training_fingerprint':fingerprint,
             'training_cv_accuracy':engine.report_['validation_score'],'selected':engine.report_['selected_pipeline']['id'],'search_elapsed_s':engine.report_['search']['elapsed_s'],
             'trials':engine.report_['search']['n_trials'],'model_export_verified':True,'independent_test_used':False}
-    if public:report.update(openml_id=d['openml_id'],lineage=d['lineage'],source_sha256=d['sha256'])
+    if public:
+        from paretosignal.automl.experience import ExperienceStore
+        # Leave room for SQLite's temporary journal suffix on Windows.
+        frozen=a.out/'ev.db'
+        store=ExperienceStore(a.out/'experience.sqlite3',read_only=True)
+        try:store.backup(frozen)
+        finally:store.close()
+        report.update(openml_id=d['openml_id'],lineage=d['lineage'],source_sha256=d['sha256'],
+                      experience_sha256=hashlib.sha256(frozen.read_bytes()).hexdigest())
     else:report['catalogue_id']=d['catalogue_id']
     (a.out/'receipt.json').write_text(json.dumps(report,sort_keys=True,indent=2,allow_nan=False)+'\n')
 if __name__=='__main__':main()

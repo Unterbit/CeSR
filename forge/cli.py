@@ -22,6 +22,9 @@ def main(argv=None):
     public.add_argument('--budget',type=float,default=20);public.add_argument('--seeds',type=int,default=1)
     public.add_argument('--threads',type=int,default=1);public.add_argument('--max-datasets',type=int)
     public.add_argument('--exclude-lineage',action='append',default=[]);public.add_argument('--dry-run',action='store_true')
+    seed_snapshot=sub.add_parser('snapshot-development',help='Build a local ledger from verified public development jobs')
+    seed_snapshot.add_argument('--workspace',required=True,type=Path);seed_snapshot.add_argument('--out',required=True,type=Path)
+    seed_snapshot.add_argument('--exclude-lineage',action='append',default=[]);seed_snapshot.add_argument('--max-jobs',type=int,default=100)
     snapshot=sub.add_parser('snapshot');snapshot.add_argument('--endpoint',required=True);snapshot.add_argument('--out',required=True,type=Path);snapshot.add_argument('--allow-loopback-http',action='store_true')
     train=sub.add_parser('train-cortex',help='Fit a candidate from a local accepted export; this does not approve or publish it')
     train.add_argument('--snapshot',required=True,type=Path);train.add_argument('--out',required=True,type=Path);train.add_argument('--exclude-catalogue-id',action='append',default=[]);train.add_argument('--include-private-reviewed',action='store_true',help='Include only separately reviewed private aggregates meeting per-cell suppression thresholds');train.add_argument('--endpoint');train.add_argument('--allow-loopback-http',action='store_true')
@@ -35,7 +38,10 @@ def main(argv=None):
     release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--vault-directory',type=Path,help='Windows DPAPI passphrase vault; otherwise use CESR_SIGNING_PASSPHRASE');release.add_argument('--reader-token-file',type=Path,help='Protected reader credential file; otherwise use CESR_FORGE_READER_TOKEN');release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
     args=p.parse_args(argv)
     try:
-        if args.command=='validate-cortex':
+        if args.command=='snapshot-development':
+            from .development_snapshot import build_snapshot
+            result=build_snapshot(args.workspace,args.out,excluded=args.exclude_lineage,max_jobs=args.max_jobs)
+        elif args.command=='validate-cortex':
             from .meta_validation import validate_grouped
             from paretosignal.cortex.packages import read_bounded_file
             if args.out.exists():raise ValueError('Output already exists')

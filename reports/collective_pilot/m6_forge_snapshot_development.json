@@ -1,0 +1,55 @@
+{
+  "checkpoint_imported": false,
+  "excluded_iris_jobs": 2,
+  "excluded_lineages": [],
+  "experience_sha256": "8460756df7a9dffc5ba014de95b2c2de0f2dabdc5711ac951e52d56e6f0160d9",
+  "first_snapshot_jobs_failed": 3,
+  "format": 1,
+  "incumbent_imported": false,
+  "independent_test_used": false,
+  "initial_failure": "Windows SQLite backup journal exceeded deep workspace path limit; shortened filename and reran.",
+  "jobs": 3,
+  "kind": "local_public_development_snapshot",
+  "notice": "Local training-CV development evidence only; no policy or publication approval.",
+  "omitted_by_limit": 0,
+  "source_row_counts": {
+    "configurations": 21,
+    "datasets": 3,
+    "fold_observations": 63,
+    "runs": 3,
+    "trials": 21
+  },
+  "sources": [
+    {
+      "experience_sha256": "89156f546944d9b1db123b65e432c966c2934ba6e163a41cbefc5d5de0bd9daa",
+      "job_id": "f1d8fcc98135ccd8597a1237eba4bef544278b2ff61e8567db98b2240f18c81a",
+      "lineage": "uci.iris",
+      "openml_id": 61,
+      "receipt_sha256": "3fc33926c86331c38dcddd9d7357eec664d31a635fc0a4887154b0b5f04ab4c5"
+    },
+    {
+      "experience_sha256": "f8e8620f5d01b7078b27f15c767c78a54cd92eac31bc105189a36e9b2a0ed68a",
+      "job_id": "2ab9ee501367839c562cf1658f386b8612d8b4fbcabb892a7afe17b212ad16ac",
+      "lineage": "uci.wine-recognition",
+      "openml_id": 187,
+      "receipt_sha256": "9dd8bf02ce209cb666916350f597905c87aee2c09d05ddbbf916589022bb37e2"
+    },
+    {
+      "experience_sha256": "63d29be42af3d7d82306ebca1158029b363c8b01f0e54630bfc39f9d2b85d189",
+      "job_id": "bff2fd9fda02338fb97b4f400e488c848e55c315991ce4cb1b0041989d9063a4",
+      "lineage": "uci.wheat-seeds",
+      "openml_id": 1499,
+      "receipt_sha256": "60610e0cfcbe94c2a2d1d7dc61a8badc6a09d26a58aa2a81bc6f52829be93f08"
+    }
+  ],
+  "synthetic_use": {
+    "fit_save_wall_s": 5.625,
+    "independent_test_used": false,
+    "limitation": "Single synthetic development integration check; not transfer-effectiveness evidence.",
+    "reload_verified": true,
+    "selected": "classification.tabular.raw.logistic",
+    "snapshot_unchanged": true,
+    "source_lineages": 3,
+    "training_cv_score": 0.9
+  }
+}

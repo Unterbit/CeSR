@@ -129,6 +129,10 @@ def validate_receipt(receipt, spec, job_id):
         raise ValueError('Seed receipt lacks approved training provenance or verified export')
     if public and (receipt.get('source_sha256')!=spec['dataset']['sha256'] or receipt.get('lineage')!=spec['dataset']['lineage']):
         raise ValueError('Seed receipt does not match its development source')
+    if public:
+        value=receipt.get('experience_sha256')
+        if not isinstance(value,str) or len(value)!=64 or any(c not in '0123456789abcdef' for c in value):
+            raise ValueError('Seed receipt lacks frozen experience identity')
     score,elapsed,trials=receipt.get('training_cv_accuracy'),receipt.get('search_elapsed_s'),receipt.get('trials')
     if (type(score) not in (int,float) or not math.isfinite(score) or not 0<=score<=1 or
             type(elapsed) not in (int,float) or not math.isfinite(elapsed) or elapsed<0 or
@@ -242,7 +246,11 @@ class Queue:
                     if code==0 and report.is_file():
                         try:
                             if report.stat().st_size>65536:raise ValueError('Seed receipt too large')
-                            raw=report.read_bytes();validate_receipt(json.loads(raw),spec,row['job_id'])
+                            raw=report.read_bytes();parsed=json.loads(raw);validate_receipt(parsed,spec,row['job_id'])
+                            if spec['dataset'].get('kind')=='openml_development':
+                                frozen=directory/'ev.db'
+                                if frozen.is_symlink() or frozen.stat().st_size>64*1024*1024 or hashlib.sha256(frozen.read_bytes()).hexdigest()!=parsed['experience_sha256']:
+                                    raise ValueError('Frozen development experience changed')
                             status='succeeded';reason=None;receipt=hashlib.sha256(raw).hexdigest()
                         except (ValueError,TypeError,KeyError,OSError,json.JSONDecodeError):
                             reason='invalid_receipt'

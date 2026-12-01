@@ -85,7 +85,8 @@ def test_openml_receipt_binds_source_and_cannot_be_projected(tmp_path,monkeypatc
         'seed':spec['seed'],'budget_s':spec['budget_s'],'source_digest':spec['source_digest'],
         'environment_digest':spec['environment_digest'],'registry_digest':spec['registry_digest'],
         'model_export_verified':True,'independent_test_used':False,'training_cv_accuracy':.8,
-        'search_elapsed_s':2.,'trials':3,'selected':'classification.tabular.raw.logistic'}
+        'search_elapsed_s':2.,'trials':3,'selected':'classification.tabular.raw.logistic',
+        'experience_sha256':'1'*64}
     assert validate_receipt(receipt,spec,job_id)
     for key in ('source_sha256','training_fingerprint','lineage'):
         with pytest.raises(ValueError):validate_receipt({**receipt,key:'tampered'},spec,job_id)
