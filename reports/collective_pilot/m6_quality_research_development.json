@@ -1,0 +1,67 @@
+{
+  "activated": false,
+  "activation_status": "not_eligible",
+  "completed_folds": 3,
+  "environment_digest": "bb58d0e1cce8e0be6a97c78b9b8ca3b2dfcf09afb397dd0206c148fc621e1fd8",
+  "fold_status_counts": {
+    "complete": 3
+  },
+  "folds": [
+    {
+      "coverage_complete": true,
+      "known_candidates": 4,
+      "lineage": "7a4a7d1bb4f93844c40136875b9ab80f7813cb762bb8580473f4ce9d9a3cfb13",
+      "observed_candidates": 4,
+      "source_frequency_top1_hit_all_observed": true,
+      "status": "complete",
+      "top1_hit_all_observed": true,
+      "top1_hit_known": true,
+      "uniform_expected_top1_hit_all_observed": 0.25
+    },
+    {
+      "coverage_complete": true,
+      "known_candidates": 4,
+      "lineage": "734417ffdca7332913b544331c1601f656bcaa541ba863f17d175cc16776ac97",
+      "observed_candidates": 4,
+      "source_frequency_top1_hit_all_observed": true,
+      "status": "complete",
+      "top1_hit_all_observed": true,
+      "top1_hit_known": true,
+      "uniform_expected_top1_hit_all_observed": 0.25
+    },
+    {
+      "coverage_complete": true,
+      "known_candidates": 4,
+      "lineage": "74b9ccf83e3ea0d3080adeeba6726ea52764584c280463e40284ec0f40eefcee",
+      "observed_candidates": 4,
+      "source_frequency_top1_hit_all_observed": true,
+      "status": "complete",
+      "top1_hit_all_observed": true,
+      "top1_hit_known": true,
+      "uniform_expected_top1_hit_all_observed": 0.5
+    }
+  ],
+  "folds_per_source": 3,
+  "independent_test_used": false,
+  "kind": "research_only_candidate_conditioned_quality",
+  "limitations": [
+    "Declared lineages may conceal related data.",
+    "Search coverage is non-random; untried candidates are not assigned losses.",
+    "Within-run best observed loss per pipeline favors uneven tuning.",
+    "Probabilities are not calibrated; runtime, censoring, completion, OOD and promotion are not implemented.",
+    "No saved or deployable model is produced; more support alone cannot establish activation."
+  ],
+  "metric": "accuracy",
+  "minimum_activation_lineages": 50,
+  "projection_sha256": "9548f31e1d2e69abf719f174e05c6e2470aa6577721b6996d30729a193ad29ba",
+  "protected_fingerprint_exclusions": 0,
+  "protected_lineage_exclusions": 0,
+  "registry_digest": "36d102d98deba72595edc591ae4122bbeb166dee1c214b6db3fc840396f83e01",
+  "snapshot_sha256": "cdbe3f2d37323eb87ffa19a25148aae1f9d46647d9cf53dfacec3bb09db6bef3",
+  "source_frequency_top1_hits": 3,
+  "source_lineages": 3,
+  "split": "iid",
+  "task": "classification",
+  "top1_hits_all_observed": 3,
+  "uniform_expected_top1_hits": 1.0
+}
