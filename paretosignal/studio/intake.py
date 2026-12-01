@@ -195,13 +195,13 @@ def settings_from_options(options):
     values = dict(PRESETS[preset], folds=3, selection_tolerance=0.0, symbolic="auto", history_path=None,
                   selection_mode="accuracy")
     allowed = {"time_budget_s", "trial_timeout_s", "max_trials", "folds", "seed", "memory_limit_mb", "threads_per_trial", "symbolic",
-               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail", "search_policy", "confirmation_mode", "confirmation_repeats"}
+               "search_depth", "selection_mode", "objective_weights", "accuracy_guardrail", "search_policy", "confirmation_mode", "confirmation_repeats", "confirmation_ensemble"}
     for name in allowed:
         if options.get(name) not in (None, ""):
             values[name] = options[name]
     if values.get('confirmation_mode') == 'common_cv':
-        # The reviewed confirmation policy does not support ensemble selection.
-        values['ensemble'] = False
+        # Ensemble confirmation is explicit; existing plans retain single-model confirmation.
+        values['ensemble'] = values.get('confirmation_ensemble', False)
     settings = SearchSettings(**values)
     settings.validate()
     if settings.time_budget_s > 14400 or settings.max_trials > 2000 or settings.folds > 10:
@@ -418,7 +418,11 @@ def inspect_plan(path, filename, goal, options):
                  {'title':'Screen and promote','description':'Compare candidates on one common training fold, then fully validate selected recipes.'},steps[3]]
     if settings.confirmation_mode == 'common_cv':
         confirmation_explanation = (f'Experimental confirmation requests up to {settings.confirmation_repeats} common-fold repeat(s) for frozen finalists. '
-            'It uses training data, reserves budget, and falls back to discovery CV if incomplete. No ensemble or local experience is used.')
+            'It uses training data, reserves budget, and falls back to discovery CV if incomplete. No local experience is used.')
+        if settings.confirmation_ensemble:
+            confirmation_explanation += ' A frozen ensemble may be compared using nested training-only folds; it requires accuracy-first selection and extra fits. If it wins, its full-training refit must pass verification and resource limits.'
+        else:
+            confirmation_explanation += ' No ensemble is used.'
         if spec.split == 'time':
             confirmation_explanation += ' Confirmation uses distinct rolling time blocks and retains the declared gap; invalid blocks are skipped or fall back.'
         elif spec.split == 'group' and spec.task == 'regression':

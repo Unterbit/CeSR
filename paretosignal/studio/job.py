@@ -56,6 +56,10 @@ def public_result(engine, run_id, audit):
                   and (report.get("validation_score_kind") == "confirmation_cv" or row.get("score") == report.get("validation_score"))
                   and row.get("params") == selected.get("params"))
         row["selected"] = chosen
+        if chosen and report.get('validation_score_kind') == 'confirmation_cv' and selected.get('family') == 'ensemble':
+            row['model_bytes'] = report.get('model_bytes')
+            row['latency_ms_per_row'] = report.get('latency_ms_per_row')
+            row['resource_measurement'] = 'delivered_refit'
         matched |= chosen
     explanation = (f"{selected['name']} had the strongest eligible completed validation result for "
                    f"{METRIC_LABELS.get(report['metric'], report['metric']).lower()}. "
@@ -63,6 +67,9 @@ def public_result(engine, run_id, audit):
     if report.get("validation_score_kind") == "confirmation_cv":
         explanation = (f"{selected['name']} had the strongest completed common-fold confirmation result. "
                        "The model was refitted on all supplied training examples; confirmation still uses training data.")
+        if selected.get('family') == 'ensemble':
+            explanation = (f"{selected['name']} was confirmed on common folds with weights fitted inside each training fold. "
+                           "The verified ensemble was refitted on all supplied training examples; confirmation still uses training data.")
     selection = report.get("selection", {})
     if selection.get("mode") == "preferences":
         explanation = (f"{selected['name']} was selected using your predictive-performance, prediction-speed, and compactness priorities "
@@ -76,7 +83,7 @@ def public_result(engine, run_id, audit):
     if report.get("status") == "baseline_only":
         explanation = "The delivered model is the simple baseline. Review its selection details, completed alternatives, and failures to understand why a more capable candidate was not selected."
     confirmation = report.get('confirmation',{})
-    public_confirmation = {k:confirmation.get(k) for k in ('status','requested_repeats','effective_repeats') if k in confirmation}
+    public_confirmation = {k:confirmation.get(k) for k in ('status','requested_repeats','effective_repeats','ensemble_candidate_status') if k in confirmation}
     return json_safe({"selected": selected, "metric": report["metric"], "metric_label": METRIC_LABELS.get(report["metric"], report["metric"]),
         "score": report["validation_score"], "score_kind": report.get("validation_score_kind", "selection_cv"), "validation_metrics": report.get("validation_metrics", {}),
         "validation_metrics_note": report.get("validation_metrics_note"),

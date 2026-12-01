@@ -1,0 +1,97 @@
+{
+  "kind": "synthetic_ensemble_search_development",
+  "data": "generated TRAIN only; no held-out TEST",
+  "dataset_seed": 24,
+  "dataset_selection": "Chosen during development to exercise the ensemble-winner path.",
+  "rows": 120,
+  "metric": "accuracy",
+  "seed": 42,
+  "folds": 3,
+  "confirmation_repeats": 1,
+  "time_budget_s": 60,
+  "max_trials": 12,
+  "trial_timeout_s": 15,
+  "threads": 1,
+  "arms": [
+    {
+      "mode": "single_model",
+      "selected_pipeline": "classification.tabular.raw.logistic",
+      "score": 0.9416666666666668,
+      "score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "frozen_candidates": [
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "score": 0.9416666666666668
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.qda",
+          "score": 0.9166666666666666
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "score": 0.5
+        }
+      ],
+      "ensemble_candidate_status": null,
+      "ensemble_refit_accepted": null,
+      "trial_attempts": 12,
+      "confirmation_accounting": {
+        "attempted": 3,
+        "completed": 3,
+        "elapsed_s": 2.1869999999180436,
+        "nested_inner_member_fit_starts": 0,
+        "nested_outer_member_refit_starts": 0,
+        "delivery_refit_attempted": 0,
+        "delivery_member_fit_starts": {}
+      },
+      "fit_and_save_elapsed_s": 6.687999999849126,
+      "search_elapsed_s": 4.936999999918044,
+      "peak_worker_tree_rss_mb": 164.72265625,
+      "audit_status": "verified",
+      "reload_predictions": 120
+    },
+    {
+      "mode": "nested_ensemble",
+      "selected_pipeline": "ensemble.convex_oof",
+      "score": 0.9500000000000001,
+      "score_kind": "confirmation_cv",
+      "confirmation_status": "complete",
+      "frozen_candidates": [
+        {
+          "pipeline_id": "classification.tabular.raw.logistic",
+          "score": 0.9416666666666668
+        },
+        {
+          "pipeline_id": "ensemble.convex_oof",
+          "score": 0.9500000000000001
+        },
+        {
+          "pipeline_id": "classification.tabular.raw.baseline",
+          "score": 0.5
+        }
+      ],
+      "ensemble_candidate_status": "frozen",
+      "ensemble_refit_accepted": true,
+      "trial_attempts": 12,
+      "confirmation_accounting": {
+        "attempted": 3,
+        "completed": 3,
+        "elapsed_s": 2.452999999979511,
+        "nested_inner_member_fit_starts": 27,
+        "nested_outer_member_refit_starts": 6,
+        "delivery_refit_attempted": 1,
+        "delivery_member_fit_starts": {
+          "inner": 9,
+          "full": 2
+        }
+      },
+      "fit_and_save_elapsed_s": 8.655999999959022,
+      "search_elapsed_s": 7.109000000171363,
+      "peak_worker_tree_rss_mb": 165.3984375,
+      "audit_status": "verified",
+      "reload_predictions": 120
+    }
+  ],
+  "limitation": "One selected development case; different discovery allocations and selected candidates. No independent performance, regret or speed claim."
+}

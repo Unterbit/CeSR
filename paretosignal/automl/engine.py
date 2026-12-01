@@ -414,7 +414,7 @@ class AutoML:
             confirmation_enabled = self.settings.confirmation_mode == 'common_cv'
             discovery_deadline = min(deadline, started + self.settings.time_budget_s * .60) if confirmation_enabled else deadline
             confirmation_reserve = min(max(0,self.settings.max_trials - 3),
-                max(2,self.settings.finalists) * self.settings.confirmation_repeats) if confirmation_enabled else 0
+                max(2,self.settings.finalists) * self.settings.confirmation_repeats + int(self.settings.confirmation_ensemble)) if confirmation_enabled else 0
             confirmation_report = {'status':'not_requested', 'attempts':[], 'candidates':[], 'protocols':[]}
             confirmation_worker_starts = 0
             confirmation_peak_rss = 0.0
@@ -428,7 +428,7 @@ class AutoML:
             adaptive_trace = None
             if self.settings.search_policy == "adaptive_multifidelity":
                 search_plan.update(fidelity="Protected full-CV anchors; other recipes screen on one common fold at full recipe resource, then promoted recipes complete full CV and verified refitting.",
-                    limitation="Experimental two-rung policy: resource/subsample rungs and nested ensemble confirmation are not implemented; final report and bundle saving can exceed the search deadline.")
+                    limitation="Experimental two-rung policy: resource/subsample rungs are not implemented; final report and bundle saving can exceed the search deadline.")
             self._oof = None
             self.candidate_artifacts_ = []
             unavailable_by_id = {row["id"]: row["reason"] for row in unavailable}
@@ -436,6 +436,8 @@ class AutoML:
                 temp = Path(temp)
                 payload = dict(X=X, y=y, task=task.task, metric=task.metric, n_classes=None if classes is None else len(classes),
                                positive_index=positive, profile=self.profile_, split=task.split, splits=splits)
+                if self.settings.confirmation_ensemble:
+                    payload.update(groups=groups, times=times)
                 dataset_path = temp / "training.joblib"
                 joblib.dump(payload, dataset_path, compress=0)
                 cache = str(temp / "feature-cache") if self.settings.cache_features else None
@@ -946,6 +948,13 @@ class AutoML:
                             experience = None
                             experience_run = None
                         raise RuntimeError("No complete trained model satisfied the task and resource constraints. Increase the budget or inspect the trial failures.")
+                    if (self.settings.confirmation_ensemble and len(self.leaderboard_) < self.settings.max_trials - confirmation_reserve
+                            and time.monotonic() < search_deadline - .1):
+                        ensemble = self._try_ensemble(candidates, y, task, splits, worker, temp, search_deadline, emit, ensemble_ledger)
+                        if ensemble is not None:
+                            successes.append(ensemble)
+                            if ensemble['row'].get('feasible'):
+                                candidates.append(ensemble)
                     chosen, tie_band = self._choose(candidates, y, task)
                     if confirmation_enabled:
                         from .confirmation import confirmation_protocol, freeze_finalists, evaluate_confirmation, paired_loss_differences
@@ -957,10 +966,16 @@ class AutoML:
                             'note':'TRAIN-only confirmation; repeated folds are not independent test evidence. Per-repeat predictions are not retained.'}
                         remaining_slots = self.settings.max_trials - len(self.leaderboard_)
                         preferred_trial = chosen['row']['trial'] if self.settings.selection_mode == 'preferences' else None
+                        ensemble_trial = next((item['row']['trial'] for item in candidates
+                                               if item['row'].get('family') == 'ensemble'), None) if self.settings.confirmation_ensemble else None
+                        if self.settings.confirmation_ensemble:
+                            confirmation_report['ensemble_candidate_status'] = 'frozen' if ensemble_trial is not None else 'unavailable'
                         if preferred_trial is not None:
                             confirmation_report['freeze_rule'] = 'preference_v1'
+                        elif ensemble_trial is not None:
+                            confirmation_report['freeze_rule'] = 'ensemble_v1'
                         frozen = freeze_finalists(candidates, limit=min(self.settings.finalists, remaining_slots),
-                                                  preferred_trial=preferred_trial)
+                                                  preferred_trial=preferred_trial, ensemble_trial=ensemble_trial)
                         if len(frozen) >= 2 and remaining_slots >= len(frozen):
                             try:
                                 protocols = confirmation_protocol(y, task.task, split=task.split, folds=len(splits),
@@ -976,7 +991,7 @@ class AutoML:
                                      'folds':p['folds'], 'membership':[{'fold':i,'train':a.tolist(),'validation':b.tolist()}
                                          for i,(a,b) in enumerate(p['pairs'])]} for p in protocols]
                                 confirmation_report['frozen_trials'] = [item['row']['trial'] for item in frozen]
-                                if remaining_slots < len(frozen) * len(protocols):
+                                if remaining_slots < len(frozen) * len(protocols) + int(ensemble_trial is not None):
                                     raise ValueError('insufficient_trial_slots_for_common_protocol')
                                 # The discovery worker is closed before the confirmation worker starts,
                                 # so the same process-tree memory cap is not doubled.
@@ -993,18 +1008,37 @@ class AutoML:
                                             remaining = confirmation_deadline - time.monotonic()
                                             if remaining <= .1:
                                                 break
-                                            outcome = confirmation_worker.run({'op':'evaluate', 'spec':item['spec'].to_dict(),
+                                            nested = item['row'].get('family') == 'ensemble'
+                                            request = ({'op':'confirm_frozen_ensemble', 'members':item['row']['ensemble_member_recipes'],
+                                                'inner_folds':min(3,len(splits)), 'seed':self.settings.seed, 'gap':task.gap}
+                                                if nested else {'op':'evaluate', 'spec':item['spec'].to_dict(),
                                                 'params':item['row']['params'], 'seed':item['row']['seed'], 'resource':1.0,
-                                                'fold_count':len(splits), 'cache_dir':None, 'refit':False},
-                                                timeout_s=min(effective_timeout,remaining))
-                                            confirmation_report['attempts'].append({'trial':item['row']['trial'],
+                                                'fold_count':len(splits), 'cache_dir':None, 'refit':False})
+                                            fit_starts = {'inner':0,'outer':0}
+                                            def record_nested_event(event):
+                                                if event.get('event') == 'inner_fit': fit_starts['inner'] += 1
+                                                elif event.get('event') == 'outer_refit': fit_starts['outer'] += 1
+                                            outcome = confirmation_worker.run(request,timeout_s=min(effective_timeout,remaining),
+                                                on_event=record_nested_event if nested else None)
+                                            attempt = {'trial':item['row']['trial'],
                                                 'repeat':protocol['repeat'], 'split_sha256':protocol['split_sha256'],
                                                 'status':outcome['status'], 'fold_scores':outcome.get('fold_scores'),
-                                                'elapsed_s':outcome.get('elapsed_s',0.0)})
-                                            emit('confirmation', f"Confirmation for {item['row']['name']}: {outcome['status'].replace('_',' ')}.",
+                                                'elapsed_s':outcome.get('elapsed_s',0.0)}
+                                            if nested and outcome['status'] == 'complete':
+                                                from .nested_ensemble import audit_nested_evidence
+                                                checked = audit_nested_evidence(outcome,request,{**payload,'splits':protocol['pairs']})
+                                                if checked['status'] != 'verified':
+                                                    attempt.update(status='failed', error='Nested confirmation evidence failed validation.')
+                                                else:
+                                                    attempt['fold_scores'] = [fold['score'] for fold in outcome['folds']]
+                                                    attempt['nested_evidence'] = outcome
+                                            if nested:
+                                                attempt['member_fit_starts'] = fit_starts
+                                            confirmation_report['attempts'].append(attempt)
+                                            emit('confirmation', f"Confirmation for {item['row']['name']}: {attempt['status'].replace('_',' ')}.",
                                                  confirmation_attempts=len(confirmation_report['attempts']),
                                                  confirmation_repeat=protocol['repeat'] + 1)
-                                            if outcome['status'] != 'complete':
+                                            if attempt['status'] != 'complete':
                                                 break
                                         confirmation_worker_starts += confirmation_worker.starts
                                         confirmation_peak_rss = max(confirmation_peak_rss, confirmation_worker.peak_rss_mb)
@@ -1019,6 +1053,32 @@ class AutoML:
                                                    loss=by_trial[item['row']['trial']]['loss'],
                                                    fold_scores=by_trial[item['row']['trial']]['fold_scores'])} for item in frozen]
                                     chosen, tie_band = self._choose(confirmed, y, task)
+                                    if chosen['row'].get('family') == 'ensemble':
+                                        from .nested_ensemble import audit_refit_evidence
+                                        remaining = confirmation_deadline - time.monotonic()
+                                        if remaining <= .1:
+                                            raise ValueError('insufficient_time_for_confirmed_ensemble_refit')
+                                        refit_request = {'op':'refit_frozen_ensemble','members':chosen['row']['ensemble_member_recipes'],
+                                            'inner_folds':min(3,len(splits)), 'seed':self.settings.seed, 'gap':task.gap,
+                                            'model_path':str(temp / 'confirmed-ensemble.joblib')}
+                                        refit_starts = {'inner':0,'full':0}
+                                        def record_refit_event(event):
+                                            if event.get('event') == 'inner_fit': refit_starts['inner'] += 1
+                                            elif event.get('event') == 'refit': refit_starts['full'] += 1
+                                        with BoundedWorker(dataset_path, memory_limit_mb=self.settings.memory_limit_mb,
+                                                           threads=self.settings.threads_per_trial) as refit_worker:
+                                            refit = refit_worker.run(refit_request,timeout_s=min(effective_timeout,remaining),on_event=record_refit_event)
+                                            confirmation_worker_starts += refit_worker.starts
+                                            confirmation_peak_rss = max(confirmation_peak_rss,refit_worker.peak_rss_mb)
+                                        confirmation_report['ensemble_refit'] = {k:v for k,v in refit.items() if k not in {'model_path','traceback'}}
+                                        confirmation_report['ensemble_refit']['member_fit_starts'] = refit_starts
+                                        refit_accepted = (refit['status'] == 'complete' and self._feasible(refit)
+                                                and audit_refit_evidence(refit,refit_request,payload)['status'] == 'verified')
+                                        confirmation_report['ensemble_refit']['accepted'] = refit_accepted
+                                        if not refit_accepted:
+                                            raise ValueError('confirmed_ensemble_refit_failed_or_infeasible')
+                                        chosen['result'] = {**chosen['result'], **refit}
+                                        chosen['row'].update(model_bytes=refit['model_bytes'],latency_ms_per_row=refit['latency_ms_per_row'])
                                     self.selection_details_['rule'] = (
                                         'Maximize the weighted preference score inside the common confirmation-CV quality guardrail.'
                                         if self.settings.selection_mode == 'preferences' else
@@ -1036,7 +1096,7 @@ class AutoML:
                     # Equal-weight ensembles are evaluated with the same OOF membership.
                     # Their CV score participates in selection and is explicitly labeled.
                     ensemble_deadline = search_deadline if self.settings.search_policy == "adaptive_multifidelity" else deadline
-                    if (self.settings.ensemble and self.settings.search_policy != "fixed_portfolio" and
+                    if (self.settings.ensemble and not confirmation_enabled and self.settings.search_policy != "fixed_portfolio" and
                             len(self.leaderboard_) < self.settings.max_trials and time.monotonic() < ensemble_deadline - 1):
                         ensemble = self._try_ensemble(candidates, y, task, splits, worker, temp, ensemble_deadline, emit, ensemble_ledger)
                         if ensemble is not None:
@@ -1090,7 +1150,7 @@ class AutoML:
                 experience.close()
                 experience = None
                 experience_run = None
-            physical_trials = sum(not r.get('reused_from_trial_id') for r in self.leaderboard_) + len(confirmation_report['attempts'])
+            physical_trials = sum(not r.get('reused_from_trial_id') for r in self.leaderboard_) + len(confirmation_report['attempts']) + int('ensemble_refit' in confirmation_report)
             complete = [r for r in self.leaderboard_ if r["status"] == "complete" and r["stage"] != "screen"]
             failures = [r for r in self.leaderboard_ if r["status"] not in {"complete", "pruned"}]
             coverage = coverage_report(catalogue, available, shortlist, anchors, self.leaderboard_)
@@ -1098,7 +1158,7 @@ class AutoML:
             if self.settings.search_policy == "fixed_portfolio" and all(
                     s.id in {r.get("pipeline_id") for r in self.leaderboard_} for s in shortlist):
                 stop_reason = "portfolio_attempted"
-            elif physical_trials >= self.settings.max_trials - int(self.settings.ensemble):
+            elif physical_trials >= self.settings.max_trials - int(self.settings.ensemble and not self.settings.confirmation_ensemble):
                 stop_reason = "trial_limit"
             elif selection_budget_remaining <= max(5.0, self.settings.time_budget_s * .05):
                 stop_reason = "time_budget"
@@ -1131,7 +1191,7 @@ class AutoML:
                     "note": "Worker phase intervals include event transport and callback overhead; startup or dispatch is combined. Final report and bundle saving are excluded."},
                 "routing": ranking, "search": {"elapsed_s": elapsed, "budget_s": self.settings.time_budget_s,
                            "n_trials": physical_trials, "n_reused": int(checkpoint_reused), "n_completed": len(complete),
-                           "n_failed": len(failures) + sum(row['status'] not in {'complete','pruned'} for row in confirmation_report['attempts']),
+                           "n_failed": len(failures) + sum(row['status'] not in {'complete','pruned'} for row in confirmation_report['attempts']) + int('ensemble_refit' in confirmation_report and not confirmation_report['ensemble_refit'].get('accepted')),
                            "n_screened": len(probe_results), "optuna_trials": optuna_trials, "worker_starts": starts,
                            "peak_worker_tree_rss_mb": peak_rss, "memory_limit_mb": self.settings.memory_limit_mb,
                            "policy": self.settings.search_policy, "stop_reason": stop_reason,
@@ -1172,7 +1232,11 @@ class AutoML:
                 attempts = confirmation_report['attempts']
                 self.report_['search']['stages']['confirmation'] = {'attempted':len(attempts),
                     'completed':sum(row['status']=='complete' for row in attempts),
-                    'elapsed_s':sum(float(row.get('elapsed_s',0)) for row in attempts)}
+                    'elapsed_s':sum(float(row.get('elapsed_s',0)) for row in attempts),
+                    'nested_inner_member_fit_starts':sum(row.get('member_fit_starts',{}).get('inner',0) for row in attempts),
+                    'nested_outer_member_refit_starts':sum(row.get('member_fit_starts',{}).get('outer',0) for row in attempts),
+                    'delivery_refit_attempted':int('ensemble_refit' in confirmation_report),
+                    'delivery_member_fit_starts':confirmation_report.get('ensemble_refit',{}).get('member_fit_starts',{})}
             self.report_['global_intelligence'] = {**global_trace, 'recipe_proposals_modified': sorted(global_recipes_applied)}
             self.report_["settings"]["experience_path"] = None
             self.report_["settings"]["experience_snapshot_path"] = None
@@ -1185,7 +1249,9 @@ class AutoML:
             self.report_["validation_metrics"] = metric_report(y[mask], self._oof["oof"][mask], task.task,
                 proba=None if self._oof["oof_proba"] is None else self._oof["oof_proba"][mask],
                 decision=None if self._oof["oof_decision"] is None else self._oof["oof_decision"][mask], positive_index=positive, class_names=classes)
-            self.report_["validation_metrics_note"] = ("Pooled discovery-CV OOF diagnostics; selection used separate common confirmation folds."
+            self.report_["validation_metrics_note"] = ("Pooled discovery-CV OOF diagnostics from discovery weights, which may differ from the delivered refit weights; selection used separate common confirmation folds."
+                if confirmation_report['status'] == 'complete' and chosen['row'].get('family') == 'ensemble' else
+                "Pooled discovery-CV OOF diagnostics; selection used separate common confirmation folds."
                 if confirmation_report['status'] == 'complete' else
                 "Pooled OOF diagnostic metrics; the selection objective above is the mean of fold scores.")
             if self.settings.history_path:
@@ -1379,7 +1445,7 @@ class AutoML:
             allowance = guardrail_definition(task.metric, best_single["row"]["score"], self.settings.accuracy_guardrail)["absolute_loss_allowance"]
             if best[0][0] > best_single_loss + allowance:
                 return None
-        elif best[0][0] >= best_single_loss:
+        elif best[0][0] >= best_single_loss and not self.settings.confirmation_ensemble:
             return None
         _, weights, pred, probability, scores, score = best
         chosen_members = [item for item, weight in zip(members, weights) if weight > 0]
@@ -1404,6 +1470,13 @@ class AutoML:
                    complexity=sum(i["row"]["complexity"] for i in chosen_members),
                    validation_score_kind="selection_cv", metric=task.metric,
                    **{k:v for k,v in result.items() if k != "model_path"})
+        if self.settings.confirmation_ensemble:
+            row['ensemble_member_recipes'] = [{'spec':item['spec'].to_dict(), 'params':dict(item['row']['params']),
+                                               'seed':item['row']['seed']} for item in members]
+            row['params'] = {'members':[item['row']['pipeline_id'] for item in members],
+                             'member_trials':[item['row']['trial'] for item in members],
+                             'weight_rule':'nested_inner_oof', 'weight_configurations_evaluated':len(options)}
+            row['discovery_weights'] = list(map(float,weights))
         row["feasible"] = result["status"] == "complete" and self._feasible(row)
         self.leaderboard_.append(row)
         if result["status"] != "complete":

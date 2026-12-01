@@ -372,3 +372,75 @@ def audit_nested_evidence(result, request, data):
         return {'status':'verified','scope':'Recorded split membership, fit counts, option ranking and score aggregation; model predictions and fits were not independently recomputed.'}
     except (KeyError,TypeError,ValueError,OverflowError,IndexError) as exc:
         return {'status':'failed','reason':str(exc)}
+
+
+def _audit_recorded_weight_choice(row, *, members, metric, parent, split, gap, refit):
+    from .metrics import loss_from_score
+    parent = list(parent); parent_set = set(parent); positions = {value:i for i,value in enumerate(parent)}
+    folds = row['inner_membership']
+    if len(folds) != row['inner_folds'] or len(folds) < 2:
+        raise ValueError('Inner fold count is invalid.')
+    seen = set()
+    for index, fold in enumerate(folds):
+        train, valid = fold['train'],fold['validation']
+        if (fold['fold'] != index or len(train) < 2 or len(valid) < 2 or
+                any(isinstance(v,bool) or not isinstance(v,int) or v not in parent_set for v in train+valid) or
+                len(set(train)) != len(train) or len(set(valid)) != len(valid) or
+                set(train).intersection(valid) or seen.intersection(valid)):
+            raise ValueError('Inner fold membership is invalid.')
+        seen.update(valid)
+        if split in {'iid','group'} and set(train).union(valid) != parent_set:
+            raise ValueError('Inner IID/group fold omits training rows.')
+        if split == 'time' and (any(positions[a] >= positions[b] for a,b in zip(train,train[1:])) or
+                any(positions[a] >= positions[b] for a,b in zip(valid,valid[1:])) or
+                max(positions[v] for v in train)+gap >= min(positions[v] for v in valid)):
+            raise ValueError('Inner chronological order or gap is invalid.')
+    if row['inner_oof_rows'] != len(seen) or row['inner_member_fits'] != len(members)*len(folds):
+        raise ValueError('Inner fit or coverage accounting is invalid.')
+    options = _weight_options(len(members)); evidence = row['weight_evidence']
+    if len(evidence) != len(options) or row['weight_configurations_evaluated'] != len(options):
+        raise ValueError('Weight option count is invalid.')
+    ranked=[]
+    for option, record in zip(options,evidence):
+        scores=np.asarray(record['fold_scores'],dtype=float)
+        if record['weights'] != option.tolist() or scores.shape != (len(folds),) or not np.isfinite(scores).all():
+            raise ValueError('Weight option evidence is invalid.')
+        ranked.append((loss_from_score(float(scores.mean()),metric),int(np.count_nonzero(option))))
+    winner=min(range(len(options)),key=lambda index:ranked[index])
+    score_key='weight_fit_fold_scores' if refit else 'inner_fold_scores'
+    count_key='full_member_refits' if refit else 'outer_member_refits'
+    if (row['weights'] != options[winner].tolist() or row[score_key] != evidence[winner]['fold_scores'] or
+            row[count_key] != int(np.count_nonzero(options[winner]))):
+        raise ValueError('Recorded weights do not follow the inner-OOF rule.')
+
+
+def audit_recorded_ensemble(result, request, data, *, outer_membership=None):
+    """Check saved evidence without source labels; group/time identity needs source metadata."""
+    try:
+        refit = outer_membership is None
+        expected_selection = 'training_oof_only' if refit else 'inner_oof_only'
+        if (result.get('status') != 'complete' or result.get('weight_selection') != expected_selection or
+                result.get('recipe_policy_sha256') != _policy_digest(request,data)):
+            raise ValueError('Ensemble status, frozen recipes or policy do not match.')
+        members=request['members']; n=data['n_rows']; split=data['split']; gap=request.get('gap',0)
+        if not isinstance(members,list) or not 2 <= len(members) <= 4 or not isinstance(n,int) or n < 1:
+            raise ValueError('Ensemble member or row count is invalid.')
+        if refit:
+            if result.get('export_verified') is not True:
+                raise ValueError('The full training refit was not export verified.')
+            _audit_recorded_weight_choice(result,members=members,metric=data['metric'],parent=range(n),split=split,gap=gap,refit=True)
+        else:
+            folds=result['folds']
+            if len(folds) != len(outer_membership) or not folds:
+                raise ValueError('Outer fold count is invalid.')
+            for index,(row,outer) in enumerate(zip(folds,outer_membership)):
+                if row['fold'] != index or row['outer_train'] != outer['train'] or row['outer_validation'] != outer['validation']:
+                    raise ValueError('Nested ensemble did not use the declared common outer folds.')
+                _audit_recorded_weight_choice(row,members=members,metric=data['metric'],parent=outer['train'],split=split,gap=gap,refit=False)
+                if not np.isfinite(float(row['score'])):
+                    raise ValueError('Outer score is invalid.')
+            if not np.isclose(float(result['score']),np.mean([row['score'] for row in folds]),rtol=0,atol=1e-12):
+                raise ValueError('Outer mean score is invalid.')
+        return {'status':'verified','scope':'Recorded boundaries and weight ranking; group/time identity and model predictions require source metadata.'}
+    except (KeyError,TypeError,ValueError,OverflowError,IndexError) as exc:
+        return {'status':'failed','reason':str(exc)}

@@ -47,12 +47,26 @@ def confirmation_protocol(y, task, *, split, folds, seed, repeats, groups=None, 
     return protocols
 
 
-def freeze_finalists(candidates, *, limit, preferred_trial=None):
+def freeze_finalists(candidates, *, limit, preferred_trial=None, ensemble_trial=None):
     """Freeze full-CV feasible recipes before any confirmation is evaluated."""
-    eligible = [item for item in candidates if item.get('spec') is not None
+    eligible = [item for item in candidates if (item.get('spec') is not None or
+                (ensemble_trial is not None and item['row'].get('trial') == ensemble_trial))
                 and item['row'].get('status') == 'complete' and item['row'].get('feasible')
                 and item['row'].get('stage') != 'screen' and item['row'].get('export_verified')]
     ranked = sorted(eligible, key=lambda item:(item['row']['loss'], item['row']['trial']))
+    if ensemble_trial is not None:
+        ensemble = next((item for item in ranked if item['row']['trial'] == ensemble_trial and item['row'].get('family') == 'ensemble'), None)
+        if ensemble is None:
+            raise ValueError('The frozen ensemble is not eligible for confirmation.')
+        baseline = next((item for item in ranked if item['row'].get('family') == 'baseline'), None)
+        best_single = next((item for item in ranked if item['row']['trial'] != ensemble_trial), None)
+        ordered = ([best_single] if best_single is not None else []) + [ensemble] + ([baseline] if baseline is not None else []) + ranked
+        chosen, seen = [], set()
+        for item in ordered:
+            trial = item['row']['trial']
+            if trial not in seen and len(chosen) < limit:
+                chosen.append(item); seen.add(trial)
+        return chosen
     if preferred_trial is not None:
         preferred = next((item for item in ranked if item['row']['trial'] == preferred_trial), None)
         if preferred is None:

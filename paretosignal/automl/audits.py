@@ -133,6 +133,14 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         limit = min(settings['finalists'],available_slots)
         preference_mode = settings.get('selection_mode', 'accuracy') == 'preferences'
         preferred_trial = None
+        ensembles = [row for row in eligible if row.get('family') == 'ensemble'] if settings.get('confirmation_ensemble') else []
+        if len(ensembles) > 1:
+            raise ValueError('Multiple experimental ensembles are not supported.')
+        ensemble_trial = ensembles[0]['trial'] if ensembles else None
+        if settings.get('confirmation_ensemble') and evidence.get('ensemble_candidate_status') != ('frozen' if ensemble_trial is not None else 'unavailable'):
+            raise ValueError('Recorded ensemble availability does not match discovery evidence.')
+        if ensemble_trial is not None and evidence.get('freeze_rule') != 'ensemble_v1':
+            raise ValueError('Missing or unsupported ensemble finalist rule.')
         if preference_mode:
             from .selection import candidate_preferences
             if evidence.get('freeze_rule') != 'preference_v1':
@@ -143,7 +151,7 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
                 raise ValueError('No eligible discovery preference winner.')
             preferred_trial = eligible[discovery['ranked_indices'][0]]['trial']
         expected = freeze_finalists([{'spec':True,'row':row} for row in eligible],limit=limit,
-                                    preferred_trial=preferred_trial)
+                                    preferred_trial=preferred_trial,ensemble_trial=ensemble_trial)
         if ids != [item['row']['trial'] for item in expected]:
             raise ValueError('Recorded finalists differ from the frozen discovery-CV rule.')
         validation = report.get('validation', {})
@@ -182,6 +190,40 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
             hashes.add(protocol['split_sha256'])
             partitions.add(partition)
         frozen = [{'row':by_trial[trial]} for trial in ids]
+        if ensemble_trial is not None:
+            from .nested_ensemble import audit_recorded_ensemble
+            ensemble = by_trial[ensemble_trial]; recipes = ensemble['ensemble_member_recipes']
+            member_ids = ensemble['params']['member_trials']
+            if (len(member_ids) != len(recipes) or len(set(member_ids)) != len(member_ids)
+                    or ensemble['params'].get('weight_rule') != 'nested_inner_oof'
+                    or ensemble['params'].get('members') != [recipe['spec']['id'] for recipe in recipes]):
+                raise ValueError('Frozen ensemble member identities are invalid.')
+            for trial,recipe in zip(member_ids,recipes):
+                member=by_trial.get(trial)
+                if (member is None or recipe['spec']['id'] != member['pipeline_id'] or
+                        any(recipe['spec'].get(key) != member.get(key) for key in ('family','representation','backend')) or
+                        recipe['spec'].get('task') != report['task']['task'] or
+                        recipe['spec'].get('input_kind') != report['task']['input_kind'] or
+                        recipe['params'] != member['params'] or recipe['seed'] != member['seed']):
+                    raise ValueError('Frozen ensemble recipe does not match discovery evidence.')
+            classes=report.get('classes'); positive=1
+            if classes is not None and report.get('positive_label') is not None:
+                positive=next(index for index,value in enumerate(classes) if str(value)==str(report['positive_label']))
+            nested_data={'task':report['task']['task'], 'metric':report['metric'], 'split':validation['strategy'],
+                         'n_classes':None if classes is None else len(classes), 'positive_index':positive,
+                         'n_rows':report.get('profile',{}).get('n_rows')}
+            nested_request={'members':recipes,'inner_folds':min(3,validation['folds']),
+                            'seed':settings['seed'],'gap':report['task'].get('gap',0)}
+            for protocol in protocols:
+                attempt=next((item for item in evidence['attempts'] if item.get('trial')==ensemble_trial and item.get('repeat')==protocol['repeat']),None)
+                if attempt is None or 'nested_evidence' not in attempt:
+                    raise ValueError('Missing nested ensemble confirmation evidence.')
+                nested=attempt['nested_evidence']
+                if (audit_recorded_ensemble(nested,nested_request,nested_data,outer_membership=protocol['membership'])['status'] != 'verified'
+                        or attempt.get('fold_scores') != [row['score'] for row in nested['folds']]
+                        or attempt.get('member_fit_starts') != {'inner':sum(row['inner_member_fits'] for row in nested['folds']),
+                                                                'outer':sum(row['outer_member_refits'] for row in nested['folds'])}):
+                    raise ValueError('Recorded nested ensemble evidence is invalid.')
         recomputed = evaluate_confirmation(frozen, protocols, evidence['attempts'], metric=report['metric'])
         if recomputed['status'] != 'complete':
             raise ValueError(recomputed['reason'])
@@ -203,6 +245,21 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         selected_row = next((row for row in recomputed['candidates'] if row['trial'] == selected), None)
         if selected_row is None or not _finite(report.get('validation_score')) or not math.isclose(selected_row['score'],float(report['validation_score']),rel_tol=0,abs_tol=1e-12):
             raise ValueError('Selected score does not match confirmation evidence.')
+        if selected == ensemble_trial:
+            refit=evidence.get('ensemble_refit',{})
+            if (not refit.get('accepted') or audit_recorded_ensemble(refit,nested_request,nested_data)['status'] != 'verified'
+                    or refit.get('member_fit_starts') != {'inner':refit.get('inner_member_fits'),'full':refit.get('full_member_refits')}):
+                raise ValueError('The selected ensemble lacks a valid verified full-TRAIN refit.')
+            size,latency=refit.get('model_bytes'),refit.get('latency_ms_per_row')
+            if (not _finite(size) or float(size) <= 0 or not _finite(latency) or float(latency) < 0 or
+                    not _finite(report.get('model_bytes')) or float(size) != float(report['model_bytes']) or
+                    not _finite(report.get('latency_ms_per_row')) or
+                    not math.isclose(float(latency),float(report['latency_ms_per_row']),rel_tol=0,abs_tol=1e-12)):
+                raise ValueError('Selected ensemble resource measurements do not match its refit.')
+            max_size=report['task'].get('max_model_mb');max_latency=report['task'].get('max_latency_ms')
+            if ((max_size is not None and float(size) / 1024**2 > float(max_size)) or
+                    (max_latency is not None and float(latency) > float(max_latency))):
+                raise ValueError('Selected ensemble refit exceeds the declared resource limits.')
         preference = None
         if preference_mode:
             confirmed = [{'row':dict(by_trial[row['trial']], score=row['score'], loss=row['loss'])}
@@ -229,7 +286,7 @@ def audit_common_confirmation(report, eligible, *, discovery_trials):
         return {'status':'verified', 'candidates':recomputed['candidates'], 'selected_trial':selected,
                 'preference_audit':preference,
                 'scope':'Recomputed recorded TRAIN-CV scores and index boundaries; group/time identity requires separate source metadata.'}
-    except (KeyError,TypeError,ValueError,OverflowError) as exc:
+    except (KeyError,TypeError,ValueError,OverflowError,StopIteration) as exc:
         return {'status':'failed', 'reason':str(exc)}
 
 
@@ -257,7 +314,7 @@ def summarize_run(report, trace=None, routing=None):
     elapsed = float(search.get("elapsed_s", 0) or 0)
     budget = float(search.get("budget_s", settings.get("time_budget_s", 0)) or 0)
     unused = max(0.0, budget - elapsed)
-    n_trials = (sum(not r.get("reused_from_trial_id") for r in rows) + len(report.get('confirmation',{}).get('attempts',[]))) if rows else int(search.get("n_trials", 0))
+    n_trials = (sum(not r.get("reused_from_trial_id") for r in rows) + len(report.get('confirmation',{}).get('attempts',[])) + int('ensemble_refit' in report.get('confirmation',{}))) if rows else int(search.get("n_trials", 0))
     max_trials = search.get("effective_max_trials", settings.get("max_trials"))
     stop = search.get("stopping_reason", search.get("stop_reason"))
     inferred = not bool(stop)

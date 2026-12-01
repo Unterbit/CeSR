@@ -11,8 +11,8 @@ from sklearn.datasets import make_classification
 from paretosignal.studio.server import create_app
 
 
-def dataset():
-    X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=21)
+def dataset(seed=21):
+    X,y=make_classification(n_samples=120,n_features=5,n_informative=4,n_redundant=0,random_state=seed)
     frame=pd.DataFrame(X,columns=[f'feature_{i}' for i in range(5)]);frame['outcome']=y
     return frame.to_csv(index=False)
 
@@ -57,6 +57,16 @@ def test_confirmed_plan_is_explicit_and_invalid_combinations_do_not_touch_histor
         preferred_settings=reviewed_preferences.json()['plan']['settings']
         assert preferred_settings['selection_mode']=='preferences' and preferred_settings['objective_weights']==weights
         assert preferred_settings['accuracy_guardrail']==.1 and preferred_settings['confirmation_mode']=='common_cv'
+        ensemble=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(confirmation_ensemble=True)})
+        assert ensemble.status_code==200,ensemble.text
+        assert ensemble.json()['plan']['settings']['confirmation_ensemble'] is True
+        assert ensemble.json()['plan']['settings']['ensemble'] is True
+        assert 'nested training-only folds' in ensemble.json()['plan']['confirmation_explanation']
+        assert ensemble.json()['plan_token'] != plan['plan_token']
+        invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
+            'options':options(confirmation_ensemble=True,selection_mode='preferences')})
+        assert invalid.status_code==422 and 'accuracy-first' in invalid.json()['detail']
         invalid=client.post('/api/interpret',json={'dataset_id':prior['dataset_id'],'goal':'Predict outcome',
             'options':options(confirmation_repeats=4)})
         assert invalid.status_code==422
@@ -91,6 +101,32 @@ def test_studio_runs_reviewed_confirmation_and_exports_reviewed_plan(tmp_path):
             reviewed=json.loads(bundle.read('training_plan.json'))
             assert reviewed['plan']['settings']['confirmation_mode']=='common_cv'
             assert reviewed['plan']['settings']['confirmation_repeats']==2
+
+
+def test_studio_runs_explicit_nested_ensemble_confirmation(tmp_path):
+    with TestClient(create_app(tmp_path/'workspace')) as client:
+        opts=options(confirmation_ensemble=True,confirmation_repeats=1,time_budget_s=60,max_trials=14)
+        response=client.post('/api/inspect',files={'dataset':('train.csv',dataset(24))},
+            data={'goal':'Predict outcome','options':json.dumps(opts)})
+        assert response.status_code==200,response.text
+        plan=response.json();assert plan['ready'] and plan['plan']['settings']['confirmation_ensemble']
+        started=client.post('/api/runs',json={'dataset_id':plan['dataset_id'],'plan_token':plan['plan_token']})
+        assert started.status_code==200,started.text
+        run_id=started.json()['run_id'];deadline=time.monotonic()+90
+        while time.monotonic()<deadline:
+            run=client.get('/api/runs/'+run_id).json()
+            if run['status']!='running':break
+            time.sleep(.15)
+        assert run['status']=='complete',run
+        result=run['result']
+        assert result['confirmation']['status']=='complete',result['confirmation']
+        assert result['confirmation']['ensemble_candidate_status']=='frozen'
+        assert result['audit']['selection']['confirmation_audit']['status']=='verified'
+        assert sum(bool(row['selected']) for row in result['leaderboard'])==1
+        exported=client.get(result['downloads']['model']);assert exported.status_code==200
+        with zipfile.ZipFile(io.BytesIO(exported.content)) as bundle:
+            reviewed=json.loads(bundle.read('training_plan.json'))
+            assert reviewed['plan']['settings']['confirmation_ensemble'] is True
 
 
 def test_studio_explains_time_and_group_confirmation_boundaries(tmp_path):

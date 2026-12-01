@@ -69,6 +69,7 @@ class SearchSettings:
     search_policy: str = "coverage_first"
     confirmation_mode: str = "off"
     confirmation_repeats: int = 1
+    confirmation_ensemble: bool = False
     anchor_count: int = 6
     candidate_ids: list[str] | None = None
     candidate_parameters: dict[str, dict[str, Any]] | None = None
@@ -150,11 +151,15 @@ class SearchSettings:
             raise ValueError("Search policy must be coverage_first, legacy, fixed_portfolio, or adaptive_multifidelity.")
         if self.confirmation_mode not in {"off", "common_cv"} or not 1 <= self.confirmation_repeats <= 3:
             raise ValueError("Confirmation must be off or common_cv with one to three repeats.")
+        if not isinstance(self.confirmation_ensemble, bool):
+            raise ValueError("confirmation_ensemble must be a boolean.")
+        if self.confirmation_ensemble and (self.confirmation_mode != "common_cv" or not self.ensemble or self.selection_mode != "accuracy" or self.finalists < 2):
+            raise ValueError("Experimental ensemble confirmation requires common_cv, ensemble enabled, accuracy-first selection and at least two finalists.")
         if self.confirmation_mode == "common_cv" and (
-                self.search_policy != "adaptive_multifidelity" or self.ensemble or
+                self.search_policy != "adaptive_multifidelity" or (self.ensemble and not self.confirmation_ensemble) or
                 self.selection_tolerance != 0 or
                 self.experience_mode != "off" or self.history_path or self.retain_candidates):
-            raise ValueError("Common confirmation currently requires adaptive_multifidelity, zero selection tolerance, no ensemble, no experience/history and no candidate retention.")
+            raise ValueError("Common confirmation requires adaptive_multifidelity, zero selection tolerance, supported ensemble settings, no experience/history and no candidate retention.")
         if self.anchor_count < 1:
             raise ValueError("At least one protected anchor is required.")
         if not isinstance(self.retain_candidates, bool):
