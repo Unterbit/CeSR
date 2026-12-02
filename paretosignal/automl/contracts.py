@@ -74,8 +74,11 @@ class SearchSettings:
     candidate_ids: list[str] | None = None
     candidate_parameters: dict[str, dict[str, Any]] | None = None
     retain_candidates: bool = False
+    experimental_models: bool = False
 
     def validate(self) -> None:
+        if not isinstance(self.experimental_models, bool):
+            raise ValueError('Experimental model selection must be true or false.')
         if self.meta_routing not in {"heuristic", "neighbors"}:
             raise ValueError("Meta-routing must be heuristic or neighbors.")
         if self.meta_routing == "neighbors" and self.experience_mode == "off":

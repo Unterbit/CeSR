@@ -56,6 +56,7 @@ def parser() -> argparse.ArgumentParser:
     train.add_argument("--symbolic", choices=["auto", "on", "off"], default="auto")
     train.add_argument("--no-ensemble", action="store_true")
     train.add_argument("--no-signal-backends", action="store_true")
+    train.add_argument("--experimental-models", action="store_true", help="Enable experimental model families for this search.")
     train.add_argument("--routing", choices=["adaptive", "uniform"], default="adaptive")
     train.add_argument("--search-policy", choices=["coverage_first", "legacy", "adaptive_multifidelity"], default="coverage_first",
                        help="Search allocation policy; adaptive_multifidelity is experimental and opt-in.")
@@ -282,7 +283,7 @@ def _train(args):
         trial_timeout_s=args.trial_timeout, memory_limit_mb=args.memory_mb,
         threads_per_trial=args.threads, exploration_fraction=args.exploration,
         selection_tolerance=args.tolerance, ensemble=not args.no_ensemble,
-        symbolic=args.symbolic, signal_backends=not args.no_signal_backends,
+        symbolic=args.symbolic, signal_backends=not args.no_signal_backends, experimental_models=args.experimental_models,
         history_path=args.history, routing=args.routing, search_policy=args.search_policy,
         confirmation_mode=args.confirmation_mode, confirmation_repeats=args.confirmation_repeats, confirmation_ensemble=args.confirmation_ensemble, experience_mode=args.experience_mode,
         experience_path=args.experience_path, resume_mode=args.resume_mode, retain_checkpoints=args.retain_checkpoints, meta_routing=args.meta_routing, lineage_id=args.lineage_id,

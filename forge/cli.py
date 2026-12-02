@@ -27,6 +27,16 @@ def main(argv=None):
     seed_snapshot=sub.add_parser('snapshot-development',help='Build a local ledger from verified public development jobs')
     seed_snapshot.add_argument('--workspace',required=True,type=Path);seed_snapshot.add_argument('--out',required=True,type=Path)
     seed_snapshot.add_argument('--exclude-lineage',action='append',default=[]);seed_snapshot.add_argument('--max-jobs',type=int,default=100)
+    benchmark=sub.add_parser('benchmark-register',help='Register a matched local cold versus neighbor-history study')
+    benchmark.add_argument('--manifest',type=Path,required=True);benchmark.add_argument('--experience',type=Path,required=True)
+    benchmark.add_argument('--out',type=Path,required=True);benchmark.add_argument('--budget',type=float,default=30)
+    benchmark.add_argument('--max-trials',type=int,default=10);benchmark.add_argument('--folds',type=int,default=3)
+    benchmark.add_argument('--threads',type=int,default=1);benchmark.add_argument('--seed',type=int,action='append')
+    benchmark.add_argument('--experimental-models',action='store_true')
+    benchmark.add_argument('--cortex-package',type=Path,help='Optional signed experimental pilot policy')
+    benchmark.add_argument('--cortex-keys',type=Path,help='Pinned public-key configuration for the signed policy')
+    benchmark_report=sub.add_parser('benchmark-summary',help='Show a sealed matched-history comparison after evaluation')
+    benchmark_report.add_argument('--out',type=Path,required=True)
     for action in ('study-register','study-train','study-seal','study-evaluate','study-close-interrupted'):
         study=sub.add_parser(action,help='Use the existing local registered-study boundary')
         study.add_argument('--out',type=Path,required=True)
@@ -46,7 +56,17 @@ def main(argv=None):
     release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--vault-directory',type=Path,help='Windows DPAPI passphrase vault; otherwise use CESR_SIGNING_PASSPHRASE');release.add_argument('--reader-token-file',type=Path,help='Protected reader credential file; otherwise use CESR_FORGE_READER_TOKEN');release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
     args=p.parse_args(argv)
     try:
-        if args.command.startswith('study-'):
+        if args.command=='benchmark-register':
+            from .benchmark import register
+            from paretosignal.automl.audit_protocol import read_json
+            result=register(read_json(args.manifest),args.experience,args.out,repo=Path(__file__).resolve().parents[1],
+                budget=args.budget,max_trials=args.max_trials,folds=args.folds,threads=args.threads,
+                seeds=args.seed or [42],experimental_models=args.experimental_models,
+                cortex_package=args.cortex_package,cortex_keys=args.cortex_keys)
+        elif args.command=='benchmark-summary':
+            from .benchmark import comparison
+            result=comparison(args.out)
+        elif args.command.startswith('study-'):
             from paretosignal.automl import audit_protocol as audit
             if args.command=='study-register':
                 plan=audit.register(audit.read_json(args.config),args.out,repo=Path(__file__).resolve().parents[1])

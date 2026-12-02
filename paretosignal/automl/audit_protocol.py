@@ -136,6 +136,12 @@ def _load_plan(output, *, verify_source=True):
         path = _inside(output, snapshot['path'])
         if not path.is_file() or file_hash(path) != snapshot['sha256']:
             raise AuditProtocolError('The frozen experience snapshot changed or is missing.')
+    cortex = plan.get('cortex_policy')
+    if cortex:
+        for key in ('package','keys'):
+            path = _inside(output, cortex[key]['path'])
+            if not path.is_file() or file_hash(path) != cortex[key]['sha256']:
+                raise AuditProtocolError('The frozen Cortex package or trusted keys changed or are missing.')
     return plan
 
 
@@ -210,6 +216,9 @@ def register(config, output, *, repo):
             if comparability == "verified_comparable" and not all(isinstance(reference.get(k), str) and reference[k].strip() for k in ("comparability_explanation", "provenance")):
                 raise ValueError("A verified-comparable reference needs a provenance and comparability explanation.")
             published_reference_regret(reference["score"], reference["score"], metric, comparability=comparability)
+    extra_exclusions = config.get('excluded_lineages', [])
+    if not isinstance(extra_exclusions, list) or len(extra_exclusions) > 10000 or any(not isinstance(x,str) or not x.strip() or len(x)>256 for x in extra_exclusions):
+        raise ValueError('Related lineage exclusions must be a list of nonempty lineage identifiers.')
     # A registered study may use only one immutable read-only local snapshot.
     # All evaluation lineages are excluded from its transfer queries.
     snapshot_config = config.get('experience_snapshot')
@@ -236,9 +245,31 @@ def register(config, output, *, repo):
         finally:
             store.close()
         frozen_experience = {'path':'experience_snapshot.sqlite3','sha256':file_hash(snapshot_path),
-                             'excluded_lineages':sorted(set(d['lineage_id'] for d in datasets)),
+                             'excluded_lineages':sorted(set(d['lineage_id'] for d in datasets) | set(extra_exclusions)),
                              'excluded_fingerprints':sorted(set(protected_fingerprints)),
                              'mode':'read_only','same_task_resume':'disabled'}
+    cortex_config = config.get('cortex_policy')
+    frozen_cortex = None
+    if cortex_config is not None:
+        if not isinstance(cortex_config,dict) or set(cortex_config)!={'package','keys'}:
+            raise ValueError('Cortex policy needs a signed local package and trusted public-key file.')
+        if any(not isinstance(d.get('lineage_id'),str) or not d['lineage_id'].strip() for d in datasets):
+            raise ValueError('Cortex studies require a declared lineage for every evaluation dataset.')
+        from paretosignal.cortex.packages import read_bounded_file, verify_package
+        from paretosignal.cortex.trust import load_trusted_keys
+        package_source = _resolve(repo,cortex_config['package']); key_source = _resolve(repo,cortex_config['keys'])
+        raw = read_bounded_file(package_source); keys = load_trusted_keys(key_source)
+        checked = verify_package(raw,keys)
+        if any(g.get('private_aggregates') for g in checked['policy']['groups']):
+            raise ValueError('A blinded Cortex audit cannot establish exclusions for private aggregate sources.')
+        output.mkdir(parents=True,exist_ok=True)
+        package_path=output/'cortex_package.json';key_path=output/'cortex_keys.json'
+        with package_path.open('xb') as f: f.write(raw)
+        with key_path.open('xb') as f: f.write(key_source.read_bytes())
+        verify_package(read_bounded_file(package_path),load_trusted_keys(key_path))
+        frozen_cortex={'package':{'path':package_path.name,'sha256':file_hash(package_path)},
+                       'keys':{'path':key_path.name,'sha256':file_hash(key_path)},
+                       'sequence':checked['manifest']['sequence'], 'validation_status':'experimental'}
     jobs = []
     allowed = {f.name for f in fields(SearchSettings)}
     for d in datasets:
@@ -247,10 +278,17 @@ def register(config, output, *, repo):
             if role not in {"blind_search", "fixed_portfolio", "reference_reproduction"}:
                 raise ValueError("Use blind_search, fixed_portfolio, or reference_reproduction for variant role.")
             settings = dict(v.get("settings", {}))
+            use_cortex = v.get('use_cortex', False)
+            if type(use_cortex) is not bool or (use_cortex and (frozen_cortex is None or role != 'blind_search')):
+                raise ValueError('Cortex arms require a frozen signed policy and blind-search role.')
             unknown = set(settings) - allowed
             if unknown:
                 raise ValueError("Unknown search setting: " + ", ".join(sorted(unknown)))
             requested_mode = settings.get('experience_mode','off')
+            if use_cortex:
+                if requested_mode != 'off' or any(k in settings for k in ('lineage_id','excluded_lineages','excluded_fingerprints')):
+                    raise ValueError('Cortex audit exclusions are controlled by the registered protocol.')
+                settings.update(lineage_id=d['lineage_id'],excluded_lineages=sorted({x['lineage_id'] for x in datasets}|set(extra_exclusions)))
             if settings.get('resume_mode','off') != 'off' or settings.get('retain_checkpoints',False):
                 raise ValueError('Registered audits do not allow same-task resume or checkpoint reuse.')
             if requested_mode != 'off':
@@ -285,7 +323,8 @@ def register(config, output, *, repo):
                     current.validate()
                 jobs.append({"run_id": f"{_slug(d['name'])}__{_slug(v['name'])}__s{seed}",
                              "dataset": d["name"], "variant": v["name"], "role": role,
-                             "settings": current.to_dict(), "unavailable_reference": unavailable})
+                             "settings": current.to_dict(), "unavailable_reference": unavailable,
+                             **({'use_cortex': True} if use_cortex else {})})
     random.Random(int(config.get("order_seed", 2026))).shuffle(jobs)
     plan = {"format": FORMAT, "created_at": now(), "name": config.get("name", "CeSR frozen model-selection audit"),
             "repo": str(repo), "datasets": datasets, "variants": variants, "seeds": seeds, "jobs": jobs,
@@ -301,6 +340,7 @@ def register(config, output, *, repo):
                       "uncertainty": "No significance/equivalence against scalar publication scores. Paired IID bootstrap only when independent evaluation rows are explicitly declared.",
                       "reference_winner": "A best-of-published-methods point target has a retrospective selection advantage.",
                       "scope": "Protocol checks detect accidental changes, not malicious access to files in the same process."}}
+    if frozen_cortex: plan['cortex_policy'] = frozen_cortex
     plan["plan_sha256"] = digest(plan)
     write_json(output / "protocol.json", plan, exclusive=True)
     return plan
@@ -388,7 +428,14 @@ def train_registered(output, *, run_ids=None, progress_callback=None):
             task = TaskSpec(goal=d.get("goal", "Predict the labelled outcome from the supplied examples."), task=d["task"],
                             input_kind=ds.input_kind, target=ds.target, metric=d["metric"], split=d["split"],
                             group_column=d.get("group_column"), time_column=d.get("time_column"), gap=int(d.get("gap", 0)))
-            engine = AutoML(task, SearchSettings(**job["settings"]))
+            cortex_policy = None
+            if job.get('use_cortex'):
+                from paretosignal.cortex.packages import VerifiedPolicy, read_bounded_file
+                from paretosignal.cortex.trust import load_trusted_keys
+                frozen=plan['cortex_policy']
+                cortex_policy=VerifiedPolicy(read_bounded_file(_inside(output,frozen['package']['path'])),
+                                             load_trusted_keys(_inside(output,frozen['keys']['path'])))
+            engine = AutoML(task, SearchSettings(**job["settings"]), policy_snapshot=cortex_policy)
             def progress(event):
                 value = {"at": now(), **json_safe(event)}
                 with (folder / "events.jsonl").open("a", encoding="utf-8") as stream:
@@ -413,6 +460,8 @@ def train_registered(output, *, run_ids=None, progress_callback=None):
             receipt.update(status="complete", model_delivery_status="complete",
                            **_reference_training_state(job, engine.report_),
                            selected_pipeline=engine.report_["selected_pipeline"],
+                           global_intelligence=engine.report_.get('global_intelligence'),
+                           experience=engine.report_.get('experience'),
                            selection_score=engine.report_["validation_score"], metric=d["metric"],
                            n_train=len(ds.y), feature_names=ds.feature_names, input_kind=ds.input_kind,
                            classes=None if engine.classes_ is None else engine.classes_.tolist(),

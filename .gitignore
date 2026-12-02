@@ -70,3 +70,6 @@ examples/**/*predictions.csv
 *.tar.gz
 .DS_Store
 Thumbs.db
+
+# Private M7 datasets, models and evaluation outputs
+reports/M7_FINAL_PROJECT/

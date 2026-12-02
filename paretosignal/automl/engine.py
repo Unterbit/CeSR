@@ -194,7 +194,8 @@ class AutoML:
                 progress_callback(event)
 
         emit("profile", "Understanding your data and preparing independent validation folds.")
-        catalogue = list_pipelines(task=task.task, input_kind=task.input_kind, include_optional=True)
+        catalogue = list_pipelines(task=task.task, input_kind=task.input_kind, include_optional=True,
+                                   include_experimental=self.settings.experimental_models)
         catalogue_by_id = {s.id: s for s in catalogue}
         if self.settings.candidate_ids:
             unknown = set(self.settings.candidate_ids) - set(catalogue_by_id)
@@ -271,7 +272,8 @@ class AutoML:
                     'host': socket.gethostname(), 'machine': platform.machine(),
                     'candidate_ids': self.settings.candidate_ids, 'candidate_parameters': self.settings.candidate_parameters,
                     'search_policy': self.settings.search_policy, 'symbolic': self.settings.symbolic,
-                    'signal_backends': self.settings.signal_backends, 'ensemble': self.settings.ensemble})
+                    'signal_backends': self.settings.signal_backends, 'ensemble': self.settings.ensemble,
+                    **({'experimental_models': True} if self.settings.experimental_models else {})})
                 if self.settings.retain_checkpoints:
                     from .checkpoints import strict_data_digest
                     from pathlib import Path as _Path

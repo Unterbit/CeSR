@@ -22,7 +22,7 @@ from sklearn.kernel_ridge import KernelRidge
 from sklearn.kernel_approximation import RBFSampler
 from sklearn.linear_model import (LogisticRegression, Ridge, ElasticNet, HuberRegressor,
     BayesianRidge, SGDClassifier, RidgeClassifier)
-from sklearn.naive_bayes import GaussianNB
+from sklearn.naive_bayes import GaussianNB, BernoulliNB
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.neural_network import MLPClassifier, MLPRegressor
 from sklearn.pipeline import Pipeline
@@ -43,7 +43,7 @@ REGRESSORS = ("ridge", "elastic_net", "huber", "bayesian_ridge", "linear_svr", "
     "knn", "random_forest", "extra_trees", "hist_gradient_boosting", "gradient_boosting",
     "mlp", "kernel_ridge", "gaussian_process", "decision_tree", "adaboost", "pls", "random_features", "spline_ridge")
 SYMBOLIC_FAMILIES = {"sparse_equation", "equation_network", "pysr"}
-SCALED_FAMILIES = {"logistic","linear_svm","rbf_svm","knn","sgd","mlp","ridge","elastic_net","huber","bayesian_ridge","linear_svr","rbf_svr","kernel_ridge","gaussian_process","qda","pls","random_features","spline_ridge"}
+SCALED_FAMILIES = {"logistic","linear_svm","rbf_svm","knn","sgd","mlp","ridge","ridge_classifier","elastic_net","huber","bayesian_ridge","linear_svr","rbf_svr","kernel_ridge","gaussian_process","qda","pls","random_features","spline_ridge"}
 SIGNAL_VIEWS = (*SignalRepresentation.VIEWS, "catch24")
 NAMES = {
     "raw":"Original inputs", "znorm":"Normalized shape", "diff":"First differences",
@@ -56,6 +56,7 @@ NAMES = {
     "extra_trees":"Extra trees", "hist_gradient_boosting":"Histogram gradient boosting",
     "gradient_boosting":"Gradient boosting", "gaussian_nb":"Gaussian naive Bayes", "lda":"Regularized discriminant analysis",
     "sgd":"Stochastic logistic regression", "mlp":"Neural network", "ridge":"Ridge regression",
+    "bernoulli_nb":"Bernoulli naive Bayes", "ridge_classifier":"Ridge classifier",
     "elastic_net":"Elastic net", "huber":"Robust Huber regression", "bayesian_ridge":"Bayesian ridge",
     "linear_svr":"Linear support vector regression", "rbf_svr":"RBF support vector regression",
     "kernel_ridge":"Kernel ridge", "gaussian_process":"Gaussian process",
@@ -96,7 +97,7 @@ def _make_spec(task, kind, representation, family, backend="sklearn", dependency
     )
 
 
-def list_pipelines(task=None, input_kind=None, include_optional=True):
+def list_pipelines(task=None, input_kind=None, include_optional=True, include_experimental=False):
     """Return real templates, with stable identifiers independent of datasets."""
     result=[]
     for which, families in (("classification",CLASSIFIERS),("regression",REGRESSORS)):
@@ -129,6 +130,11 @@ def list_pipelines(task=None, input_kind=None, include_optional=True):
                                ("resnet", "aeon,tensorflow"), ("inceptiontime", "aeon,tensorflow")):
         result.append(_make_spec("classification", "signal_window", "raw", family,
                                  backend="aeon", dependency=dependency))
+    if include_experimental:
+        for representation in ('raw', 'pca'):
+            for family in ('bernoulli_nb', 'ridge_classifier'):
+                result.append(_make_spec('classification', 'tabular', representation, family,
+                                         probability=(family == 'bernoulli_nb')))
     if task not in (None,"classification","regression"):
         raise ValueError("Registry task must be classification or regression.")
     if input_kind not in (None,"tabular","signal_window"):
@@ -138,7 +144,7 @@ def list_pipelines(task=None, input_kind=None, include_optional=True):
 
 
 def get_pipeline(pipeline_id):
-    for spec in list_pipelines():
+    for spec in list_pipelines(include_experimental=True):
         if spec.id==pipeline_id:
             return spec
     raise ValueError(f"Unknown pipeline {pipeline_id!r}.")
@@ -213,6 +219,8 @@ def default_parameters(spec, profile=None):
     if f=="kernel_ridge": p["gamma"]=.1
     if f=="gaussian_process": p.update(length_scale=1.,noise=.01)
     if f=="gaussian_nb": p["var_smoothing"]=1e-9
+    if f=="bernoulli_nb": p.update(alpha=1., binarize=0.)
+    if f=="ridge_classifier": p.update(alpha=1., class_weight=None)
     if f=="decision_tree": p.update(max_depth=6,min_samples_leaf=2,ccp_alpha=0.)
     if f=="adaboost":
         p.update(n_estimators=64,learning_rate=.5,max_depth=1 if spec.task=="classification" else 3)
@@ -278,6 +286,8 @@ def suggest_parameters(spec, trial, profile=None):
     if f=="kernel_ridge": p["gamma"]=log("gamma",1e-5,10.)
     if f=="gaussian_process": p.update(length_scale=log("length_scale",.05,20),noise=log("noise",1e-5,.5))
     if f=="gaussian_nb": p["var_smoothing"]=log("var_smoothing",1e-12,1e-5)
+    if f=="bernoulli_nb": p.update(alpha=log("alpha",1e-3,100.),binarize=cat("binarize",[-1.,0.,1.]))
+    if f=="ridge_classifier": p.update(alpha=log("alpha",1e-5,1e3),class_weight=cat("class_weight",[None,"balanced"]))
     if f=="decision_tree": p.update(max_depth=cat("max_depth",[2,4,6,10,None]),min_samples_leaf=cat("min_samples_leaf",[1,2,4,8]),ccp_alpha=cat("ccp_alpha",[0.,.0001,.001,.01]))
     if f=="adaboost":
         p.update(n_estimators=cat("n_estimators",[32,64,128,256]),learning_rate=log("learning_rate",.02,1.5),max_depth=cat("max_depth",[1,2,3,5]))
@@ -352,6 +362,8 @@ def _learner(spec,p,profile,seed,resource):
     if f=="linear_svm": return LinearSVC(C=p["C"],dual="auto",max_iter=5000,class_weight=cw,random_state=seed)
     if f=="rbf_svm": return SVC(C=p["C"],gamma=p["gamma"],class_weight=cw,cache_size=128,probability=False,random_state=seed)
     if f=="gaussian_nb": return GaussianNB(var_smoothing=p["var_smoothing"])
+    if f=="bernoulli_nb": return BernoulliNB(alpha=p["alpha"],binarize=p["binarize"])
+    if f=="ridge_classifier": return RidgeClassifier(alpha=p["alpha"],class_weight=cw)
     if f=="lda": return LinearDiscriminantAnalysis(solver="lsqr",shrinkage="auto")
     if f=="qda": return QuadraticDiscriminantAnalysis(reg_param=p["reg_param"])
     if f=="pls":
