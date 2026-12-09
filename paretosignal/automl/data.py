@@ -81,7 +81,24 @@ def _read_source(source):
         content = source.read()
         name = Path(str(getattr(source, "name", "dataset.csv")))
         return content, name.stem, name.suffix.lower() or ".csv"
-    raise TypeError("Supply a CSV/TSV, UCR .ts, NPZ file, or pandas DataFrame.")
+    raise TypeError("Supply a CSV/TSV, UCR .ts, NPZ, labelled image ZIP, or pandas DataFrame.")
+
+
+def unsupported_format(suffix):
+    """Explain the supported conversion without guessing how unknown data is labelled."""
+    if suffix in {'.xlsx', '.xls', '.ods'}:
+        return 'Excel workbooks are not supported directly. Export one worksheet as CSV with one labelled example per row and unique column names.'
+    if suffix in {'.parquet', '.feather', '.json', '.jsonl'}:
+        return 'This structured format is not supported directly. Flatten it to CSV with one labelled example per row and choose the target column.'
+    if suffix in {'.png', '.jpg', '.jpeg', '.bmp', '.tif', '.tiff', '.webp'}:
+        return 'Training needs multiple labelled images. Convert them to PNG/JPEG and place them in a ZIP with one class-name folder per label.'
+    if suffix in {'.dcm', '.dicom', '.nii', '.gz'}:
+        return 'Raw medical image volumes are not supported. For an exploratory image-classification baseline, export appropriate de-identified still images as PNG/JPEG in a class-folder ZIP; preserve patient separation independently.'
+    if suffix in {'.wav', '.mp3', '.flac', '.edf'}:
+        return 'Raw audio or physiological recordings are not supported. Export labelled fixed-length univariate windows as .ts or numeric features as CSV, and keep recordings or patients separated during validation.'
+    if suffix in {'.mp4', '.mov', '.avi'}:
+        return 'Video is not supported directly. Extract and label still PNG/JPEG images for an exploratory image baseline, keeping frames from the same recording separate during evaluation.'
+    return f"Unsupported file type {suffix or '(no extension)'}. Use labelled CSV/TSV, fixed-length univariate .ts, numeric X/y NPZ, or a class-folder ZIP of PNG/JPEG images."
 
 
 def _check_target(y):
@@ -195,6 +212,16 @@ def load_dataset(path_or_file, target=None, input_kind="auto", group_column=None
     if input_kind not in {"auto", "tabular", "signal_window"}:
         raise ValueError("Input kind must be tabular or signal_window.")
     content, name, suffix = _read_source(path_or_file)
+    if suffix == '.zip':
+        from .image_data import read_images
+        if input_kind == 'signal_window' or any(v is not None for v in (group_column, time_column, features)):
+            raise ValueError('Image ZIPs use tabular image features and do not accept group/time columns or feature selection. For grouped image validation, prepare numeric image features and a group column as CSV instead.')
+        if target not in (None, 'image_label', 'target'):
+            raise ValueError('Image ZIP labels come from class folder names; do not specify a different target column.')
+        X, labels, _ = read_images(content, suffix, labelled=True)
+        return Dataset(X, _check_target(labels), feature_names=list(X.columns), name=name,
+                       input_kind='tabular', target='image_label', task_hint='classification',
+                       warnings=['Images are resized to 32×32 RGB for a basic classification baseline; detail is lost. This loader cannot enforce patient, subject or recording separation. Use numeric image features and a group column as CSV when observations are related.'])
     if suffix == ".ts":
         if any(v is not None for v in (group_column, time_column, features)):
             raise ValueError("Group/time columns and feature selection require a tabular file or structured NPZ.")
@@ -213,7 +240,7 @@ def load_dataset(path_or_file, target=None, input_kind="auto", group_column=None
                 if input_kind == "auto":
                     input_kind = "signal_window"
             if X.ndim != 2 or len(X) != len(y):
-                raise ValueError("NPZ X must be an examples-by-features matrix aligned with y.")
+                raise ValueError("NPZ X must be an examples-by-features matrix aligned with y. Image tensors and variable-length examples are unsupported; use a labelled image ZIP or prepare numeric feature rows.")
             names = [str(v) for v in archive["feature_names"]] if "feature_names" in archive else [f"x{i}" for i in range(X.shape[1])]
             if len(names) != X.shape[1] or len(set(names)) != len(names):
                 raise ValueError("NPZ feature_names must be unique and match X's columns.")
@@ -242,7 +269,7 @@ def load_dataset(path_or_file, target=None, input_kind="auto", group_column=None
             raise ValueError("At least one input feature is required.")
         return Dataset(X, y, groups, times, names, name, kind, target or "target")
     if suffix not in {".csv", ".tsv", ".txt"} and not isinstance(content, pd.DataFrame):
-        raise ValueError("Supported files are CSV, TSV, UCR .ts, and NPZ.")
+        raise ValueError(unsupported_format(suffix))
     if isinstance(content, pd.DataFrame):
         frame = content
     else:
@@ -315,6 +342,16 @@ def load_dataset(path_or_file, target=None, input_kind="auto", group_column=None
         wide_text = [c for c in X if not pd.api.types.is_numeric_dtype(X[c]) and X[c].nunique() > max(100, len(X) // 2)]
         if wide_text:
             warnings.append("High-cardinality text will be treated as categories, not natural-language documents: " + ", ".join(wide_text))
+        file_columns = []
+        for c in X:
+            if pd.api.types.is_numeric_dtype(X[c]):
+                continue
+            values = X[c].dropna().astype(str).str.strip()
+            if len(values) and values.str.match(r'(?i)^.*\.(?:png|jpe?g|webp|tiff?|dcm|wav|mp3|flac|edf|mp4|mov|avi)(?:[?#].*)?$').mean() >= .8:
+                file_columns.append(c)
+        if file_columns:
+            warnings.append("These columns contain file names or paths. CeSR treats them as categories and does not read the files: " +
+                            ", ".join(file_columns) + ". For images use a labelled class-folder ZIP; for audio or video prepare numeric features or labelled windows.")
     return Dataset(X=X, y=y,
                    groups=frame[role_names["group"]].to_numpy() if "group" in role_names else None,
                    times=normalize_times(frame[role_names["time"]].to_numpy()) if "time" in role_names else None,

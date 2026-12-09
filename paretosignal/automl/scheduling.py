@@ -2,6 +2,60 @@
 from __future__ import annotations
 
 from collections import Counter
+import math
+
+
+def promote_research_candidates(shortlist, available, anchors, candidate_ids, *, exploration_fraction=.2,
+                                preserve_ids=(), limit=None, max_promotions=1):
+    """Reserve a bounded candidate slot without discarding anchors or exploration."""
+    original = list(shortlist)
+    limit = len(original) if limit is None else int(limit)
+    if limit < len(original) or max_promotions < 0:
+        raise ValueError('Invalid candidate promotion bounds.')
+    anchor_ids = {s.id for s in anchors}
+    other = [s for s in original if s.id not in anchor_ids]
+    exploration_count = min(len(other), math.ceil(len(original) * exploration_fraction))
+    protected = anchor_ids | set(preserve_ids) | {s.id for s in other[-exploration_count:]} if exploration_count else anchor_ids | set(preserve_ids)
+    by_id = {s.id:s for s in available}
+    current = list(original)
+    promoted = []
+    for pid in candidate_ids:
+        if len(promoted) >= max_promotions:
+            break
+        spec = by_id.get(pid)
+        if spec is None or pid in anchor_ids:
+            continue
+        if pid not in {s.id for s in current}:
+            if len(current) >= limit:
+                victim = next((s for s in reversed(current) if s.id not in protected), None)
+                if victim is None:
+                    continue
+                current.remove(victim)
+            current.append(spec)
+        remaining = [s for s in current if s.id not in anchor_ids and s.id != pid]
+        current = [s for s in current if s.id in anchor_ids] + [spec] + remaining
+        promoted.append(pid)
+        protected.add(pid)
+    return current, promoted
+
+
+def reserve_experimental_anchor(ordered, anchors, *, seed):
+    """Offer one opt-in experimental family early without growing the budget.
+
+    It may replace a non-symbolic protected anchor and is not guaranteed to
+    finish under a time limit. The first anchor and any equation anchors stay
+    intact. Use only for explicitly enabled experimental coverage-first search.
+    """
+    families=('elastic_logistic','spline_logistic','xgboost','lightgbm','catboost')
+    candidates=sorted((s for s in ordered if s.family in families and s.representation=='raw'),key=lambda s:s.family)
+    if len(anchors)<2 or not candidates:return list(anchors),None
+    chosen=candidates[seed % len(candidates)]
+    if chosen in anchors:return list(anchors),chosen.id
+    symbolic={'sparse_equation','rational_equation','equation_network','pysr'}
+    replace=next((i for i in range(len(anchors)-1,0,-1) if anchors[i].family not in symbolic),None)
+    if replace is None:return list(anchors),None
+    result=list(anchors);result.pop(replace);result.insert(1,chosen)
+    return result,chosen.id
 
 
 def depth_policy(settings):
@@ -90,7 +144,10 @@ model. Missing/incompatible methods are supplied separately by the registry.
                  ("raw", "spline_ridge"), ("raw", "pls"),
                  ("raw", "huber"), ("raw", "random_features"),
                  ("raw", "decision_tree"), ("raw", "adaboost")]
-    if task.prefer_equation and task.task == "regression":
+    # When a compatible symbolic model is available, give it a protected
+    # comparison even without an explicit equation preference. The same CV
+    # selection rules still decide whether it beats conventional models.
+    if task.task == "regression":
         view = "stats" if task.input_kind == "signal_window" else "raw"
         pairs.insert(1, (view, "sparse_equation"))
     by_pair = {(s.representation, s.family): s for s in available}

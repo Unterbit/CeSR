@@ -43,7 +43,7 @@ def write_json(path, value):
 
 def _versions():
     result = {}
-    for name in ("numpy", "pandas", "scipy", "scikit-learn", "joblib", "sympy", "optuna", "streamlit", "PyWavelets", "aeon", "sktime", "pycatch22", "pysr", "psutil", "tsfresh", "torch", "tensorflow", "tensorflow-cpu", "keras"):
+    for name in ("numpy", "pandas", "scipy", "scikit-learn", "joblib", "sympy", "optuna", "streamlit", "Pillow", "PyWavelets", "aeon", "sktime", "pycatch22", "pysr", "psutil", "tsfresh", "torch", "tensorflow", "tensorflow-cpu", "keras", "xgboost", "lightgbm", "catboost"):
         try:
             result[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError:
@@ -165,8 +165,13 @@ def save_bundle(engine, path):
         shutil.copy2(source, runtime / "automl" / source.name)
     versions = _versions()
     needed = ["numpy", "pandas", "scipy", "scikit-learn", "joblib", "sympy"]
+    if engine.feature_names_ and str(engine.feature_names_[0]).startswith('image_rgb32_'):
+        needed.append('Pillow')
     selected = report["selected_pipeline"]
     selected_json = json.dumps(selected)
+    for dependency in ('xgboost','lightgbm','catboost'):
+        if selected.get('family')==dependency or selected.get('backend')==dependency or ('.'+dependency) in selected_json:
+            needed.append(dependency)
     if "wavelet" in selected_json:
         needed += ["PyWavelets"]
     if "catch24" in selected_json:
@@ -190,7 +195,7 @@ def save_bundle(engine, path):
         "CeSR trained model\n\n"
         "1. Use an environment containing the versions in requirements-predict.txt.\n"
         "2. Run: python predict.py --data new_data.csv --out predictions.csv\n"
-        "The input needs the feature columns listed in schema.json. Extra columns are ignored.\n"
+        "The input needs the feature columns listed in schema.json. Extra columns are ignored. Image models also accept PNG/JPEG files or a ZIP of images.\n"
         "A fitted preprocessing pipeline is included; do not refit it on new data.\n"
         "The report distinguishes selection cross-validation from a separately supplied evaluation.\n"
         "Training data files are not copied into this bundle. Some fitted estimators retain training examples or support vectors.\n"
@@ -254,6 +259,7 @@ import argparse
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent / "runtime"))
 from paretosignal.automl.artifacts import load_bundle
+from paretosignal.automl.cli import read_prediction_input
 import pandas as pd
 
 def main():
@@ -263,8 +269,10 @@ def main():
     p.add_argument("--probabilities", action="store_true")
     args = p.parse_args()
     model = load_bundle(Path(__file__).resolve().parent)
-    data = pd.read_csv(args.data)
+    data, input_frame = read_prediction_input(Path(args.data), model)
     predictions = pd.DataFrame({"prediction": model.predict(data)})
+    if input_frame is not None and 'image_file' in input_frame:
+        predictions.insert(0, 'image_file', input_frame['image_file'].to_numpy())
     if args.probabilities:
         values = model.predict_proba(data)
         for i, label in enumerate(model.classes_):

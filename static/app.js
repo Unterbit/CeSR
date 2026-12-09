@@ -74,7 +74,7 @@ function configureFieldsDisabled(disabled) {
   renderExperimentalControls(disabled);
   $$('[data-sample],input[name="budget"],[data-priority-preset]').forEach(node=>node.disabled=disabled);$('edit-priorities').disabled=disabled||!state.datasetId;
   $('review-plan').disabled=disabled||!state.datasetId||state.interpreting;
-  $('start-training').disabled=disabled||!state.plan?.ready||state.interpreting||!prioritiesValid();
+  $('start-training').disabled=disabled||!state.plan?.ready||state.interpreting||!prioritiesValid()||!$('confirm-understanding').checked;
   $('edit-input').disabled=disabled;$('back-data').disabled=disabled;
 }
 function getOptions() {
@@ -140,8 +140,16 @@ function renderRunUnderstanding(run) {
   $('understanding-reason').replaceChildren(el('strong','',complete?'These inputs and priorities shaped this run.':'Training follows the reviewed plan.'),el('p','',complete?'The delivered model and its recorded evidence are shown here. Change the next search from the review step.':'The current comparison uses the saved objective, validation boundary and resource limits.'));
 }
 function renderPlan(plan) {
-  if(state.plan?.plan_token!==plan.plan_token)feedback(document.querySelector('.understanding-panel'),'shine');state.inspectionError=null;$('retry-inspection').hidden=true;$('retry-plan').hidden=true;state.plan=plan;state.datasetId=plan.dataset_id;const it=plan.interpretation||{};const data=plan.dataset||{};const p=plan.plan||{};renderData(data);renderUnderstanding(plan);
+  if(state.plan?.plan_token!==plan.plan_token){$('confirm-understanding').checked=false;feedback(document.querySelector('.understanding-panel'),'shine');}state.inspectionError=null;$('retry-inspection').hidden=true;$('retry-plan').hidden=true;state.plan=plan;state.datasetId=plan.dataset_id;const it=plan.interpretation||{};const data=plan.dataset||{};const p=plan.plan||{};renderData(data);renderUnderstanding(plan);
   $('brief-statement').textContent=it.summary||'Choose the outcome and prediction type to complete your training brief.';
+  $('review-request').textContent=$('goal').value.trim()?`Your request: ${$('goal').value.trim()}`:'Your request: No description provided yet.';
+  $('review-prediction').textContent=it.target?`Prediction: ${it.target} (${it.task==='classification'?'a category':it.task==='regression'?'a number':'review the output type'}).`:'Prediction: Choose the outcome column.';
+  const reviewFeatures=it.features||data.features||[];$('review-inputs').textContent=reviewFeatures.length?`Inputs: ${reviewFeatures.join(', ')}`:'Inputs: Review the data fields below.';
+  $('review-validation').textContent=`How results are checked: ${p.validation_label||({iid:'Independent examples; change this if rows share a person, machine or timeline.',group:'Keep related groups separate.',time:'Use earlier observations to check later ones.'}[it.split]||'Review the validation settings below.')}`;
+  if(it.split==='time'&&!it.time_column)$('review-validation').textContent+=' The current row order is treated as time order; check that it goes from earlier to later.';
+  $('review-objective').textContent=`What makes a result better: ${metricDescriptions[it.metric]||p.metric_label||metricNames[it.metric]||'Review the selected measure.'}`;
+  $('review-budget').textContent=finite(p.budget_s)?`Recommended training time: up to ${number.format(Number(p.budget_s))} seconds, plus saving time.`:'Review the training time in settings.';
+  const cautions=[...new Set([...(it.warnings||[]),...(plan.warnings||[])])];$('review-cautions').textContent=cautions.length?`Things to check: ${cautions.join(' ')}`:'';
   const cols=(data.columns||[]).map(c=>typeof c==='string'?c:c.name);
   setSelect($('target'),cols,it.target,'Choose a column');
   $('target').disabled=state.running||!cols.length;
@@ -158,7 +166,7 @@ function renderPlan(plan) {
   const featureNode=$('feature-summary');featureNode.replaceChildren(el('strong','',`${features.length} predictor${features.length===1?'':'s'} will be used.`));
   if(features.length)featureNode.append(document.createTextNode(` ${features.slice(0,9).join(', ')}${features.length>9?`, and ${features.length-9} more`:''}.`));
   if(excluded.length)featureNode.append(el('div','',`Excluded from predictors: ${excluded.join(', ')}.`));
-  const evidence=it.evidence||[];$('interpretation-evidence').replaceChildren(...evidence.map(item=>{const row=el('div','evidence-row');const header=el('div');header.append(el('strong','',human(item.field)),el('span','',item.source||'Goal and data checks'));row.append(header,el('p','',item.explanation||''));return row;}));const questions=[...new Set([...(plan.questions||[]),...(it.questions||[])])];$('questions').hidden=!questions.length;$('questions').replaceChildren(el('h3','','A few details need your input.'));const list=el('ul');questions.forEach(q=>list.append(el('li','',q)));$('questions').append(list);
+  const evidence=it.evidence||[];$('interpretation-evidence').replaceChildren(...evidence.map(item=>{const row=el('div','evidence-row');const header=el('div');header.append(el('strong','',human(item.field)),el('span','',item.source||'Goal and data checks'));row.append(header,el('p','',item.explanation||''));return row;}));const questions=[...new Set([...(plan.questions||[]),...(it.questions||[])])];if(questions.length)$('custom-settings').open=true;$('questions').hidden=!questions.length;$('questions').replaceChildren(el('h3','','A few details need your input.'));const list=el('ul');questions.forEach(q=>list.append(el('li','',q)));$('questions').append(list);
   const assumptions=[...(it.assumptions||[])];const warnings=[...new Set([...(it.warnings||[]),...(plan.warnings||[])])];$('check-count').textContent=`${assumptions.length+warnings.length} notes`;
   $('assumptions').replaceChildren(...assumptions.map(t=>{const row=el('div','check-line');row.append(el('span','check-mark','✓'),el('span','',t));return row;}),...warnings.map(t=>{const row=el('div','check-line');row.append(el('span','check-mark','!'),el('span','',t));return row;}));
   if(!assumptions.length&&!warnings.length)$('assumptions').append(el('p','small muted','No additional interpretation notes.'));
@@ -169,7 +177,7 @@ function renderPlan(plan) {
   if(finite(p.available_count)||finite(p.candidate_count)){pc.append(el('strong','',`${number.format(p.available_count??p.candidate_count)} compatible pipeline${(p.available_count??p.candidate_count)===1?'':'s'} available.`),document.createTextNode(p.settings?.search_policy==='adaptive_multifidelity'?' The experimental search screens and promotes candidates within the budget.':' The search prioritizes diverse strong starting points, then compares and tunes promising alternatives.'));if(families.length){const chips=el('div','family-chips');families.slice(0,10).forEach(x=>chips.append(el('span','',human(x))));if(families.length>10)chips.append(el('span','',`+${families.length-10} families`));pc.append(chips);}if(p.unavailable?.length)pc.append(el('p','small',`${p.unavailable.length} optional or incompatible entries are excluded with recorded reasons.`));}
   if(p.search_explanation)pc.append(el('p','small muted',p.search_explanation));if(p.confirmation_explanation)pc.append(el('p','small muted',p.confirmation_explanation));
   $('review-plan').disabled=state.running||state.interpreting||!state.datasetId;
-  $('start-training').disabled=state.running||state.interpreting||!plan.ready||!prioritiesValid();$('edit-priorities').disabled=state.running||!state.datasetId;renderPriorityControls();renderDepth();
+  $('start-training').disabled=state.running||state.interpreting||!plan.ready||!prioritiesValid()||!$('confirm-understanding').checked;$('edit-priorities').disabled=state.running||!state.datasetId;renderPriorityControls();renderDepth();
   if(state.step===2)setStatus('plan-status',questions.length?'Resolve the questions above to enable training.':'');
 }
 
@@ -184,12 +192,14 @@ async function chooseFile(file) {
   catch(error){if(revision===state.revision){state.interpreting=false;const internal=error.status>=500;state.inspectionError=internal?error.message:null;setStatus('input-status',error.message,'error');$('file-meta').textContent=internal?'Inspection interrupted — your file is still selected':'This file needs attention';$('retry-inspection').hidden=!internal;renderUnderstanding(state.plan);}}
 }
 async function reinterpret({notify=false} = {}) {
+  $('confirm-understanding').checked=false;
   if(!state.datasetId||state.running)return state.plan;if(!prioritiesValid()){setStatus('plan-status','Raise at least one importance slider, or choose a priority preset.','error');return null;}state.inspectionError=null;$('retry-plan').hidden=true;
   clearTimeout(state.interpretTimer);const revision=++state.revision;state.interpreting=true;configureFieldsDisabled(false);$('review-plan').disabled=true;$('start-training').disabled=true;renderUnderstanding(state.plan);if(notify)setStatus(state.step===2?'plan-status':'input-status','Updating the training brief…','loading');
   try{const plan=await postJSON('/api/interpret',{dataset_id:state.datasetId,goal:$('goal').value,options:getOptions()});if(revision!==state.revision)return null;state.interpreting=false;renderPlan(plan);setStatus(state.step===2?'plan-status':'input-status',plan.ready?'Your training brief is up to date.':'Review the questions before training.');return plan;}
   catch(error){if(revision===state.revision){state.interpreting=false;state.inspectionError=error.status>=500?error.message:null;$('retry-plan').hidden=!state.inspectionError;state.plan={...state.plan,ready:false};$('plan-candidates').replaceChildren(el('p','small muted','The latest settings have not produced a reviewed plan. Resolve the message above to continue.'));$('review-plan').disabled=false;$('start-training').disabled=true;renderUnderstanding(state.plan);setStatus(state.step===2?'plan-status':'input-status',error.message,'error');}return null;}
 }
 function scheduleInterpret() {
+  $('confirm-understanding').checked=false;
   if(state.running)return;clearTimeout(state.interpretTimer);$('goal-count').textContent=`${number.format($('goal').value.length)} / 4,000`;if(!state.datasetId)return;
   state.interpreting=true;$('start-training').disabled=true;$('review-plan').disabled=true;renderUnderstanding(state.plan);state.interpretTimer=setTimeout(()=>reinterpret(),500);
 }
@@ -258,7 +268,7 @@ function renderResult(result) {
   $('result-heading').textContent=selected.name||human(selected.family)||'Your model is ready.';$('winner-description').textContent=[selected.representation?`${human(selected.representation)} representation`:null,state.run?.dataset_name].filter(Boolean).join(' · ');
   $('winner-metrics').replaceChildren(metricCard(`${confirmed?'Confirmation CV':'Selection CV'} · ${metricLabel}`,formatScore(result.score,metric),['rmse','mae','log_loss'].includes(metric)?'Lower is better':'Higher is better'),metricCard('Prediction time',finite(result.latency_ms_per_row)?`${precise.format(result.latency_ms_per_row)} ms`:'—','Per row · measured here'),metricCard('Fitted model size',formatBytes(result.model_size_bytes),'Saved estimator bytes'));
   $('winner-why').textContent=result.explanation||'This candidate was selected from completed validation results under your declared objective.';
-  const root=`/api/runs/${encodeURIComponent(state.runId)}/download/`;downloadLink($('download-model'),result.downloads?.model||`${root}model`);downloadLink($('download-report'),result.downloads?.report||`${root}report`);
+  const root=`/api/runs/${encodeURIComponent(state.runId)}/download/`;downloadLink($('download-model'),result.downloads?.model||`${root}model`);downloadLink($('download-report'),result.downloads?.report||`${root}report`);$('download-readable-report').hidden=!result.downloads?.readable_report;if(result.downloads?.readable_report)downloadLink($('download-readable-report'),result.downloads.readable_report);
   const rows=result.leaderboard||[];$('result-candidate-count').textContent=`${rows.filter(candidateComplete).length} complete configurations`;$('score-column').textContent=confirmed?`Discovery CV · ${metricLabel}`:metricLabel;
   renderCandidateRows(result);renderSelectionSummary(result);
   const interp=state.run?.interpretation||{};const validation=result.validation||{};const settings=result.search?.settings||state.plan?.plan?.settings||{};
@@ -530,7 +540,7 @@ function wireExperience() {
   $$('[data-priority-preset]').forEach(button=>button.addEventListener('click',()=>changePriorities({preset:button.dataset.priorityPreset})));
   for(const key of ['accuracy','latency','size'])$(`priority-${key}`).addEventListener('input',()=>changePriorities());
   $('accuracy-guardrail').addEventListener('input',()=>{renderPriorityControls();if(state.datasetId&&!state.running){clearTimeout(state.interpretTimer);state.revision++;state.interpreting=true;$('start-training').disabled=true;$('review-plan').disabled=true;state.interpretTimer=setTimeout(()=>reinterpret({notify:true}),350);}});
-  $('edit-priorities').addEventListener('click',()=>{if(!state.datasetId||state.running)return;route('build');setStep(2);$('priority-panel').scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'center'});$('priority-accuracy').focus({preventScroll:true});feedback($('priority-panel'),'shine');});
+  $('edit-priorities').addEventListener('click',()=>{if(!state.datasetId||state.running)return;route('build');setStep(2);$('custom-settings').open=true;$('priority-panel').scrollIntoView({behavior:document.body.classList.contains('reduce-motion')?'auto':'smooth',block:'center'});$('priority-accuracy').focus({preventScroll:true});feedback($('priority-panel'),'shine');});
   $('pareto-only').addEventListener('change',()=>{if(state.displayedResult)renderCandidateRows(state.displayedResult);});
   $('retry-inspection').addEventListener('click',()=>{if(state.file)chooseFile(state.file);});$('retry-plan').addEventListener('click',()=>reinterpret({notify:true}));
   $('open-command').addEventListener('click',openCommand);$('close-command').addEventListener('click',closeCommand);$('command-filter').addEventListener('input',e=>renderCommands(e.target.value));
@@ -561,7 +571,7 @@ function wireEvents() {
   $('preview-collective').addEventListener('click',async()=>{try{const r=await api('/api/collective/preview-next');$('collective-preview').hidden=false;$('collective-preview').textContent=r.status==='ready'?JSON.stringify(r,null,2):'No queued batch is ready.';}catch(error){$('collective-status').textContent=error.message;}});
   $('backup-experience').addEventListener('click',()=>{window.location.href='/api/experience/backup';});
   $('clear-experience').addEventListener('click',async()=>{if(!window.confirm('Clear local experience and invalidate reviewed learning plans? Exported models and backups saved elsewhere are kept.'))return;try{await api('/api/experience/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:true})});$('experience-action-status').textContent='Local experience cleared. Review your training plan again.';if(state.datasetId)await reinterpret({notify:true});}catch(error){$('experience-action-status').textContent=error.message;}});
-  $('start-training').addEventListener('click',startTraining);$('cancel-training').addEventListener('click',cancelTraining);
+  $('confirm-understanding').addEventListener('change',()=>configureFieldsDisabled(state.running));$('start-training').addEventListener('click',startTraining);$('cancel-training').addEventListener('click',cancelTraining);
   $$('[data-result-tab]').forEach(node=>{node.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const tabs=$$('[data-result-tab]');const i=tabs.indexOf(node);const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[next].focus();tabs[next].click();}});node.addEventListener('click',()=>{$$('[data-result-tab]').forEach(n=>{const on=n===node;n.classList.toggle('active',on);n.setAttribute('aria-selected',String(on));$(`${n.dataset.resultTab}-pane`).hidden=!on;n.tabIndex=on?0:-1;});});});
   $('new-experiment').addEventListener('click',newExperiment);$('view-all-runs').addEventListener('click',()=>route('runs',{focus:true}));$('refresh-runs').addEventListener('click',loadRuns);
   $('use-selected').addEventListener('click',async()=>{const id=state.runId;await loadRuns();route('predict',{focus:true});$('prediction-run').value=id;loadPredictionModel();});

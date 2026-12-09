@@ -861,6 +861,7 @@ def create_app(workspace=None, static_root=None):
         folder = manager.run_dir(ident)
         files = {"model": (folder / "trained_model.zip", "application/zip", "CeSR_trained_model.zip"),
                  "report": (folder / "bundle/report.json", "application/json", "CeSR_training_report.json"),
+                 "readable-report": (folder / "bundle/readable_report.md", "text/markdown", "CeSR_model_report.md"),
                  "leaderboard": (folder / "bundle/leaderboard.csv", "text/csv", "CeSR_model_comparison.csv"),
                  "audit": (folder / "audit.json", "application/json", "CeSR_search_audit.json")}
         if kind not in files or not files[kind][0].is_file():

@@ -61,11 +61,11 @@ def public_result(engine, run_id, audit):
             row['latency_ms_per_row'] = report.get('latency_ms_per_row')
             row['resource_measurement'] = 'delivered_refit'
         matched |= chosen
-    explanation = (f"{selected['name']} had the strongest eligible completed validation result for "
+    explanation = (f"{selected['name']} was selected from the eligible completed candidates using the configured selection rules for "
                    f"{METRIC_LABELS.get(report['metric'], report['metric']).lower()}. "
                    "Its preprocessing and model were refitted on all supplied training examples and saved together.")
     if report.get("validation_score_kind") == "confirmation_cv":
-        explanation = (f"{selected['name']} had the strongest completed common-fold confirmation result. "
+        explanation = (f"{selected['name']} was selected using completed common-fold confirmation results and the configured selection rules. "
                        "The model was refitted on all supplied training examples; confirmation still uses training data.")
         if selected.get('family') == 'ensemble':
             explanation = (f"{selected['name']} was confirmed on common folds with weights fitted inside each training fold. "
@@ -96,8 +96,46 @@ def public_result(engine, run_id, audit):
         "leaderboard": rows, "explanation": explanation, "search": report["search"], "audit": audit, "selection": selection, "confirmation":public_confirmation, "experience": report.get("experience"), "global_intelligence": report.get("global_intelligence"),
         "warnings": report.get("warnings", []), "model_size_bytes": report.get("model_bytes"),
         "latency_ms_per_row": report.get("latency_ms_per_row"), "equation": report.get("equation"),
-        "downloads": {name: f"/api/runs/{run_id}/download/{name}" for name in ("model", "report", "leaderboard", "audit")},
+        "downloads": {**{name: f"/api/runs/{run_id}/download/{name}" for name in ("model", "report", "leaderboard", "audit")},
+                      "readable_report": f"/api/runs/{run_id}/download/readable-report"},
         "prediction_features": engine.feature_names_})
+
+
+def readable_report(result, interpretation):
+    """Explain recorded selection evidence without presenting it as a test."""
+    selected = result.get('selected') or {}
+    metric = result.get('metric_label') or result.get('metric') or 'the chosen measure'
+    kind = result.get('score_kind', 'selection_cv')
+    lines = ['# CeSR model report', '', '## Your goal', '',
+             str(interpretation.get('goal') or 'No description supplied.'), '',
+             f"Outcome: {interpretation.get('target') or 'supplied labels'}", '',
+             '## Selected model', '', f"Model: {selected.get('name', 'Selected model')}", '',
+             str(result.get('explanation') or ''), '',
+             f"Selection measure: {metric}; score: {result.get('score')}; evidence: {kind}.", '',
+             f"Validation method: {(result.get('validation') or {}).get('strategy', 'see technical report')}; "
+             f"folds: {(result.get('validation') or {}).get('folds', 'see technical report')}.", '',
+             f"Search stopped because: {(result.get('search') or {}).get('stop_reason', 'see technical report')}. "
+             f"Prediction time per row: {result.get('latency_ms_per_row', 'not measured')} ms; "
+             f"model size: {result.get('model_size_bytes', 'not measured')} bytes.", '',
+             'This score was used to select or confirm the model on training data. It is not an independent test score and does not prove the model is best outside the candidates and budget tried.', '',
+             '## Candidate comparison', '',
+             'Discovery cross-validation results below were recorded during search. They may differ from confirmation scores; comparisons use the chosen measure, not an external benchmark.', '',
+             '| Candidate | Status | Discovery score |', '| --- | --- | ---: |']
+    for row in result.get('leaderboard', []):
+        name=str(row.get('name') or row.get('pipeline_id') or 'Candidate').replace('|','\\|').replace('\n',' ')
+        status=str(row.get('status') or 'unknown').replace('|','\\|')
+        score=row.get('score')
+        lines.append(f"| {name} | {status} | {score if score is not None else 'not available'} |")
+    metrics=result.get('validation_metrics') or {}
+    if metrics:
+        lines += ['', '## Other recorded validation measures', '', str(result.get('validation_metrics_note') or 'These measures use training data, not an independent test.'), '']
+        lines += [f'- {key}: {value}' for key,value in metrics.items()]
+    warnings=list(dict.fromkeys([*(result.get('warnings') or []), *(interpretation.get('warnings') or [])]))
+    lines += ['', '## Limits and next steps', '',
+              'Check whether the validation split represents where the model will be used and whether every input is available at prediction time.',
+              'Evaluate on a separate, representative labelled dataset before relying on predictions. No external competitor results are implied by this report.']
+    lines += ['- '+str(item).replace('\n',' ') for item in warnings]
+    return '\n'.join(lines)+'\n'
 
 
 IMAGE_PREDICT = '''"""Predict image categories with this CeSR bundle: python predict_images.py image1.jpg image2.png."""
@@ -180,6 +218,8 @@ def run_job(run_dir):
         bundle = engine.save(run_dir / "bundle")
         atomic_json(bundle / "audit.json", audit)
         atomic_json(bundle / "training_plan.json", {k: v for k, v in plan.items() if not k.startswith("_")})
+        result = public_result(engine, state["id"], audit)
+        (bundle / 'readable_report.md').write_text(readable_report(result, plan['interpretation']), encoding='utf-8')
         if source.suffix.lower() == ".zip":
             (bundle / "predict_images.py").write_text(IMAGE_PREDICT, encoding="utf-8")
             import PIL
@@ -194,7 +234,6 @@ def run_job(run_dir):
         with zipfile.ZipFile(run_dir / "trained_model.zip", "w", zipfile.ZIP_DEFLATED) as z:
             for name in [*manifest["files"], "manifest.json"]:
                 z.write(bundle / name, name)
-        result = public_result(engine, state["id"], audit)
         if '_contribution' in plan:
             result['collective_contribution']={'status':'not_queued'}
             try:

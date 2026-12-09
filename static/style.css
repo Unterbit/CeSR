@@ -81,3 +81,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 dialog:not([open]){display:none}
 
 .historical-study{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:#352d22;border:1px solid #6a573c;border-radius:8px;margin:0 0 15px}.historical-study strong{font-size:9px;letter-spacing:1px;color:#f1bf80}.historical-study span{font-size:11px;line-height:1.8;color:#d5b896}.results-output>.table-scroll{max-height:540px;overflow:auto}.results-output .data-table thead{position:sticky;top:0;z-index:1}
+.understanding-review { margin: 1rem 0; padding: 1rem 1.2rem; border: 1px solid #cfe1e4; border-radius: 12px; background: #f4faf9; color: #183745; overflow-wrap: anywhere; }
+.understanding-review h3 { margin: 0 0 .6rem; }
+.understanding-review p { margin: .45rem 0; }
+.understanding-review label { display: flex; align-items: flex-start; gap: .6rem; font-weight: 600; margin-top: .9rem; }
+.understanding-review input { margin-top: .25rem; }

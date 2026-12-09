@@ -33,7 +33,7 @@ from sklearn.utils.validation import check_is_fitted
 
 from .contracts import PipelineSpec
 from .representations import TabularPreparation, AdaptivePCA, SignalRepresentation, BoundedFeatureSelection
-from .symbolic import SparseEquationRegressor, EquationNetworkRegressor, PySRAdapter
+from .symbolic import SparseEquationRegressor, RationalEquationRegressor, EquationNetworkRegressor, PySRAdapter
 
 
 CLASSIFIERS = ("logistic", "linear_svm", "rbf_svm", "knn", "random_forest", "extra_trees",
@@ -42,8 +42,8 @@ CLASSIFIERS = ("logistic", "linear_svm", "rbf_svm", "knn", "random_forest", "ext
 REGRESSORS = ("ridge", "elastic_net", "huber", "bayesian_ridge", "linear_svr", "rbf_svr",
     "knn", "random_forest", "extra_trees", "hist_gradient_boosting", "gradient_boosting",
     "mlp", "kernel_ridge", "gaussian_process", "decision_tree", "adaboost", "pls", "random_features", "spline_ridge")
-SYMBOLIC_FAMILIES = {"sparse_equation", "equation_network", "pysr"}
-SCALED_FAMILIES = {"logistic","linear_svm","rbf_svm","knn","sgd","mlp","ridge","ridge_classifier","elastic_net","huber","bayesian_ridge","linear_svr","rbf_svr","kernel_ridge","gaussian_process","qda","pls","random_features","spline_ridge"}
+SYMBOLIC_FAMILIES = {"sparse_equation", "rational_equation", "equation_network", "pysr"}
+SCALED_FAMILIES = {"logistic","elastic_logistic","spline_logistic","linear_svm","rbf_svm","knn","sgd","mlp","ridge","ridge_classifier","elastic_net","huber","bayesian_ridge","linear_svr","rbf_svr","kernel_ridge","gaussian_process","qda","pls","random_features","spline_ridge"}
 SIGNAL_VIEWS = (*SignalRepresentation.VIEWS, "catch24")
 NAMES = {
     "raw":"Original inputs", "znorm":"Normalized shape", "diff":"First differences",
@@ -57,10 +57,12 @@ NAMES = {
     "gradient_boosting":"Gradient boosting", "gaussian_nb":"Gaussian naive Bayes", "lda":"Regularized discriminant analysis",
     "sgd":"Stochastic logistic regression", "mlp":"Neural network", "ridge":"Ridge regression",
     "bernoulli_nb":"Bernoulli naive Bayes", "ridge_classifier":"Ridge classifier",
+    "elastic_logistic":"Elastic-net logistic regression", "spline_logistic":"Additive spline logistic regression",
+    "xgboost":"XGBoost", "lightgbm":"LightGBM", "catboost":"CatBoost",
     "elastic_net":"Elastic net", "huber":"Robust Huber regression", "bayesian_ridge":"Bayesian ridge",
     "linear_svr":"Linear support vector regression", "rbf_svr":"RBF support vector regression",
     "kernel_ridge":"Kernel ridge", "gaussian_process":"Gaussian process",
-    "sparse_equation":"Sparse equation dictionary", "equation_network":"Equation network (EQL-style)",
+    "sparse_equation":"Sparse equation dictionary", "rational_equation":"Sparse protected-ratio equations", "equation_network":"Equation network (EQL-style)",
     "pysr":"PySR symbolic search", "baseline":"Simple baseline",
     "freshprince":"FreshPRINCE (TSFresh + Rotation Forest)", "tsf":"Time Series Forest",
     "hydra":"Hydra", "mr_hydra":"MultiRocket–Hydra",
@@ -76,10 +78,11 @@ def _cost(family):
         "sgd":.2,"elastic_net":.3,"bayesian_ridge":.4,"huber":.5,"lda":.4,
         "knn":.35,"random_forest":1.2,"extra_trees":.8,"hist_gradient_boosting":.8,
         "gradient_boosting":1.5,"rbf_svm":1.,"rbf_svr":1.,"linear_svr":.4,
-        "kernel_ridge":1.2,"gaussian_process":3.,"mlp":2.,"sparse_equation":.5,
+        "kernel_ridge":1.2,"gaussian_process":3.,"mlp":2.,"sparse_equation":.5,"rational_equation":.9,
         "equation_network":3.,"pysr":8., "freshprince":6., "tsf":2.,
         "hydra":3., "mr_hydra":4., "resnet":12., "inceptiontime":20.,
-        "decision_tree":.15,"adaboost":.7,"qda":.5,"pls":.4,"random_features":.6,"spline_ridge":.6}.get(family, 3.)
+        "decision_tree":.15,"adaboost":.7,"qda":.5,"pls":.4,"random_features":.6,"spline_ridge":.6,
+        "elastic_logistic":.5,"spline_logistic":.6,"xgboost":1.0,"lightgbm":.8,"catboost":1.2}.get(family, 3.)
 
 
 def _make_spec(task, kind, representation, family, backend="sklearn", dependency=None, probability=None):
@@ -97,7 +100,7 @@ def _make_spec(task, kind, representation, family, backend="sklearn", dependency
     )
 
 
-def list_pipelines(task=None, input_kind=None, include_optional=True, include_experimental=False):
+def list_pipelines(task=None, input_kind=None, include_optional=True, include_experimental=False, include_experimental_equations=False):
     """Return real templates, with stable identifiers independent of datasets."""
     result=[]
     for which, families in (("classification",CLASSIFIERS),("regression",REGRESSORS)):
@@ -132,9 +135,14 @@ def list_pipelines(task=None, input_kind=None, include_optional=True, include_ex
                                  backend="aeon", dependency=dependency))
     if include_experimental:
         for representation in ('raw', 'pca'):
-            for family in ('bernoulli_nb', 'ridge_classifier'):
+            for family in ('bernoulli_nb', 'ridge_classifier', 'elastic_logistic', 'spline_logistic'):
                 result.append(_make_spec('classification', 'tabular', representation, family,
-                                         probability=(family == 'bernoulli_nb')))
+                                         probability=(family != 'ridge_classifier')))
+        for which in ('classification','regression'):
+            for family in ('xgboost','lightgbm','catboost'):
+                result.append(_make_spec(which,'tabular','raw',family,backend=family,dependency=family))
+    if include_experimental_equations:
+        result.append(_make_spec('regression','tabular','raw','rational_equation',backend='equation'))
     if task not in (None,"classification","regression"):
         raise ValueError("Registry task must be classification or regression.")
     if input_kind not in (None,"tabular","signal_window"):
@@ -144,7 +152,7 @@ def list_pipelines(task=None, input_kind=None, include_optional=True, include_ex
 
 
 def get_pipeline(pipeline_id):
-    for spec in list_pipelines(include_experimental=True):
+    for spec in list_pipelines(include_experimental=True, include_experimental_equations=True):
         if spec.id==pipeline_id:
             return spec
     raise ValueError(f"Unknown pipeline {pipeline_id!r}.")
@@ -192,7 +200,7 @@ def compatible(spec, profile, task=None):
         return False,"Full PCA is limited to 2,000 original input columns."
     if spec.family=="qda" and d>1000:
         return False,"Quadratic discriminant covariance fits are limited to 1,000 input columns."
-    if spec.family=="spline_ridge" and d>512:
+    if spec.family in {"spline_ridge","spline_logistic"} and d>512:
         return False,"Additive spline expansion is limited to 512 input columns under this memory policy."
     return availability(spec)
 
@@ -221,6 +229,12 @@ def default_parameters(spec, profile=None):
     if f=="gaussian_nb": p["var_smoothing"]=1e-9
     if f=="bernoulli_nb": p.update(alpha=1., binarize=0.)
     if f=="ridge_classifier": p.update(alpha=1., class_weight=None)
+    if f=="elastic_logistic": p.update(C=1.,l1_ratio=.5,class_weight=None)
+    if f=="spline_logistic": p.update(C=1.,n_knots=5,degree=3,class_weight=None)
+    if f in {'xgboost','lightgbm','catboost'}:
+        p.update(n_estimators=128,learning_rate=.08,max_depth=5,regularization=1.)
+    if f=='lightgbm':p.update(num_leaves=31,min_child_samples=20)
+    if f=='xgboost':p.update(min_child_weight=1.,subsample=1.,colsample_bytree=1.)
     if f=="decision_tree": p.update(max_depth=6,min_samples_leaf=2,ccp_alpha=0.)
     if f=="adaboost":
         p.update(n_estimators=64,learning_rate=.5,max_depth=1 if spec.task=="classification" else 3)
@@ -233,7 +247,7 @@ def default_parameters(spec, profile=None):
     if f=="spline_ridge": p.update(n_knots=5,degree=3,alpha=1.)
     if f=="mlp": p.update(width=64,depth=1,alpha=.001,learning_rate_init=.001,max_iter=250)
     if f in SYMBOLIC_FAMILIES: p["max_features"]=min(8,max(1,int(profile.get("n_features",8))))
-    if f=="sparse_equation": p.update(alpha=.001,max_terms=12,nonlinear=True)
+    if f in {"sparse_equation","rational_equation"}: p.update(alpha=.001,max_terms=12,nonlinear=True)
     if f=="equation_network": p.update(units=2,alpha=.001,max_iter=160,restarts=2,prune_threshold=.01)
     if f=="pysr": p.update(niterations=30,timeout_s=20,maxsize=20,operators="general")
     if f in {"minirocket","multirocket","rocket"}: p.update(num_kernels=10000,alpha=1.)
@@ -288,6 +302,13 @@ def suggest_parameters(spec, trial, profile=None):
     if f=="gaussian_nb": p["var_smoothing"]=log("var_smoothing",1e-12,1e-5)
     if f=="bernoulli_nb": p.update(alpha=log("alpha",1e-3,100.),binarize=cat("binarize",[-1.,0.,1.]))
     if f=="ridge_classifier": p.update(alpha=log("alpha",1e-5,1e3),class_weight=cat("class_weight",[None,"balanced"]))
+    if f=="elastic_logistic": p.update(C=log("C",1e-3,1e3),l1_ratio=trial.suggest_float(prefix+"l1_ratio",0.,1.),class_weight=cat("class_weight",[None,"balanced"]))
+    if f=="spline_logistic": p.update(C=log("C",1e-3,1e3),n_knots=cat("n_knots",[3,5,8]),degree=cat("degree",[1,2,3]),class_weight=cat("class_weight",[None,"balanced"]))
+    if f in {'xgboost','lightgbm','catboost'}:
+        p.update(n_estimators=cat('n_estimators',[64,128,256]),learning_rate=log('learning_rate',.02,.3),
+                 max_depth=cat('max_depth',[3,5,7]),regularization=log('regularization',.01,10.))
+    if f=='lightgbm':p.update(num_leaves=cat('num_leaves',[7,15,31]),min_child_samples=cat('min_child_samples',[5,10,20]))
+    if f=='xgboost':p.update(min_child_weight=cat('min_child_weight',[1.,3.,5.]),subsample=cat('subsample',[.7,1.]),colsample_bytree=cat('colsample_bytree',[.7,1.]))
     if f=="decision_tree": p.update(max_depth=cat("max_depth",[2,4,6,10,None]),min_samples_leaf=cat("min_samples_leaf",[1,2,4,8]),ccp_alpha=cat("ccp_alpha",[0.,.0001,.001,.01]))
     if f=="adaboost":
         p.update(n_estimators=cat("n_estimators",[32,64,128,256]),learning_rate=log("learning_rate",.02,1.5),max_depth=cat("max_depth",[1,2,3,5]))
@@ -302,7 +323,7 @@ def suggest_parameters(spec, trial, profile=None):
     if f=="mlp": p.update(width=cat("width",[16,32,64,128]),depth=cat("depth",[1,2]),alpha=log("alpha",1e-6,1),learning_rate_init=log("learning_rate_init",.0002,.01))
     if spec.task=="classification" and f in {"logistic","linear_svm","rbf_svm","random_forest","extra_trees","hist_gradient_boosting","sgd","decision_tree","random_features"}:
         p["class_weight"]=cat("class_weight",[None,"balanced"])
-    if f=="sparse_equation": p.update(alpha=log("alpha",1e-5,.05),max_terms=cat("max_terms",[4,8,12,20]),nonlinear=cat("nonlinear",[True,False]))
+    if f in {"sparse_equation","rational_equation"}: p.update(alpha=log("alpha",1e-5,.05),max_terms=cat("max_terms",[4,8,12,20]),nonlinear=cat("nonlinear",[True,False]))
     if f=="equation_network": p.update(units=cat("units",[1,2,3]),alpha=log("alpha",1e-5,.01),prune_threshold=log("prune_threshold",.001,.05))
     if f=="pysr": p.update(maxsize=cat("maxsize",[12,20,30]),operators=cat("operators",["polynomial","general"]))
     if f in {"minirocket","multirocket","rocket"}: p.update(num_kernels=cat("num_kernels",[2000,5000,10000]),alpha=log("alpha",1e-4,1e3))
@@ -359,6 +380,28 @@ def _learner(spec,p,profile,seed,resource):
     cw=p.get("class_weight")
     if f=="baseline": return DummyClassifier(strategy="prior") if c else DummyRegressor(strategy="mean")
     if f=="logistic": return LogisticRegression(C=p["C"],max_iter=2000,class_weight=cw,random_state=seed)
+    if f=="elastic_logistic": return LogisticRegression(C=p["C"],penalty="elasticnet",solver="saga",l1_ratio=p["l1_ratio"],max_iter=2000,class_weight=cw,random_state=seed)
+    if f=="spline_logistic":
+        return Pipeline([("splines",SplineTransformer(n_knots=p["n_knots"],degree=p["degree"],include_bias=False,extrapolation="linear")),
+                         ("head",LogisticRegression(C=p["C"],max_iter=2000,class_weight=cw,random_state=seed))])
+    if f=='xgboost':
+        from xgboost import XGBClassifier,XGBRegressor
+        cls=XGBClassifier if c else XGBRegressor
+        return cls(n_estimators=count('n_estimators',128),learning_rate=p['learning_rate'],max_depth=p['max_depth'],
+                   reg_lambda=p['regularization'],min_child_weight=p['min_child_weight'],subsample=p['subsample'],
+                   colsample_bytree=p['colsample_bytree'],n_jobs=1,random_state=seed,tree_method='hist',verbosity=0)
+    if f=='lightgbm':
+        from lightgbm import LGBMClassifier,LGBMRegressor
+        cls=LGBMClassifier if c else LGBMRegressor
+        return cls(n_estimators=count('n_estimators',128),learning_rate=p['learning_rate'],max_depth=p['max_depth'],
+                   num_leaves=p['num_leaves'],min_child_samples=p['min_child_samples'],reg_lambda=p['regularization'],
+                   n_jobs=1,random_state=seed,verbosity=-1)
+    if f=='catboost':
+        from catboost import CatBoostClassifier,CatBoostRegressor
+        cls=CatBoostClassifier if c else CatBoostRegressor
+        return cls(iterations=count('n_estimators',128),learning_rate=p['learning_rate'],depth=p['max_depth'],
+                   l2_leaf_reg=p['regularization'],thread_count=1,random_seed=seed,verbose=False,
+                   allow_writing_files=False,task_type='CPU')
     if f=="linear_svm": return LinearSVC(C=p["C"],dual="auto",max_iter=5000,class_weight=cw,random_state=seed)
     if f=="rbf_svm": return SVC(C=p["C"],gamma=p["gamma"],class_weight=cw,cache_size=128,probability=False,random_state=seed)
     if f=="gaussian_nb": return GaussianNB(var_smoothing=p["var_smoothing"])
@@ -418,6 +461,7 @@ def _learner(spec,p,profile,seed,resource):
         return cls(hidden_layer_sizes=(p["width"],)*p["depth"],alpha=p["alpha"],learning_rate_init=p["learning_rate_init"],
             max_iter=count("max_iter",250),early_stopping=False,random_state=seed)
     if f=="sparse_equation": return SparseEquationRegressor(alpha=p["alpha"],max_terms=p["max_terms"],nonlinear=p["nonlinear"],max_features=p["max_features"])
+    if f=="rational_equation": return RationalEquationRegressor(alpha=p["alpha"],max_terms=p["max_terms"],nonlinear=p["nonlinear"],max_features=p["max_features"])
     if f=="equation_network": return EquationNetworkRegressor(units=p["units"],alpha=p["alpha"],max_iter=count("max_iter",160),restarts=p["restarts"] if r>=1 else 1,prune_threshold=p["prune_threshold"],random_state=seed,max_features=p["max_features"])
     if f=="pysr": return PySRAdapter(niterations=count("niterations",30),timeout_s=max(1.,p["timeout_s"]*r),maxsize=p["maxsize"],operators=p["operators"],random_state=seed,max_features=p["max_features"])
     if spec.backend=="sktime":

@@ -151,6 +151,8 @@ def prepare_task(args):
         group_column=spec.group_column, time_column=spec.time_column,
         features=spec.features,
     )
+    if path.suffix.lower() == '.zip' and args.task == 'regression':
+        raise ValueError('Class-folder image ZIPs support classification only. For a numeric image target, extract numeric image features and a target column into CSV.')
     if preview is None:
         label_frame = pd.DataFrame({dataset.target or "target": dataset.y})
         label_overrides = dict(overrides, target=dataset.target or "target")
@@ -187,6 +189,20 @@ def read_prediction_input(path_or_file, bundle):
     features = _bundle_field(bundle, "feature_names", None)
     if features is None and isinstance(task, dict):
         features = task.get("features")
+    if suffix in {'.zip', '.png', '.jpg', '.jpeg'}:
+        from .image_data import FEATURES, read_images
+        if list(features or []) != FEATURES:
+            raise ValueError('This model was not trained on the supported RGB image input. Provide the input columns used for training.')
+        if hasattr(path_or_file, 'read'):
+            path_or_file.seek(0)
+            content = path_or_file.read()
+            path_or_file.seek(0)
+        else:
+            content = Path(path_or_file).read_bytes()
+        X, _, names = read_images(content, suffix, labelled=False)
+        if suffix != '.zip':
+            names = [Path(name).name]
+        return X, pd.DataFrame({'image_file': names})
     if suffix == ".ts":
         if hasattr(path_or_file, "read"):
             path_or_file.seek(0)
@@ -233,6 +249,9 @@ def read_prediction_input(path_or_file, bundle):
                 raise ValueError("The saved model does not provide an input schema.")
             values = pd.DataFrame(values, columns=features)
         return values, None
+    if suffix not in {'.csv', '.tsv', '.txt'}:
+        from .data import unsupported_format
+        raise ValueError(unsupported_format(suffix))
     frame = pd.read_csv(path_or_file, sep="\t" if suffix == ".tsv" else ",")
     if not features:
         raise ValueError("The saved model does not provide an input schema.")
@@ -361,6 +380,8 @@ def main(argv=None):
         prediction = bundle.predict(X)
         if args.command == "predict":
             output = pd.DataFrame({"prediction": prediction})
+            if frame is not None and 'image_file' in frame:
+                output.insert(0, 'image_file', frame['image_file'].to_numpy())
             if args.probabilities:
                 probabilities = bundle.predict_proba(X)
                 classes = _bundle_field(bundle, "classes_", None)

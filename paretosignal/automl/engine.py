@@ -48,8 +48,10 @@ class AutoML:
         self.experience_run_id_ = None
         if self.policy_snapshot is not None:
             from paretosignal.cortex.packages import VerifiedPolicy
-            if not isinstance(self.policy_snapshot, VerifiedPolicy):
-                raise ValueError("Global pilot policy must be an explicitly verified snapshot.")
+            from paretosignal.cortex.local_research import VerifiedLocalResearchPolicy
+            from paretosignal.cortex.learned_research import LearnedResearchPolicy
+            if not isinstance(self.policy_snapshot, (VerifiedPolicy, VerifiedLocalResearchPolicy, LearnedResearchPolicy)):
+                raise ValueError("Global policy must be an explicitly verified snapshot.")
             if self.settings.search_policy == 'fixed_portfolio' or self.settings.routing == 'uniform':
                 raise ValueError("Fixed-portfolio and uniform controls cannot use a global policy.")
             if self.settings.exploration_fraction < .2:
@@ -195,7 +197,8 @@ class AutoML:
 
         emit("profile", "Understanding your data and preparing independent validation folds.")
         catalogue = list_pipelines(task=task.task, input_kind=task.input_kind, include_optional=True,
-                                   include_experimental=self.settings.experimental_models)
+                                   include_experimental=self.settings.experimental_models,
+                                   include_experimental_equations=self.settings.experimental_equations)
         catalogue_by_id = {s.id: s for s in catalogue}
         if self.settings.candidate_ids:
             unknown = set(self.settings.candidate_ids) - set(catalogue_by_id)
@@ -212,7 +215,7 @@ class AutoML:
             ok, reason = availability(spec)
             if ok:
                 ok, reason = compatible(spec, self.profile_, task)
-            symbolic = spec.family in {"sparse_equation", "equation_network", "pysr"}
+            symbolic = spec.family in {"sparse_equation", "rational_equation", "equation_network", "pysr"}
             if symbolic and self.settings.symbolic == "off":
                 ok, reason = False, "Equation search is disabled for this run."
             elif symbolic and self.settings.symbolic == "auto" and not task.prefer_equation:
@@ -220,7 +223,7 @@ class AutoML:
                     ok, reason = False, "This optional equation search is reserved for an equation request or explicit symbolic mode."
             if self.settings.candidate_ids and spec.family != "baseline" and spec.id not in self.settings.candidate_ids:
                 ok, reason = False, "Outside the explicitly declared candidate portfolio."
-            if not self.settings.signal_backends and spec.backend not in {"sklearn", "numpy", "scipy", "symbolic"} and not symbolic:
+            if not self.settings.signal_backends and spec.input_kind == "signal_window" and spec.backend not in {"sklearn", "numpy", "scipy", "symbolic"} and not symbolic:
                 ok, reason = False, "Optional signal backends are disabled."
             if task.metric == "log_loss" or (task.metric == "roc_auc" and classes is not None and len(classes) > 2):
                 if not spec.supports_proba:
@@ -273,6 +276,7 @@ class AutoML:
                     'candidate_ids': self.settings.candidate_ids, 'candidate_parameters': self.settings.candidate_parameters,
                     'search_policy': self.settings.search_policy, 'symbolic': self.settings.symbolic,
                     'signal_backends': self.settings.signal_backends, 'ensemble': self.settings.ensemble,
+                    **({'experimental_equations': True} if self.settings.experimental_equations else {}),
                     **({'experimental_models': True} if self.settings.experimental_models else {})})
                 if self.settings.retain_checkpoints:
                     from .checkpoints import strict_data_digest
@@ -364,10 +368,16 @@ class AutoML:
                         row['score'] += prior['priority_delta']
                         row['reasons'].append('Experimental global training-CV rank prior; current data still require validation.')
                 ranking.sort(key=lambda row: (-row['score'], row['cost'], row['id']))
-                global_trace = {'enabled':bool(priors), 'reason':'compatible_prior' if priors else 'no_compatible_prior',
+                no_prior_reason = ('no_validated_prior' if getattr(self.policy_snapshot,'channel',None)=='local_research_validated_v1'
+                                   else 'no_compatible_prior')
+                global_trace = {'enabled':bool(priors), 'reason':'compatible_prior' if priors else no_prior_reason,
                                 'support':max((p['support'] for p in priors.values()),default=0),
                                 'package_sha256':self.policy_snapshot.sha256,'sequence':self.policy_snapshot.sequence,
-                                'channel':'pilot','validation_status':'experimental'}
+                                'channel':getattr(self.policy_snapshot,'channel','pilot'),'validation_status':'experimental'}
+                if getattr(self.policy_snapshot,'channel',None)=='local_research_validated_v1':
+                    global_trace['validated_candidates']=[{'pipeline_id':pid, 'support':p['support'],
+                        'loo_mse':p['loo_mse'], 'loo_baseline_mse':p['loo_baseline_mse'],
+                        'nearest_profile_distance':p['nearest_profile_distance']} for pid,p in sorted(priors.items())]
             self.routing_ = ranking
             by_id = {s.id: s for s in available}
             ordered = [by_id[r["id"]] for r in ranking if r["id"] in by_id]
@@ -386,9 +396,20 @@ class AutoML:
                 # Protect the explicit domain portfolio and retain heuristic/exploratory
                 # diversity in the remaining slots. No dataset identity is consulted.
                 anchor_limit = min(search_plan["anchor_target"], max(1, self.settings.max_trials - 3), len(shortlist))
+                # The opt-in research policy may use a smaller protected core,
+                # but only after it supplied compatible evidence. All other
+                # policies and abstentions retain the existing allocation.
+                research_cap = getattr(self.policy_snapshot, 'research_anchor_cap', None)
+                if global_trace['enabled'] and research_cap is not None:
+                    anchor_limit = min(anchor_limit, research_cap)
+                    global_trace['research_anchor_cap'] = research_cap
                 if self.settings.search_policy == "adaptive_multifidelity":
                     anchor_limit = min(anchor_limit, 2, max(1, (self.settings.max_trials - 3) // 2))
                 anchors = protected[:anchor_limit]
+                if self.settings.experimental_models and self.settings.search_policy == 'coverage_first':
+                    from .scheduling import reserve_experimental_anchor
+                    anchors,experimental_anchor=reserve_experimental_anchor(ordered,anchors,seed=self.settings.seed)
+                    search_plan['experimental_anchor']=experimental_anchor
                 mandatory = [s for s in protected if s.family in {"freshprince", "tsf", "hydra", "mr_hydra", "resnet", "inceptiontime"}]
                 shortlist = list(dict((s.id, s) for s in anchors + mandatory + shortlist).values())[:self.settings.shortlist_size]
                 if (self.settings.meta_routing == 'neighbors' and any(row['history_datasets'] for row in ranking)) or global_trace['enabled']:
@@ -828,7 +849,52 @@ class AutoML:
                                             max(1.0, self.settings.time_budget_s * search_plan["candidate_fraction"]),
                                             max(.1, deadline - time.monotonic() - reserve - 1.0))
                             evaluate(spec, parameters(spec), "anchor", timeout_cap=allowance)
+                        equation_reserved = []
+                        if self.settings.experimental_equations and task.task == 'regression':
+                            from .scheduling import promote_research_candidates
+                            equation_id = 'regression.tabular.raw.rational_equation'
+                            shortlist, equation_reserved = promote_research_candidates(
+                                shortlist, ordered, anchors, [equation_id],
+                                exploration_fraction=self.settings.exploration_fraction,
+                                preserve_ids=[s.id for s in mandatory], limit=self.settings.shortlist_size)
+                            search_plan['experimental_equation_candidates'] = equation_reserved
                         contenders = [s for s in shortlist if s not in anchors]
+                        probe_preferred = []
+                        # An opt-in probe policy only observes the already-budgeted,
+                        # fully completed training CV anchors. Test data is absent.
+                        probe_channel = getattr(self.policy_snapshot, 'channel', None)
+                        if probe_channel in {'local_research_probe_v1', 'local_research_probe_v2', 'local_research_probe_v3'}:
+                            probe_args = dict(folds=len(splits), excluded_lineages=exclusions)
+                            if probe_channel in {'local_research_probe_v2', 'local_research_probe_v3'}:
+                                probe_args['profile'] = self.profile_
+                            probe_prior, probe_info = self.policy_snapshot.recommend_after_probes(
+                                task, [r['id'] for r in ranking], [item['row'] for item in successes], **probe_args)
+                            global_trace.update(probe_info, enabled=False, recommendation_available=bool(probe_prior),
+                                support=max((p['support'] for p in probe_prior.values()), default=0),
+                                probe_candidates=[{'pipeline_id': pid, **prior} for pid, prior in sorted(probe_prior.items())])
+                            if probe_prior:
+                                probe_preferred = [pid for pid, prior in sorted(probe_prior.items(),
+                                    key=lambda item: (-item[1]['priority_delta'], item[0]))
+                                    if prior['priority_delta'] > 0]
+                                previous_order = [s.id for s in contenders]
+                                if probe_channel in {'local_research_probe_v2', 'local_research_probe_v3'}:
+                                    from .scheduling import promote_research_candidates
+                                    shortlist, promoted = promote_research_candidates(
+                                        shortlist, ordered, anchors, probe_preferred,
+                                        exploration_fraction=self.settings.exploration_fraction,
+                                        preserve_ids=equation_reserved + [s.id for s in mandatory],
+                                        limit=self.settings.shortlist_size)
+                                    contenders = [s for s in shortlist if s not in anchors]
+                                    global_trace['promoted_candidates'] = promoted
+                                else:
+                                    from paretosignal.cortex.probe_research import prioritize_contenders
+                                    contenders = prioritize_contenders(contenders, probe_prior)
+                                if [s.id for s in contenders] != previous_order:
+                                    global_trace.update(enabled=True, contender_order_changed=True)
+                                for row in ranking:
+                                    if row['id'] in probe_prior:
+                                        row['probe_priority_delta'] = probe_prior[row['id']]['priority_delta']
+                                        row['reasons'].append('Experimental training-CV probe prior; independent evaluation is still required.')
                         queue, pending = contenders[:search_plan["wave_size"]], contenders[search_plan["wave_size"]:]
                         studies, tune_counts = {}, Counter()
                         duplicate_streaks, exhausted_ids = Counter(), set()
@@ -851,6 +917,11 @@ class AutoML:
                                     measured = candidate_preferences(feasible, metric=task.metric,
                                         weights=self.settings.objective_weights, guardrail=self.settings.accuracy_guardrail)
                                     preferred_ids = [feasible[index]["row"]["pipeline_id"] for index in measured["ranked_indices"]]
+                            elif probe_preferred:
+                                # At most half of the tuning-family slots are
+                                # promoted by choose_tuning_candidate; successful
+                                # CV and breadth protections still apply.
+                                preferred_ids = probe_preferred
                             spec = choose_tuning_candidate(successes, tune_counts,
                                 limit=min(self.settings.finalists, search_plan["tuning_families"]),
                                 preferred_ids=preferred_ids, exhausted_ids=exhausted_ids)
@@ -868,6 +939,12 @@ class AutoML:
                                 continue
                             if spec is None:
                                 break
+                            if probe_preferred and self.settings.selection_mode != 'preferences':
+                                cold_tune = choose_tuning_candidate(successes, tune_counts,
+                                    limit=min(self.settings.finalists, search_plan['tuning_families']),
+                                    exhausted_ids=exhausted_ids)
+                                if cold_tune is not None and cold_tune.id != spec.id:
+                                    global_trace.update(enabled=True, tuning_choice_changed=True)
                             if spec.id not in studies:
                                 stable_seed = (self.settings.seed + int(hashlib.sha256(spec.id.encode()).hexdigest()[:8], 16)) % (2**32 - 1)
                                 studies[spec.id] = optuna.create_study(direction="minimize",
@@ -875,9 +952,10 @@ class AutoML:
                                     pruner=optuna.pruners.NopPruner())
                                 # Revisit the recorded starting recipe as a proposal;
                                 # exact duplicates reuse its TRAIN-CV evidence below.
-                                initial = {spec.id + ":" + key: value for key, value in parameters(spec).items()
-                                           if not (key == "gamma" and isinstance(value, str))}
-                                studies[spec.id].enqueue_trial(initial)
+                                from .experience_params import valid_enqueued_parameters
+                                initial = valid_enqueued_parameters(spec, parameters(spec), self.profile_)
+                                if initial:
+                                    studies[spec.id].enqueue_trial(initial)
                                 if self.settings.resume_mode == 'warm_start':
                                     from .experience_params import valid_enqueued_parameters
                                     seen_recipes = set()

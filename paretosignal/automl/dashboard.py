@@ -315,8 +315,8 @@ def _render_builder(st, base):
     goal = st.session_state.get("cesr_goal", "")
     if source == SOURCES[0]:
         uploaded = st.file_uploader(
-            "Add your labelled data", type=["csv", "tsv", "ts", "npz"],
-            help="CSV/TSV: one example per row, with a label or target column. TS: fixed-length labelled signal windows. NPZ: X and y arrays.",
+            "Add your labelled data",
+            help="CSV/TSV: one example per row. TS: fixed-length labelled signals. NPZ: numeric X and y arrays. Image ZIP: class-name folders containing PNG/JPEG images; basic classification only.",
             key="cesr_training_upload",
         )
         if uploaded is None:
@@ -338,6 +338,9 @@ def _render_builder(st, base):
     initial_overrides.pop("goal", None)
     if suffix == ".ts":
         initial_overrides["input_kind"] = "signal_window"
+    if suffix == ".zip":
+        initial_overrides.update(input_kind="tabular", task="classification")
+        st.caption("Image ZIP: put each PNG or JPEG directly inside its class folder. This is a 32×32 pixel classification baseline, not a general image model.")
     try:
         initial = _interpret_cached(st.session_state, goal, frame, initial_overrides, hashlib.sha256(raw).hexdigest())
     except Exception as exc:
@@ -456,6 +459,8 @@ def _render_builder(st, base):
                 group_column=spec.group_column, time_column=spec.time_column,
                 features=spec.features,
             )
+            if suffix == '.zip' and task_choice == 'regression':
+                raise ValueError('Class-folder image ZIPs support classification only. For a numeric image target, extract numeric image features and a target column into CSV.')
             if frame is None:
                 label_frame = pd.DataFrame({dataset.target or "target": dataset.y})
                 label_overrides = dict(overrides, target=dataset.target or "target")
@@ -570,15 +575,17 @@ def _render_predictions(st):
     schema = SimpleNamespace(task=result["task"], feature_names=result["features"])
     empty = pd.DataFrame(columns=result["features"]).to_csv(index=False)
     st.download_button("Download an input template", empty, file_name="CeSR_prediction_template.csv", mime="text/csv")
-    uploaded = st.file_uploader("New examples", type=["csv", "tsv", "ts", "npz"], key="cesr_prediction_upload")
+    uploaded = st.file_uploader("New examples", key="cesr_prediction_upload", help="Use the same input format as training. Image models accept a PNG/JPEG or a ZIP of images.")
     include_probabilities = st.checkbox("Include class probabilities when the selected model provides them", value=False)
     if st.button("Make predictions", type="primary", disabled=uploaded is None):
         try:
             uploaded.seek(0)
-            X, _ = read_prediction_input(uploaded, schema)
+            X, input_frame = read_prediction_input(uploaded, schema)
             engine = result["engine"]
             pred = engine.predict(X)
             output = pd.DataFrame({"row": np.arange(1, len(pred) + 1), "prediction": pred})
+            if input_frame is not None and 'image_file' in input_frame:
+                output.insert(1, 'image_file', input_frame['image_file'].to_numpy())
             if include_probabilities:
                 try:
                     probabilities = engine.predict_proba(X)

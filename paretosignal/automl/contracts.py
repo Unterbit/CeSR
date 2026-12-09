@@ -75,10 +75,16 @@ class SearchSettings:
     candidate_parameters: dict[str, dict[str, Any]] | None = None
     retain_candidates: bool = False
     experimental_models: bool = False
+    experimental_equations: bool = False
+    record_fixed_portfolio_training: bool = False
 
     def validate(self) -> None:
         if not isinstance(self.experimental_models, bool):
             raise ValueError('Experimental model selection must be true or false.')
+        if not isinstance(self.experimental_equations, bool):
+            raise ValueError('Experimental equation selection must be true or false.')
+        if not isinstance(self.record_fixed_portfolio_training, bool):
+            raise ValueError('Fixed-portfolio training recording must be true or false.')
         if self.meta_routing not in {"heuristic", "neighbors"}:
             raise ValueError("Meta-routing must be heuristic or neighbors.")
         if self.meta_routing == "neighbors" and self.experience_mode == "off":
@@ -110,7 +116,12 @@ class SearchSettings:
             raise ValueError("Warm start requires experience read or read_write mode.")
         if self.history_path and self.experience_mode != "off":
             raise ValueError("Use either legacy JSONL history or the experience database, not both.")
-        if self.search_policy == "fixed_portfolio" and (self.experience_mode != "off" or self.resume_mode != "off"):
+        if self.record_fixed_portfolio_training and (
+                self.search_policy != 'fixed_portfolio' or self.experience_mode != 'read_write' or
+                self.meta_routing != 'heuristic' or self.resume_mode != 'off' or self.history_path or
+                self.experience_snapshot_path or self.retain_checkpoints or not self.lineage_id):
+            raise ValueError('Portfolio training records require a fresh fixed portfolio and a declared local lineage, without history or resume.')
+        if self.search_policy == "fixed_portfolio" and (self.experience_mode != "off" or self.resume_mode != "off") and not self.record_fixed_portfolio_training:
             raise ValueError("Fixed-portfolio audits require experience to be off.")
         for name in ("time_budget_s", "trial_timeout_s", "exploration_fraction", "selection_tolerance", "holdout_fraction", "accuracy_guardrail"):
             if not math.isfinite(float(getattr(self, name))):

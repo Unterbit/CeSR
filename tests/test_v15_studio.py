@@ -104,6 +104,11 @@ def test_real_train_export_prediction_evaluation_and_persistence(client):
     assert result["audit"]["coverage"]["full_cv_unique"] >= 2
     exported = client.get(result["downloads"]["model"])
     assert exported.status_code == 200
+    readable = client.get(result['downloads']['readable_report'])
+    assert readable.status_code == 200
+    assert 'not an independent test score' in readable.text
+    with zipfile.ZipFile(io.BytesIO(exported.content)) as archive:
+        assert 'readable_report.md' in archive.namelist()
     with zipfile.ZipFile(io.BytesIO(exported.content)) as z:
         assert {"model.joblib", "audit.json", "training_plan.json", "predict.py", "manifest.json"} <= set(z.namelist())
         model_bytes = z.read("model.joblib")

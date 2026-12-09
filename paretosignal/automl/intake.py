@@ -44,7 +44,7 @@ def _column_mentioned_as(text, columns, role):
              "time": r"(?:time(?:stamp)?(?:\s+column)?\s*(?:is|=|:)|sort\s+by|ordered\s+by)"}
     for column in columns:
         name = re.escape(str(column))
-        if re.search(verbs[role] + r"\s*[`\"']?" + name + r"(?=[`\"'\s,.;!?]|$)", text, re.I):
+        if _affirmative(text, verbs[role] + r"\s*[`\"']?" + name + r"(?=[`\"'\s,.;!?]|$)"):
             found.append(str(column))
     return found[0] if len(found) == 1 else None
 
@@ -52,6 +52,23 @@ def _column_mentioned_as(text, columns, role):
 def _resolve_column(value, columns):
     matches = [str(c) for c in columns if str(c).casefold() == str(value).casefold()]
     return matches[0] if len(matches) == 1 else value
+
+
+def _informal_target(text, columns):
+    """Match a single named outcome in a request, stopping before input phrases."""
+    match = re.search(r"\b(?:predict|forecast|estimate|guess|tell\s+me|figure\s+out|find\s+out)\b([^.;!?]{0,100})", text, re.I)
+    if not match or not _affirmative(text, re.escape(match.group(0))):
+        return None
+    phrase = re.split(r"\b(?:from|using|based\s+on|with|given)\b", match.group(1), maxsplit=1, flags=re.I)[0]
+    if re.search(r"\b(?:not|never|without|don't|dont)\b", phrase, re.I):
+        return None
+    phrase = re.sub(r"[^a-z0-9]+", " ", phrase.casefold()).strip()
+    candidates = []
+    for column in columns:
+        words = re.sub(r"[^a-z0-9]+", " ", str(column).casefold()).strip()
+        if len(words) >= 3 and re.search(r"(?<!\w)" + re.escape(words) + r"(?!\w)", phrase):
+            candidates.append(str(column))
+    return candidates[0] if len(candidates) == 1 else None
 
 
 def infer_task(goal: str, data: pd.DataFrame | None = None, **overrides) -> TaskSpec:
@@ -98,10 +115,23 @@ def infer_task(goal: str, data: pd.DataFrame | None = None, **overrides) -> Task
     if not spec.target:
         spec.target = _column_mentioned_as(text, columns, "target")
     if not spec.target:
+        spec.target = _informal_target(text, columns)
+        if spec.target:
+            spec.assumptions.append(f"Proposed {spec.target!r} because its name appears in the requested outcome; please confirm.")
+    if not spec.target:
         aliases = [c for c in columns if c.casefold() in TARGET_ALIASES]
         if len(aliases) == 1:
             spec.target = aliases[0]
             spec.assumptions.append(f"Using {spec.target!r} as the target because it is the only conventional label column.")
+    if not spec.target and _affirmative(lowered, r"\bseizures?\b"):
+        # This proposes a label only when one clearly named seizure column exists.
+        # Similar-looking timing and score columns must be confirmed by the user.
+        candidates = [c for c in columns if re.fullmatch(r"(?:is_)?seizure(?:s|_label|_class|_status|_outcome|_event)?", c.casefold())]
+        if len(candidates) == 1:
+            spec.target = candidates[0]
+            spec.assumptions.append(f"The seizure-related column {spec.target!r} is a proposed outcome; confirm what it labels.")
+        elif len(candidates) > 1:
+            spec.questions.append("Which seizure column is the outcome you want to predict?")
     for key, value in explicit.items():
         setattr(spec, key, value)
     for key in ("target", "group_column", "time_column"):
@@ -186,6 +216,8 @@ def infer_task(goal: str, data: pd.DataFrame | None = None, **overrides) -> Task
         spec.assumptions.append("Chronological validation will use the current row order because no time column was supplied.")
     if wants_future:
         spec.warnings.append("Forecasting requires a target already aligned to the desired future outcome and features available at prediction time. This release does not automatically generate horizons or lag tables.")
+    if _affirmative(lowered, r"\bseizures?\b"):
+        spec.warnings.append("Check whether the label marks a seizure already occurring or a future seizure, and the prediction horizon. CeSR does not create future seizure labels automatically; keep patient recordings separate when evaluating new patients.")
     if spec.metric == "auto":
         rare = _affirmative(lowered, r"\b(rare|minority|imbalanc\w*|recall|sensitivity|false\s+negatives?|miss(?:ed|ing)?\s+(?:a\s+|the\s+)?(?:faults?|events?|failures?|cases?))\b")
         if spec.task == "classification":

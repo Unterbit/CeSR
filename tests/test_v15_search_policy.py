@@ -80,9 +80,9 @@ def test_missing_fixed_recipe_is_recorded_without_discarding_other_candidates(mo
 def test_protected_signal_anchors_reach_summary_and_reference_methods():
     task = TaskSpec(task="regression", input_kind="signal_window")
     specs = list_pipelines("regression", "signal_window")
-    anchors = protected_portfolio(list(reversed(specs)), task, limit=6)
-    assert [(s.representation, s.family) for s in anchors[:2]] == [
-        ("stats", "extra_trees"), ("stats", "kernel_ridge")]
+    anchors = protected_portfolio(list(reversed(specs)), task, limit=7)
+    assert [(s.representation, s.family) for s in anchors[:3]] == [
+        ("stats", "extra_trees"), ("stats", "sparse_equation"), ("stats", "kernel_ridge")]
     assert {"tsf", "freshprince"} <= {s.family for s in anchors}
 
 

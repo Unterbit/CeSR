@@ -27,16 +27,32 @@ def main(argv=None):
     seed_snapshot=sub.add_parser('snapshot-development',help='Build a local ledger from verified public development jobs')
     seed_snapshot.add_argument('--workspace',required=True,type=Path);seed_snapshot.add_argument('--out',required=True,type=Path)
     seed_snapshot.add_argument('--exclude-lineage',action='append',default=[]);seed_snapshot.add_argument('--max-jobs',type=int,default=100)
+    research=sub.add_parser('train-local-cortex',help='Fit a local-only research policy from provenance-checked full-CV ledgers')
+    research.add_argument('--manifest',required=True,type=Path);research.add_argument('--out',required=True,type=Path)
+    research.add_argument('--exclude-lineage',action='append',default=[])
     benchmark=sub.add_parser('benchmark-register',help='Register a matched local cold versus neighbor-history study')
     benchmark.add_argument('--manifest',type=Path,required=True);benchmark.add_argument('--experience',type=Path,required=True)
     benchmark.add_argument('--out',type=Path,required=True);benchmark.add_argument('--budget',type=float,default=30)
-    benchmark.add_argument('--max-trials',type=int,default=10);benchmark.add_argument('--folds',type=int,default=3)
+    benchmark.add_argument('--max-trials',type=int,default=None,help='Hard trial limit; omit for a time-scaled default');benchmark.add_argument('--folds',type=int,default=3)
     benchmark.add_argument('--threads',type=int,default=1);benchmark.add_argument('--seed',type=int,action='append')
     benchmark.add_argument('--experimental-models',action='store_true')
+    benchmark.add_argument('--experimental-equations',action='store_true',help='Compare experimental protected-ratio equations in all arms')
     benchmark.add_argument('--cortex-package',type=Path,help='Optional signed experimental pilot policy')
     benchmark.add_argument('--cortex-keys',type=Path,help='Pinned public-key configuration for the signed policy')
+    benchmark.add_argument('--research-cortex-package',type=Path,help='Optional separately signed local research policy')
+    benchmark.add_argument('--research-cortex-keys',type=Path,help='Pinned public keys for the local research policy')
+    benchmark.add_argument('--learned-research-cortex',action='store_true',help='Add the experimental learned local Cortex comparison arm')
+    benchmark.add_argument('--conservative-research-cortex',action='store_true',help='Add the experimental conservative Cortex comparison arm')
+    benchmark.add_argument('--validated-research-cortex',action='store_true',help='Add the source-validated experimental Cortex comparison arm')
+    benchmark.add_argument('--probe-research-cortex',action='store_true',help='Add the experimental training-CV probe comparison arm')
+    benchmark.add_argument('--profiled-probe-research-cortex',action='store_true',help='Add the profile-aware probe and candidate-promotion arm')
+    benchmark.add_argument('--guarded-probe-research-cortex',action='store_true',help='Add the source-consistency guarded probe arm')
     benchmark_report=sub.add_parser('benchmark-summary',help='Show a sealed matched-history comparison after evaluation')
     benchmark_report.add_argument('--out',type=Path,required=True)
+    gate=sub.add_parser('gate-register',help='Freeze policy comparison criteria before either study opens held-out data')
+    gate.add_argument('--config',type=Path,required=True);gate.add_argument('--out',type=Path,required=True)
+    gate_assess=sub.add_parser('gate-assess',help='Assess sealed matched models without activating or publishing a policy')
+    gate_assess.add_argument('--out',type=Path,required=True)
     for action in ('study-register','study-train','study-seal','study-evaluate','study-close-interrupted'):
         study=sub.add_parser(action,help='Use the existing local registered-study boundary')
         study.add_argument('--out',type=Path,required=True)
@@ -56,16 +72,46 @@ def main(argv=None):
     release=sub.add_parser('package');release.add_argument('--snapshot',required=True,type=Path);release.add_argument('--candidate',required=True,type=Path);release.add_argument('--endpoint',required=True);release.add_argument('--allow-loopback-http',action='store_true');release.add_argument('--private-key',required=True,type=Path);release.add_argument('--vault-directory',type=Path,help='Windows DPAPI passphrase vault; otherwise use CESR_SIGNING_PASSPHRASE');release.add_argument('--reader-token-file',type=Path,help='Protected reader credential file; otherwise use CESR_FORGE_READER_TOKEN');release.add_argument('--key-id',required=True);release.add_argument('--sequence',required=True,type=int);release.add_argument('--revision',required=True,type=int);release.add_argument('--revoke',action='append',type=int,default=[]);release.add_argument('--out',required=True,type=Path);release.add_argument('--approve-pilot',action='store_true',required=True);release.add_argument('--approve-private-review',action='store_true')
     args=p.parse_args(argv)
     try:
-        if args.command=='benchmark-register':
+        if args.command=='train-local-cortex':
+            import base64
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+            from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
+            from paretosignal.cortex.local_research import fit_sources,make_local_package,VerifiedLocalResearchPolicy
+            from paretosignal.cortex.packages import read_bounded_file
+            policy=fit_sources(json.loads(read_bounded_file(args.manifest,1024*1024)),excluded_lineages=args.exclude_lineage)
+            key=Ed25519PrivateKey.generate();public=key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)
+            package=make_local_package(policy,key);VerifiedLocalResearchPolicy(package,{'local-research':public})
+            args.out.mkdir(parents=True,exist_ok=False)
+            (args.out/'policy.json').write_bytes(encode(policy));(args.out/'local-research.json').write_bytes(package)
+            (args.out/'public-keys.json').write_bytes(encode({'local-research':base64.b64encode(public).decode('ascii')}))
+            result={'policy_sha256':hashlib.sha256(package).hexdigest(),'source_counts':policy['source_counts'],
+                    'channel':'local_research','published':False,'activated':False}
+            (args.out/'receipt.json').write_bytes(encode(result))
+        elif args.command=='benchmark-register':
             from .benchmark import register
             from paretosignal.automl.audit_protocol import read_json
             result=register(read_json(args.manifest),args.experience,args.out,repo=Path(__file__).resolve().parents[1],
                 budget=args.budget,max_trials=args.max_trials,folds=args.folds,threads=args.threads,
                 seeds=args.seed or [42],experimental_models=args.experimental_models,
-                cortex_package=args.cortex_package,cortex_keys=args.cortex_keys)
+                cortex_package=args.cortex_package,cortex_keys=args.cortex_keys,
+                research_cortex_package=args.research_cortex_package,research_cortex_keys=args.research_cortex_keys,
+                learned_research_cortex=args.learned_research_cortex,
+                conservative_research_cortex=args.conservative_research_cortex,
+                validated_research_cortex=args.validated_research_cortex,
+                probe_research_cortex=args.probe_research_cortex,
+                profiled_probe_research_cortex=args.profiled_probe_research_cortex,
+                guarded_probe_research_cortex=args.guarded_probe_research_cortex,
+                experimental_equations=args.experimental_equations)
         elif args.command=='benchmark-summary':
             from .benchmark import comparison
             result=comparison(args.out)
+        elif args.command=='gate-register':
+            from .promotion import register
+            from paretosignal.automl.audit_protocol import read_json
+            result=register(read_json(args.config),args.out)
+        elif args.command=='gate-assess':
+            from .promotion import assess
+            result=assess(args.out)
         elif args.command.startswith('study-'):
             from paretosignal.automl import audit_protocol as audit
             if args.command=='study-register':

@@ -83,9 +83,23 @@ class SparseEquationRegressor(RegressorMixin, BaseEstimator):
             elif kind == "product": v = Z[:, i]*Z[:, j]
             elif kind == "sin": v = np.sin(Z[:, i])
             elif kind == "cos": v = np.cos(Z[:, i])
-            else: v = np.sign(Z[:, i])*np.log1p(np.abs(Z[:, i]))
+            elif kind == "signed_log": v = np.sign(Z[:, i])*np.log1p(np.abs(Z[:, i]))
+            elif kind == "ratio":
+                denominator = X[:, j]
+                epsilon = self.ratio_epsilon_[j]
+                safe = np.where(np.abs(denominator) >= epsilon, denominator,
+                                np.where(denominator < 0, -epsilon, epsilon))
+                v = X[:, i] / safe
+            else: raise ValueError("Unknown equation dictionary term.")
             values.append(v)
         return np.column_stack(values)
+
+    def _make_terms(self, width):
+        terms = [(kind, i, None) for kind in ("linear", "square") for i in range(width)]
+        terms += [("product", i, j) for i in range(width) for j in range(i+1, width)]
+        if self.nonlinear:
+            terms += [(kind, i, None) for kind in ("sin", "cos", "signed_log") for i in range(width)]
+        return terms
 
     def fit(self, X, y):
         X, y = _xy(X, y)
@@ -94,10 +108,7 @@ class SparseEquationRegressor(RegressorMixin, BaseEstimator):
         self.n_features_in_ = X.shape[1]
         self.mean_, self.scale_ = X.mean(axis=0), np.maximum(X.std(axis=0), 1e-12)
         self.target_mean_, self.target_scale_ = float(y.mean()), max(float(y.std()), 1e-12)
-        self.terms_ = [(kind, i, None) for kind in ("linear", "square") for i in range(X.shape[1])]
-        self.terms_ += [("product", i, j) for i in range(X.shape[1]) for j in range(i+1, X.shape[1])]
-        if self.nonlinear:
-            self.terms_ += [(kind, i, None) for kind in ("sin", "cos", "signed_log") for i in range(X.shape[1])]
+        self.terms_ = self._make_terms(X.shape[1])
         D = self._dictionary(X)
         self.dictionary_scale_ = StandardScaler().fit(D)
         Ds = self.dictionary_scale_.transform(D)
@@ -140,11 +151,34 @@ class SparseEquationRegressor(RegressorMixin, BaseEstimator):
             elif kind == "product": term = z[i]*z[j]
             elif kind == "sin": term = sp.sin(z[i])
             elif kind == "cos": term = sp.cos(z[i])
-            else: term = sp.sign(z[i])*sp.log(1+sp.Abs(z[i]))
+            elif kind == "signed_log": term = sp.sign(z[i])*sp.log(1+sp.Abs(z[i]))
+            elif kind == "ratio":
+                epsilon = float(self.ratio_epsilon_[j])
+                safe = sp.Piecewise((x[j], sp.Abs(x[j]) >= epsilon),
+                                    (epsilon, x[j] >= 0), (-epsilon, True))
+                term = x[i] / safe
+            else: raise ValueError("Unknown equation dictionary term.")
             expr += float(self.coefficients_[index])*term
         return str(sp.Float(self.target_mean_)+sp.Float(self.target_scale_)*expr)
 
     get_equation = equation_text
+
+
+class RationalEquationRegressor(SparseEquationRegressor):
+    """Opt-in sparse dictionary with bounded, explicitly protected ratios.
+
+    Near-zero denominators are clipped to a training-derived floor. The saved
+    expression includes the same piecewise rule and is not an unprotected law.
+    """
+    def fit(self, X, y):
+        X, y = _xy(X, y)
+        self.ratio_epsilon_ = np.maximum(np.mean(np.abs(X), axis=0), 1.0) * 1e-6
+        result = super().fit(X, y)
+        self.backend_ = "bounded sparse dictionary with protected ratios"
+        return result
+
+    def _make_terms(self, width):
+        return super()._make_terms(width) + [('ratio', i, j) for i in range(width) for j in range(width) if i != j]
 
 
 class EquationNetworkRegressor(RegressorMixin, BaseEstimator):

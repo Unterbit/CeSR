@@ -10,8 +10,11 @@ from paretosignal.automl import audit_protocol as audit
 from paretosignal.automl.contracts import SearchSettings
 
 
-def build_config(manifest, snapshot, *, budget=30, max_trials=10, folds=3, threads=1,
-                 seeds=(42,), experimental_models=False, cortex_package=None, cortex_keys=None):
+def build_config(manifest, snapshot, *, budget=30, max_trials=None, folds=3, threads=1,
+                 seeds=(42,), experimental_models=False, cortex_package=None, cortex_keys=None,
+                 research_cortex_package=None, research_cortex_keys=None, learned_research_cortex=False,
+                 conservative_research_cortex=False, validated_research_cortex=False, probe_research_cortex=False,
+                 profiled_probe_research_cortex=False, guarded_probe_research_cortex=False, experimental_equations=False):
     if not isinstance(manifest, dict) or set(manifest) not in ({'format','datasets'}, {'format','datasets','excluded_lineages'}) or type(manifest['format']) is not int or manifest['format'] != 1:
         raise ValueError('Manifest must contain format 1, datasets and optional excluded_lineages.')
     if not isinstance(manifest['datasets'],list) or not 1<=len(manifest['datasets'])<=100:
@@ -28,10 +31,32 @@ def build_config(manifest, snapshot, *, budget=30, max_trials=10, folds=3, threa
         raise ValueError('Experimental model setting must be boolean.')
     if bool(cortex_package) != bool(cortex_keys):
         raise ValueError('Provide both the signed Cortex package and trusted public keys.')
+    if bool(research_cortex_package) != bool(research_cortex_keys):
+        raise ValueError('Provide both the local research package and trusted public keys.')
+    if cortex_package and research_cortex_package:
+        raise ValueError('Choose either pilot Cortex or local research Cortex for a study.')
+    if type(learned_research_cortex) is not bool or (learned_research_cortex and not research_cortex_package):
+        raise ValueError('Learned research routing requires a local research Cortex package.')
+    if type(conservative_research_cortex) is not bool or (conservative_research_cortex and not research_cortex_package):
+        raise ValueError('Conservative research routing requires a local research Cortex package.')
+    if type(validated_research_cortex) is not bool or (validated_research_cortex and not research_cortex_package):
+        raise ValueError('Validated research routing requires a local research Cortex package.')
+    if type(probe_research_cortex) is not bool or (probe_research_cortex and not research_cortex_package):
+        raise ValueError('Probe research routing requires a local research Cortex package.')
+    if type(profiled_probe_research_cortex) is not bool or (profiled_probe_research_cortex and not research_cortex_package):
+        raise ValueError('Profiled probe routing requires a local research Cortex package.')
+    if type(guarded_probe_research_cortex) is not bool or (guarded_probe_research_cortex and not research_cortex_package):
+        raise ValueError('Guarded probe routing requires a local research Cortex package.')
+    if type(experimental_equations) is not bool:
+        raise ValueError('Experimental equation setting must be boolean.')
+    if max_trials is None:
+        if not isinstance(budget, (int, float)) or isinstance(budget, bool) or not math.isfinite(budget) or budget <= 0:
+            raise ValueError('Budget must be a positive finite number.')
+        max_trials = min(1000, max(120, math.ceil(budget * 4)))
     common = {'time_budget_s':budget,'trial_timeout_s':min(30.,budget), 'max_trials':max_trials,
               'shortlist_size':12,'finalists':2,'folds':folds,'threads_per_trial':threads,
-              'ensemble':False,'symbolic':'off','signal_backends':False,'search_policy':'coverage_first',
-              'experimental_models':experimental_models}
+              'ensemble':False,'symbolic':'auto','signal_backends':False,'search_policy':'coverage_first',
+              'experimental_models':experimental_models,'experimental_equations':experimental_equations}
     SearchSettings(**common).validate()
     config={'name':'Forge matched cold versus neighbor history', 'datasets':manifest['datasets'],
             'variants':[{'name':'cold','role':'blind_search','settings':dict(common)},
@@ -41,6 +66,27 @@ def build_config(manifest, snapshot, *, budget=30, max_trials=10, folds=3, threa
     if cortex_package:
         config['cortex_policy']={'package':str(cortex_package),'keys':str(cortex_keys)}
         config['variants'].append({'name':'cortex','role':'blind_search','use_cortex':True,'settings':dict(common)})
+    if research_cortex_package:
+        config['local_research_policy']={'package':str(research_cortex_package),'keys':str(research_cortex_keys)}
+        config['variants'].append({'name':'cortex','role':'blind_search','use_cortex':True,'settings':dict(common)})
+        if learned_research_cortex:
+            config['variants'].append({'name':'learned_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'learned_research','settings':dict(common)})
+        if conservative_research_cortex:
+            config['variants'].append({'name':'conservative_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'conservative_research','settings':dict(common)})
+        if validated_research_cortex:
+            config['variants'].append({'name':'validated_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'validated_research','settings':dict(common)})
+        if probe_research_cortex:
+            config['variants'].append({'name':'probe_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'probe_research','settings':dict(common)})
+        if profiled_probe_research_cortex:
+            config['variants'].append({'name':'profiled_probe_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'profiled_probe_research','settings':dict(common)})
+        if guarded_probe_research_cortex:
+            config['variants'].append({'name':'guarded_probe_cortex','role':'blind_search','use_cortex':True,
+                                       'cortex_mode':'guarded_probe_research','settings':dict(common)})
     return config
 
 
@@ -49,7 +95,7 @@ def register(manifest, snapshot, output, *, repo, **options):
     plan=audit.register(config,output,repo=repo)
     return {'plan_sha256':plan['plan_sha256'],'registered_runs':len(plan['jobs']),
             'datasets':len(plan['datasets']),'seeds':plan['seeds'],'test_opened':False,
-            'policy':'local neighbor experience' + (' and signed experimental Cortex' if plan.get('cortex_policy') else '; no Cortex policy'),
+            'policy':'local neighbor experience' + (' and local research Cortex' if plan.get('local_research_policy') else ' and signed experimental Cortex' if plan.get('cortex_policy') else '; no Cortex policy'),
             'snapshot_sha256':plan['experience_snapshot']['sha256']}
 
 
@@ -92,9 +138,63 @@ def comparison(output):
                     cortex_prior_enabled=evidence.get('enabled',False),cortex_prior_reason=evidence.get('reason'),
                     cortex_prior_support=evidence.get('support',0),
                     cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid_cortex else None))
+            if 'learned_cortex' in records:
+                learned=records['learned_cortex']; value=learned.get('score')
+                valid_learned=cold.get('status')=='complete' and learned.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/learned['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(learned_cortex_status=learned['status'], learned_cortex_score=value,
+                    learned_cortex_wall_s=learned.get('training_wall_s'), learned_cortex_prior_enabled=evidence.get('enabled',False),
+                    learned_cortex_prior_support=evidence.get('support',0),
+                    learned_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid_learned else None))
+            if 'conservative_cortex' in records:
+                candidate=records['conservative_cortex'];value=candidate.get('score')
+                valid=cold.get('status')=='complete' and candidate.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/candidate['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(conservative_cortex_status=candidate['status'],conservative_cortex_score=value,
+                    conservative_cortex_wall_s=candidate.get('training_wall_s'),conservative_cortex_prior_enabled=evidence.get('enabled',False),
+                    conservative_cortex_prior_support=evidence.get('support',0),
+                    conservative_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid else None))
+            if 'validated_cortex' in records:
+                candidate=records['validated_cortex'];value=candidate.get('score')
+                valid=cold.get('status')=='complete' and candidate.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/candidate['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(validated_cortex_status=candidate['status'],validated_cortex_score=value,
+                    validated_cortex_wall_s=candidate.get('training_wall_s'),validated_cortex_prior_enabled=evidence.get('enabled',False),
+                    validated_cortex_prior_support=evidence.get('support',0),
+                    validated_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid else None))
+            if 'probe_cortex' in records:
+                candidate=records['probe_cortex'];value=candidate.get('score')
+                valid=cold.get('status')=='complete' and candidate.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/candidate['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(probe_cortex_status=candidate['status'],probe_cortex_score=value,
+                    probe_cortex_wall_s=candidate.get('training_wall_s'),probe_cortex_prior_enabled=evidence.get('enabled',False),
+                    probe_cortex_prior_reason=evidence.get('reason'),probe_cortex_prior_support=evidence.get('support',0),
+                    probe_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid else None))
+            if 'profiled_probe_cortex' in records:
+                candidate=records['profiled_probe_cortex'];value=candidate.get('score')
+                valid=cold.get('status')=='complete' and candidate.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/candidate['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(profiled_probe_cortex_status=candidate['status'],profiled_probe_cortex_score=value,
+                    profiled_probe_cortex_wall_s=candidate.get('training_wall_s'),profiled_probe_cortex_prior_enabled=evidence.get('enabled',False),
+                    profiled_probe_cortex_prior_reason=evidence.get('reason'),profiled_probe_cortex_prior_support=evidence.get('support',0),
+                    profiled_probe_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid else None))
+            if 'guarded_probe_cortex' in records:
+                candidate=records['guarded_probe_cortex'];value=candidate.get('score')
+                valid=cold.get('status')=='complete' and candidate.get('status')=='complete' and all(type(s) in (float,int) and math.isfinite(s) for s in (scores[0],value))
+                receipt=audit.read_json(output/'runs'/candidate['run_id']/'training_receipt.json')
+                evidence=receipt.get('global_intelligence') or {}
+                pair.update(guarded_probe_cortex_status=candidate['status'],guarded_probe_cortex_score=value,
+                    guarded_probe_cortex_wall_s=candidate.get('training_wall_s'),guarded_probe_cortex_prior_enabled=evidence.get('enabled',False),
+                    guarded_probe_cortex_prior_reason=evidence.get('reason'),guarded_probe_cortex_prior_support=evidence.get('support',0),
+                    guarded_probe_cortex_gain_in_metric_units=((scores[0]-value if metric in ('rmse','mae') else value-scores[0]) if valid else None))
             pairs.append(pair)
     return {'plan_sha256':plan['plan_sha256'],'seal_sha256':seal['seal_sha256'],'pairs':pairs,
-            'scope':('Local neighbor routing and signed experimental Cortex versus cold; not the disabled learned research policy.' if plan.get('cortex_policy') else 'Local neighbor routing versus cold; no signed Cortex policy was supplied.'),
+            'scope':('Local neighbor routing and local research Cortex versus cold; not an activated policy.' if plan.get('local_research_policy') else 'Local neighbor routing and signed experimental Cortex versus cold; not the disabled learned research policy.' if plan.get('cortex_policy') else 'Local neighbor routing versus cold; no signed Cortex policy was supplied.'),
             'limitations':['Summary is a local mutable evaluation report, not a signed attestation.',
               'Declared lineages and training fingerprints cannot detect every related dataset or subject.',
               'Matched limits do not prove equal physical compute. No cross-metric average is calculated.']}

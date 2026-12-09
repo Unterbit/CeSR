@@ -7,12 +7,25 @@ from paretosignal.automl.contracts import SearchSettings
 from forge.benchmark import build_config, comparison
 
 
+def test_conservative_cortex_arm_requires_research_package():
+    manifest={'format':1,'datasets':[{'name':'test'}]}
+    with pytest.raises(ValueError,match='requires a local research'):
+        build_config(manifest,'prior.sqlite3',conservative_research_cortex=True)
+    cfg=build_config(manifest,'prior.sqlite3',research_cortex_package='policy.json',
+                     research_cortex_keys='keys.json',learned_research_cortex=True,conservative_research_cortex=True)
+    arms={v['name']:v for v in cfg['variants']}
+    assert arms['conservative_cortex']['cortex_mode']=='conservative_research'
+    assert arms['conservative_cortex']['settings']==arms['learned_cortex']['settings']==arms['cold']['settings']
+
+
 def test_experimental_families_are_opt_in_and_build():
     old={s.id for s in list_pipelines(task='classification',input_kind='tabular')}
     new={s.id for s in list_pipelines(task='classification',input_kind='tabular',include_experimental=True)}
-    assert new-old=={f'classification.tabular.{rep}.{family}' for rep in ('raw','pca') for family in ('bernoulli_nb','ridge_classifier')}
+    assert new-old==({f'classification.tabular.{rep}.{family}' for rep in ('raw','pca')
+                    for family in ('bernoulli_nb','ridge_classifier','elastic_logistic','spline_logistic')}
+                    | {f'classification.tabular.raw.{family}' for family in ('xgboost','lightgbm','catboost')})
     X=np.random.default_rng(2).normal(size=(50,4));y=np.tile([0,1],25)
-    for family in ('bernoulli_nb','ridge_classifier'):
+    for family in ('bernoulli_nb','ridge_classifier','elastic_logistic','spline_logistic'):
         spec=get_pipeline(f'classification.tabular.raw.{family}')
         m=build_pipeline(spec,default_parameters(spec),profile={'n_rows':50,'n_features':4},seed=42)
         m.fit(X,y); assert len(m.predict(X))==50
@@ -29,6 +42,18 @@ def test_benchmark_creates_matched_arms_and_rejects_invalid_inputs():
     with pytest.raises(ValueError): build_config(manifest,'prior.sqlite3',seeds=[42,42])
     with pytest.raises(ValueError): build_config({**manifest,'excluded_lineages':['']},'prior.sqlite3')
     with pytest.raises((ValueError,OSError)): comparison(Path('nonexistent-study'))
+
+
+def test_learned_research_arm_is_opt_in_and_keeps_symbolic_available():
+    manifest = {'format': 1, 'datasets': [{'name': 'test'}]}
+    config = build_config(manifest, 'prior.sqlite3', research_cortex_package='policy.json',
+                          research_cortex_keys='keys.json', learned_research_cortex=True)
+    arms = {item['name']: item for item in config['variants']}
+    assert arms['cortex'].get('cortex_mode', 'empirical') == 'empirical'
+    assert arms['learned_cortex']['cortex_mode'] == 'learned_research'
+    assert all(v['settings']['symbolic'] == 'auto' for v in config['variants'])
+    with pytest.raises(ValueError, match='requires a local'):
+        build_config(manifest, 'prior.sqlite3', learned_research_cortex=True)
 
 def test_experimental_models_complete_bounded_search_and_export(tmp_path):
     from sklearn.datasets import make_classification

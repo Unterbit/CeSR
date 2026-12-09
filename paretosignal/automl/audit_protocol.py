@@ -136,7 +136,7 @@ def _load_plan(output, *, verify_source=True):
         path = _inside(output, snapshot['path'])
         if not path.is_file() or file_hash(path) != snapshot['sha256']:
             raise AuditProtocolError('The frozen experience snapshot changed or is missing.')
-    cortex = plan.get('cortex_policy')
+    cortex = plan.get('cortex_policy') or plan.get('local_research_policy')
     if cortex:
         for key in ('package','keys'):
             path = _inside(output, cortex[key]['path'])
@@ -249,6 +249,9 @@ def register(config, output, *, repo):
                              'excluded_fingerprints':sorted(set(protected_fingerprints)),
                              'mode':'read_only','same_task_resume':'disabled'}
     cortex_config = config.get('cortex_policy')
+    research_config = config.get('local_research_policy')
+    if cortex_config is not None and research_config is not None:
+        raise ValueError('Choose either a pilot policy or an explicitly local research policy.')
     frozen_cortex = None
     if cortex_config is not None:
         if not isinstance(cortex_config,dict) or set(cortex_config)!={'package','keys'}:
@@ -270,6 +273,36 @@ def register(config, output, *, repo):
         frozen_cortex={'package':{'path':package_path.name,'sha256':file_hash(package_path)},
                        'keys':{'path':key_path.name,'sha256':file_hash(key_path)},
                        'sequence':checked['manifest']['sequence'], 'validation_status':'experimental'}
+    if research_config is not None:
+        if not isinstance(research_config,dict) or set(research_config)!={'package','keys'}:
+            raise ValueError('Local research policy needs a signed package and explicit local key file.')
+        if any(not isinstance(d.get('lineage_id'),str) or not d['lineage_id'].strip() for d in datasets):
+            raise ValueError('Research Cortex studies require a declared lineage for every evaluation dataset.')
+        from paretosignal.cortex.packages import read_bounded_file
+        from paretosignal.cortex.local_research import VerifiedLocalResearchPolicy
+        from paretosignal.cortex.trust import load_trusted_keys
+        package_source=_resolve(repo,research_config['package']);key_source=_resolve(repo,research_config['keys'])
+        raw=read_bounded_file(package_source);checked=VerifiedLocalResearchPolicy(raw,load_trusted_keys(key_source))
+        policy=json.loads(checked._bytes)
+        if not frozen_experience:
+            from .data import load_dataset, dataset_fingerprint
+            protected_fingerprints=[]
+            for dataset in datasets:
+                train_data=load_dataset(dataset['train']['path'],target=dataset.get('target'),input_kind=dataset['input_kind'],
+                    group_column=dataset.get('group_column'),time_column=dataset.get('time_column'),features=dataset.get('features'))
+                protected_fingerprints.append(dataset_fingerprint(train_data.X,train_data.y))
+        # A changed identity must not disguise the same known training corpus.
+        for provenance in policy['provenance']:
+            if provenance['training_fingerprint'] in protected_fingerprints:
+                raise ValueError('Research policy contains an evaluation training fingerprint.')
+        output.mkdir(parents=True,exist_ok=True)
+        package_path=output/'local_research_package.json';key_path=output/'local_research_keys.json'
+        with package_path.open('xb') as f:f.write(raw)
+        with key_path.open('xb') as f:f.write(key_source.read_bytes())
+        VerifiedLocalResearchPolicy(read_bounded_file(package_path),load_trusted_keys(key_path))
+        frozen_cortex={'package':{'path':package_path.name,'sha256':file_hash(package_path)},
+                       'keys':{'path':key_path.name,'sha256':file_hash(key_path)},
+                       'sequence':0,'validation_status':'experimental'}
     jobs = []
     allowed = {f.name for f in fields(SearchSettings)}
     for d in datasets:
@@ -278,9 +311,14 @@ def register(config, output, *, repo):
             if role not in {"blind_search", "fixed_portfolio", "reference_reproduction"}:
                 raise ValueError("Use blind_search, fixed_portfolio, or reference_reproduction for variant role.")
             settings = dict(v.get("settings", {}))
+            if settings.get('record_fixed_portfolio_training', False):
+                raise ValueError('Registered audits cannot record fixed-portfolio training evidence.')
             use_cortex = v.get('use_cortex', False)
             if type(use_cortex) is not bool or (use_cortex and (frozen_cortex is None or role != 'blind_search')):
                 raise ValueError('Cortex arms require a frozen signed policy and blind-search role.')
+            cortex_mode = v.get('cortex_mode', 'empirical')
+            if cortex_mode not in ('empirical', 'learned_research', 'conservative_research', 'validated_research', 'probe_research', 'profiled_probe_research', 'guarded_probe_research') or (cortex_mode != 'empirical' and (not use_cortex or research_config is None)):
+                raise ValueError('Learned research routing requires a local research Cortex arm.')
             unknown = set(settings) - allowed
             if unknown:
                 raise ValueError("Unknown search setting: " + ", ".join(sorted(unknown)))
@@ -324,7 +362,7 @@ def register(config, output, *, repo):
                 jobs.append({"run_id": f"{_slug(d['name'])}__{_slug(v['name'])}__s{seed}",
                              "dataset": d["name"], "variant": v["name"], "role": role,
                              "settings": current.to_dict(), "unavailable_reference": unavailable,
-                             **({'use_cortex': True} if use_cortex else {})})
+                             **({'use_cortex': True, 'cortex_mode': cortex_mode} if use_cortex else {})})
     random.Random(int(config.get("order_seed", 2026))).shuffle(jobs)
     plan = {"format": FORMAT, "created_at": now(), "name": config.get("name", "CeSR frozen model-selection audit"),
             "repo": str(repo), "datasets": datasets, "variants": variants, "seeds": seeds, "jobs": jobs,
@@ -340,7 +378,7 @@ def register(config, output, *, repo):
                       "uncertainty": "No significance/equivalence against scalar publication scores. Paired IID bootstrap only when independent evaluation rows are explicitly declared.",
                       "reference_winner": "A best-of-published-methods point target has a retrospective selection advantage.",
                       "scope": "Protocol checks detect accidental changes, not malicious access to files in the same process."}}
-    if frozen_cortex: plan['cortex_policy'] = frozen_cortex
+    if frozen_cortex: plan['local_research_policy' if research_config is not None else 'cortex_policy'] = frozen_cortex
     plan["plan_sha256"] = digest(plan)
     write_json(output / "protocol.json", plan, exclusive=True)
     return plan
@@ -427,14 +465,38 @@ def train_registered(output, *, run_ids=None, progress_callback=None):
                 raise ValueError("File task metadata conflicts with the registered task.")
             task = TaskSpec(goal=d.get("goal", "Predict the labelled outcome from the supplied examples."), task=d["task"],
                             input_kind=ds.input_kind, target=ds.target, metric=d["metric"], split=d["split"],
-                            group_column=d.get("group_column"), time_column=d.get("time_column"), gap=int(d.get("gap", 0)))
+                            group_column=d.get("group_column"), time_column=d.get("time_column"), gap=int(d.get("gap", 0)),
+                            prefer_equation=d.get('prefer_equation', False))
             cortex_policy = None
             if job.get('use_cortex'):
                 from paretosignal.cortex.packages import VerifiedPolicy, read_bounded_file
                 from paretosignal.cortex.trust import load_trusted_keys
-                frozen=plan['cortex_policy']
-                cortex_policy=VerifiedPolicy(read_bounded_file(_inside(output,frozen['package']['path'])),
-                                             load_trusted_keys(_inside(output,frozen['keys']['path'])))
+                frozen=plan.get('cortex_policy') or plan.get('local_research_policy')
+                raw=read_bounded_file(_inside(output,frozen['package']['path']))
+                keys=load_trusted_keys(_inside(output,frozen['keys']['path']))
+                if plan.get('local_research_policy'):
+                    from paretosignal.cortex.local_research import VerifiedLocalResearchPolicy
+                    cortex_policy=VerifiedLocalResearchPolicy(raw,keys)
+                    if job.get('cortex_mode', 'empirical') == 'learned_research':
+                        from paretosignal.cortex.learned_research import LearnedResearchPolicy
+                        cortex_policy=LearnedResearchPolicy(cortex_policy)
+                    elif job.get('cortex_mode', 'empirical') == 'conservative_research':
+                        from paretosignal.cortex.learned_research import ConservativeResearchPolicy
+                        cortex_policy=ConservativeResearchPolicy(cortex_policy)
+                    elif job.get('cortex_mode', 'empirical') == 'validated_research':
+                        from paretosignal.cortex.learned_research import ValidatedResearchPolicy
+                        cortex_policy=ValidatedResearchPolicy(cortex_policy)
+                    elif job.get('cortex_mode', 'empirical') == 'probe_research':
+                        from paretosignal.cortex.probe_research import ProbeResearchPolicy
+                        cortex_policy=ProbeResearchPolicy(cortex_policy)
+                    elif job.get('cortex_mode', 'empirical') == 'profiled_probe_research':
+                        from paretosignal.cortex.probe_research import ProfiledProbeResearchPolicy
+                        cortex_policy=ProfiledProbeResearchPolicy(cortex_policy)
+                    elif job.get('cortex_mode', 'empirical') == 'guarded_probe_research':
+                        from paretosignal.cortex.probe_research import GuardedProbeResearchPolicy
+                        cortex_policy=GuardedProbeResearchPolicy(cortex_policy)
+                else:
+                    cortex_policy=VerifiedPolicy(raw,keys)
             engine = AutoML(task, SearchSettings(**job["settings"]), policy_snapshot=cortex_policy)
             def progress(event):
                 value = {"at": now(), **json_safe(event)}
